@@ -1,0 +1,250 @@
+from infrastructure.models.baseModel import Modelo
+from infrastructure.models.afldoBaseModel import Modelo
+from infrastructure.models.softDeletionModel import SoftDeletionModel
+from infrastructure.models.softDeletionManager import SoftDeletionManager
+from infrastructure.models.token import Token
+from infrastructure.models.tokenUser import UserToken
+# Usuarios
+from infrastructure.models.system import Sistema
+from infrastructure.models.groupProfile import GroupProfile
+from infrastructure.models.users import Usuarios
+from infrastructure.models.typesUser import TiposUsuarios
+from infrastructure.models.academicLevels import NivelesAcademicos
+from infrastructure.models.occupations import Ocupaciones
+from infrastructure.models.occupationsUser import UsuarioOcupacion
+from infrastructure.models.administrativeCost import CostoAdministrativo
+from infrastructure.models.academicLevelUser import UsuarioNivelAcademico
+from infrastructure.models.examNotes import NotasExamen
+from infrastructure.models.advisors import Asesores
+from infrastructure.models.financialInformationUser import UsuarioInformacionFinanciera
+
+
+# Encuestas
+from infrastructure.models.survey import Survey
+from infrastructure.models.serviceSurveyQuestions import ServiceSurveyQuestions
+from infrastructure.models.serviceSurveyQuestionsOptions import ServiceSurveyQuestionsOptions
+from infrastructure.models.studentSurveyResponse import StudentSurveyResponse
+from infrastructure.models.surveyResponseDetail import SurveyResponseDetail
+
+# Otros
+from infrastructure.models.citys import Ciudades
+from infrastructure.models.continent import Continente
+from infrastructure.models.findOut import Enterarse
+from infrastructure.models.influencer import Influencer
+from infrastructure.models.multimedia import Multimedia
+from infrastructure.models.offices import Oficinas
+from infrastructure.models.countries import Paises
+from infrastructure.models.typeAdvisors import TipoAsesores
+from infrastructure.models.appointmentForAcademicConsultation import CitaConsultaAcademica
+from infrastructure.models.appointmentsCourseInstitution import CitasCursoInstitucion
+from infrastructure.models.banners import Banners
+from infrastructure.models.bannerSections import BannersSecciones
+from infrastructure.models.bannersMultimedia import BannersMultimedia
+from infrastructure.models.bannersMultimediaMovil import BannersMultimediaMovil
+from infrastructure.models.budgets import Presupuestos
+from infrastructure.models.categories import Categorias
+from infrastructure.models.correlativeLetters import LetrasCorrelativos
+from infrastructure.models.crmDetailTravelDocuments import DetalleDocumentosViaje
+from infrastructure.models.detailVideosCategory import DetalleCategoriaVideos
+from infrastructure.models.employmentOpportunity import OportunidadEmpleo
+from infrastructure.models.employmentOpportunityApplicants import OportunidadEmpleoPostulados
+from infrastructure.models.employmentOpportunityPositions import CargosOportunidadEmpleo
+from infrastructure.models.errorsPayments import ErroresPagos
+from infrastructure.models.imagesByCountry import PaisesImagenes
+from infrastructure.models.imagesByCountryAndSection import PaisesImagenesSeccion
+from infrastructure.models.frequentlyAskedQuestions import PreguntasFrecuentes
+from infrastructure.models.gratitude import Agradecimientos
+from infrastructure.models.insuranceProvider import ProveedorSeguros
+from infrastructure.models.insuranceProviderByCountry import ProveedorPaises
+from infrastructure.models.integrationServicePlans import PlanServicioIntegracion
+from infrastructure.models.detailIntegrationServicePlan import DetallePlanServicioIntegracion
+from infrastructure.models.lcServicesByCountry import ServiciosLcPais
+from infrastructure.models.menu import Menu
+from infrastructure.models.newsLetter import Newsletter
+from infrastructure.models.officeTelephones import OficinasTelefonos
+from infrastructure.models.detailCategory import DetalleCategoria
+from infrastructure.models.detailRequirementsCategory import DetalleCategoriaRequisitos
+from infrastructure.models.information import Informacion
+from infrastructure.models.sections import Secciones
+from infrastructure.models.seo import Seo
+from infrastructure.models.servicesLC import ServiciosLC
+from infrastructure.models.socialResponsibility import ResponsabilidadSocial
+from infrastructure.models.studyWork import EstudiaTrabaja
+from infrastructure.models.studyWorkCountry import EstudiaTrabajaPais
+from infrastructure.models.suggestions import Sugerencias
+from infrastructure.models.testimonials import Testimonios
+from infrastructure.models.registrationForm import PlanillaInscripcion
+from infrastructure.models.resetPassword import PasswordRestore
+from infrastructure.models.routes import Rutas
+from infrastructure.models.scheduleContact import HorarioContacto
+from infrastructure.models.travelDocuments import DocumentosViaje
+from infrastructure.models.webinar import Webinar
+from infrastructure.models.webinarUser import UsuarioWebinar
+from infrastructure.models.WhoWeAre import QuienesSomos
+from infrastructure.models.worldExpoEvent import EventoExpomundo
+from infrastructure.models.worldExpoEventReserve import ReservaEvento
+
+# Afilidados
+from infrastructure.models.afldoGroup import Group
+from infrastructure.models.afldoPermission import Permission
+from infrastructure.models.afldoAffiliateReferrals import ReferidosAfiliados
+from infrastructure.models.afldoAffiliates import Afiliados
+from infrastructure.models.afldoAffiliatesCourses import AfiliadosCursos
+from infrastructure.models.afldoAffiliatesMultimedia import MultimediaAffiliate
+from infrastructure.models.afldoAffiliatesWebSection import AffiliatesWebSection
+from infrastructure.models.afldoAppsPages import   PaginasApps
+from infrastructure.models.afldoBanners import  BannersAffiliate
+from infrastructure.models.afldoBannersMultimedia import BannersMultimediaAffiliate
+from infrastructure.models.afldoBannersMultimediaMobil import BannersMultimediaMovilAffiliate
+from infrastructure.models.afldoBannersSections import BannersSeccionesAffiliate
+from infrastructure.models.afldoPermission import Permission
+from infrastructure.models.afldoQuestions import Preguntas
+from infrastructure.models.afldoQuestionsOptions import Opciones
+from infrastructure.models.afldoTrafficMonetization import TraficosMonetizacion
+from infrastructure.models.afldoTrafficMonetizationAffiliates import TraficoAfiliados
+
+
+#CRM
+from infrastructure.models.crmAssignmentProbability import Probabilidad
+from infrastructure.models.crmAssociationOfReportsByFilter import FiltrosAsociados
+from infrastructure.models.crmAssociationOfReportsByType import TablaReportesAgruparXTabla
+from infrastructure.models.crmAuditAdvisors import AuditoriaAsesores
+from infrastructure.models.crmCommission import Comisiones
+from infrastructure.models.crmCommissionsTypeCommission import ComisionesTipoComision
+from infrastructure.models.crmDetailTravelDocuments import DetalleDocumentosViaje
+from infrastructure.models.crmFollows import Seguimientos
+from infrastructure.models.crmHistoryReassignment import HistorialReasignacion
+from infrastructure.models.crmNews import Noticias
+from infrastructure.models.crmOpportunities import Oportunidades
+from infrastructure.models.crmOpportunityRegistrationFormByInstitution import PlanillaInstitucionOportunidad
+from infrastructure.models.crmOpportunityRegistrationFormDataByInstitution import Values
+from infrastructure.models.crmOptionsReportingFilters import OpcionFiltros
+from infrastructure.models.crmQuotationsExternal import CotizacionesExternas
+from infrastructure.models.crmRegistrationFormByInstitution import PlanillaInstitucion
+from infrastructure.models.crmRegistrationFormInputs import PlanillaInputs
+from infrastructure.models.crmReportingFilters import Filtros
+from infrastructure.models.crmReportParameters import CamposTabla
+from infrastructure.models.crmReportsByGroup import AgruparXTabla
+from infrastructure.models.crmStudentsIncomplete import UsuariosEstudianteCrm
+from infrastructure.models.crmStudentsLanding import UsuariosEstudainteLandings
+from infrastructure.models.crmTemplateInscriptionl import PlantillaInscripcion
+from infrastructure.models.crmTemplateMail import TemplateCorreo
+from infrastructure.models.crmTravelDocuments import CRMDocumentosViaje
+from infrastructure.models.crmTypeCommission import TipoComision
+from infrastructure.models.crmTypeFollows import TipoSeguimientos
+from infrastructure.models.crmTypeOfReports import TablaReportes
+from infrastructure.models.crmUsersAdvisors import UsuariosAsesores
+from infrastructure.models.crmVariables import Variables
+
+#Blog - News
+from infrastructure.models.author import Autor
+from infrastructure.models.blogCategories import BlogCategoria
+from infrastructure.models.blogPosts import BlogPost
+
+ #Cursos
+from infrastructure.models.courses import Cursos
+from infrastructure.models.coursePriceCountries import Curso_precio_paises
+from infrastructure.models.coursePrice import CursoPrecio
+from infrastructure.models.coursesHeadquarters import CursosSedes
+from infrastructure.models.coursesInUserFolder import CarpetaCursosUsuario
+from infrastructure.models.depriveCourse import CursoPrelacion
+from infrastructure.models.depriveIntensity import IntensidadPrelacion
+from infrastructure.models.dating import Citas
+from infrastructure.models.datingReservations import CitasReservas
+from infrastructure.models.intensity import Intensidad
+from infrastructure.models.intensityCoursesHeadquarters import CursosSedesIntensidad
+from infrastructure.models.InformationCourseInstitution import InformacionCursoInstitucion
+from infrastructure.models.materialSupport import MaterialApoyo
+from infrastructure.models.materialSupportCourse import Cursos_material
+from infrastructure.models.pricesServicesByHeadquarters import PreciosServiciosSedes
+from infrastructure.models.rangesByweeks import RangosSemanas
+
+#events promotional
+from infrastructure.models.eventsMarketingUsers import EventosMarketing
+from infrastructure.models.marketingEventExhibitors import ExpositoresEventosMarketing
+from infrastructure.models.eventsMarketingUsers import UsuariosEventos
+from infrastructure.models.eventsMarketingCountPromotion import ContadorEventosPromocionales
+from infrastructure.models.promoCode import PromoCode
+#events
+from infrastructure.models.recreationalEventCategories import CategoriasEvento
+from infrastructure.models.recreationalEventDates import FechasEvento
+from infrastructure.models.recreationalEvents import Evento
+from infrastructure.models.recreationalEventSchedule import HorasEvento
+from infrastructure.models.ratingEvent import RatingEvento
+
+#institution
+from infrastructure.models.institution import Institucion
+from infrastructure.models.detailCalendarOfInstitution import InstitucionCalendarioDetalle
+from infrastructure.models.detailScheduleOfInstitution import InstitucionHorarioDetalle
+from infrastructure.models.scheduleOfInstitution import InstitucionHorario
+
+from infrastructure.models.ratingInstitution import RatingInstitucion
+
+#sedes
+from infrastructure.models.fixedPricesbyHeadquarters import PreciosFijosSedes
+from infrastructure.models.headquarters import Sedes
+from infrastructure.models.headquartersPrograms import ProgramasSedes
+from infrastructure.models.informationCourseHeadquarters import InformacionCursoSede
+from infrastructure.models.institutionUsers import InstitucionUsuarios
+from infrastructure.models.periodsScheduleOfInstitution import InstitucionHorarioPeriodos
+from infrastructure.models.seasonPriceByHeadquarters import PreciosTemporadaSedes
+from infrastructure.models.surcharges import Recargos
+from infrastructure.models.typesCostMaterial import TiposCostoMaterial
+from infrastructure.models.typesCredentials import TiposCredenciales
+from infrastructure.models.typesFixedPricesByHeadquarters import TiposPreciosFijosSedes
+from infrastructure.models.typesPrograms import TiposProgramas
+
+#favorites
+from infrastructure.models.favoriteAccommodation import FavoritoAlojamiento
+from infrastructure.models.favoriteCourse import FavoritoCurso
+from infrastructure.models.favoriteEvent import FavoritoEvento
+from infrastructure.models.favoriteInstitution import FavoritoInstitucion
+from infrastructure.models.favoriteNews import FavoritoNoticias
+from infrastructure.models.favoritePlansIntegration import FavoritoPlanesIntegracion
+from infrastructure.models.favoriteProvidersInsurance import FavoritoProveedoresSeguros
+from infrastructure.models.favoriteStudyWork import FavoritoEstudiaTrabaja
+from infrastructure.models.favorites import Favoritos
+from infrastructure.models.worldExpoFavoriteEvent import FavoritoEventoExpomundo
+
+#alojamiento
+from infrastructure.models.furniture import Mobiliarios
+from infrastructure.models.furnitureOfProperty import InmueblesMobiliario
+from infrastructure.models.hobbies import Hobbies
+from infrastructure.models.hostingServices import ServiciosAlojamiento
+from infrastructure.models.immovables import Inmuebles
+from infrastructure.models.immovablesInstitution import InmueblesInstituciones
+from infrastructure.models.immovablesType import InmueblesTipo
+from infrastructure.models.pets import Mascotas
+from infrastructure.models.ratingAccommodation import RatingAlojamiento
+
+#Planilla en linea o Planilla de pago
+from infrastructure.models.onlineRegistrationForm import PlanillaInscripcionEnLinea
+from infrastructure.models.onlineRegistrationFormCredit import AbonosPlanillaEnLinea
+from infrastructure.models.onlineRegistrationFormExtesion import ExtensionDePlanillaEnLinea
+
+#Pagos
+from infrastructure.models.paymentPlan import PlanPago
+from infrastructure.models.paymentPlanbyHeadquarters import PlanPagoSedes
+from infrastructure.models.paymentsAssociatedToUser import PagosAsociados
+from infrastructure.models.paymentsOnLineEvents import PagosEnLineaEventos
+from infrastructure.models.paymentsOnlineRegistrationForm import PagosEnLinea
+from infrastructure.models.PaymentsQuotations import PagosCotizaciones
+from infrastructure.models.payStudies import PagarEstudio
+
+#configuracion costo administrativo LC
+from infrastructure.models.promotions import Promociones
+from infrastructure.models.promotionsAdministrativeCost import CostoAdministrativoPromociones
+from infrastructure.models.promotionsAdministrativeCostType import CostosTipoPromociones
+from infrastructure.models.typeAdministrativeCostLC import TipoCostoAdministrativoLC
+from infrastructure.models.typeHostingServices import TipoServicio
+from infrastructure.models.typesPromotions import TiposPromociones
+
+#cotizaciones
+from infrastructure.models.quotations import Cotizaciones
+from infrastructure.models.quotationAdjustmentDatesStart import CotizacionAjusteFechasInicio
+from infrastructure.models.quotationExtension import ExtensionCotizacion
+from infrastructure.models.quotationsDiscountsCostAdministrative import CotizacionDescuentosCostoAdministrativo
+from infrastructure.models.quotationServices import CotizacionServicios
+from infrastructure.models.quotesCoursesHeadquarters import CotizacionCursosSedes
+from infrastructure.models.quotesCredit import AbonosCotizacion
+from infrastructure.models.quotesSurcharges import CotizacionRecargos
