@@ -60,6 +60,7 @@ class PagosEnLinea(Modelo):
         related_name='asesor_referido_pago_online',
         verbose_name=_('Asesor que lo atiende'))
     reasignado_de = models.IntegerField(blank=False, null=True, verbose_name=_('planilla Pagada original y reasignado'))
+    nombre_pagador = models.CharField(max_length=50, default='', verbose_name=_('Nombre del Pagador'))
 
     class Meta:
         db_table = 'pagos_en_linea'

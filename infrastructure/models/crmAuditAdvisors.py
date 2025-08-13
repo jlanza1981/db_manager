@@ -7,6 +7,7 @@ from infrastructure.models.information import Informacion
 from infrastructure.models.institution import Institucion
 from infrastructure.models.onlineRegistrationForm import PlanillaInscripcionEnLinea
 from infrastructure.models.quotations import Cotizaciones
+from infrastructure.models.crmQuotationsExternal import CotizacionesExternas
 from infrastructure.models.users import Usuarios
 
 
@@ -19,6 +20,7 @@ class AuditoriaAsesores(Modelo):
     institucion  = models.ForeignKey(Institucion, null=True, blank=True, on_delete=models.PROTECT, related_name="auditoria_institucion")
     monto        = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=0.0, verbose_name=_('Monto de la Cotización Externa'))
     cotizaciones = models.ManyToManyField(Cotizaciones)
+    cotizaciones_externas = models.ManyToManyField(CotizacionesExternas)
     seguimientos = models.ManyToManyField(Seguimientos)
     planillas    = models.ManyToManyField(PlanillaInscripcionEnLinea)
     nuevos_lead  = models.ManyToManyField(Informacion)

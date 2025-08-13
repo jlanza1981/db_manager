@@ -7,12 +7,7 @@ from infrastructure.models.crmStudentsIncomplete import UsuariosEstudianteCrm
 from infrastructure.models.crmTypeFollows import TipoSeguimientos
 from infrastructure.models.users import Usuarios
 
-TIPO_CHOICE = (
-    ('E', 'Esperando Respuesta'),
-    ('C', 'Cita Agendada'),
-    ('M', 'Email Enviado'),
-    ('R', 'Reasignado')
-)
+
 class Seguimientos(Modelo):
 
     oportunidad = models.ForeignKey(Oportunidades, related_name='seguimientos', null=True, on_delete=models.PROTECT)

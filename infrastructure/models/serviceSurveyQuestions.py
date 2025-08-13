@@ -7,9 +7,9 @@ from infrastructure.models.survey import Survey
 class ServiceSurveyQuestions(Modelo):
 	encuesta = models.ForeignKey(Survey, related_name='questions', on_delete=models.PROTECT)
 	principal_question = models.CharField(max_length=500, default='', verbose_name=_('Pregunta'))
-	positive_question = models.CharField(max_length=500, blank=True, null=True,  verbose_name=_('Pregunta'))
-	negative_question = models.CharField(max_length=500,  blank=True, null=True,  verbose_name=_('Pregunta'))
-	pasive_question = models.CharField(max_length=500, blank=True, null=True,  verbose_name=_('Pregunta'))
+	positive_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
+	negative_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
+	pasive_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
 
 
 	def __str__(self):

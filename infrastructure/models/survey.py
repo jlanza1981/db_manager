@@ -16,8 +16,9 @@ IDENTIFIFIER = (
 class Survey(Modelo):
 
     name = models.CharField(max_length=500, unique=True, verbose_name=_('Nombre de la Encuesta'))
-    typeSurvey = models.CharField(max_length=50, choices=TYPESURVEY,  blank=True, null=True, verbose_name=_('Tipo de encuesta'))
-    identifier = models.CharField(max_length=100, choices=IDENTIFIFIER,  blank=True, null=True, verbose_name=_('Identificador de la encuesta'))
+    typeSurvey = models.CharField(max_length=50, choices=TYPESURVEY, blank=True, null=True,  verbose_name=_('Tipo de encuesta'))
+    identifier = models.CharField(max_length=100, choices=IDENTIFIFIER, blank=True, null=True, verbose_name=_('Identificador de la encuesta'))
+    respondida = models.BooleanField(default=False, null=False, blank=False, verbose_name=_('Respondida'))
 
     def __str__(self):
         return self.name
