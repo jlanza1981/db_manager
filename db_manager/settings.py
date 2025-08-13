@@ -61,7 +61,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'db_repository.urls'
+ROOT_URLCONF = 'db_manager.urls'
 
 TEMPLATES = [
     {
@@ -79,7 +79,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'db_repository.wsgi.application'
+WSGI_APPLICATION = 'db_manager.wsgi.application'
 
 
 # Database

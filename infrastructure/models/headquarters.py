@@ -58,7 +58,7 @@ class Sedes(Modelo):
     banner = models.ForeignKey(
         Multimedia,
         related_name='sedes_banner',
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         verbose_name=_('Banner'))
     catalogo = models.ForeignKey(
         Multimedia,
