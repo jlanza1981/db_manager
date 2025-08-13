@@ -8,6 +8,7 @@ from infrastructure.models.tokenUser import UserToken
 from infrastructure.models.system import Sistema
 from infrastructure.models.groupProfile import GroupProfile
 from infrastructure.models.users import Usuarios
+from infrastructure.models.UserProfiler import UserProfiler
 from infrastructure.models.typesUser import TiposUsuarios
 from infrastructure.models.academicLevels import NivelesAcademicos
 from infrastructure.models.occupations import Ocupaciones
@@ -116,6 +117,11 @@ from infrastructure.models.crmFollows import Seguimientos
 from infrastructure.models.crmHistoryReassignment import HistorialReasignacion
 from infrastructure.models.crmNews import Noticias
 from infrastructure.models.crmOpportunities import Oportunidades
+from infrastructure.models.crmOpportunityStatusHistory import OpportunityStatusHistory
+from infrastructure.models.crmOpportunityStatusHistoryCycle import OpportunityStatusHistoryCycle
+from infrastructure.models.crmOpportunityStatusHistoryRegistrationInstitution import OpportunityStatusHistoryRegistrationInstitution
+from infrastructure.models.crmOpportunityStatusHistoryRegistrationLC import OpportunityStatusHistoryRegistrationLC
+from infrastructure.models.crmOpportunityVisaProcessStatus import OpportunityVisaProcessStatus
 from infrastructure.models.crmOpportunityRegistrationFormByInstitution import PlanillaInstitucionOportunidad
 from infrastructure.models.crmOpportunityRegistrationFormDataByInstitution import Values
 from infrastructure.models.crmOptionsReportingFilters import OpcionFiltros

@@ -53,6 +53,7 @@ class PagosCotizaciones(Modelo):
 	verificado = models.BooleanField(default=False)
 	fecha_verificado = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Verificación'))
 	reasignado_de = models.IntegerField(blank=False, null=True, verbose_name=_('Curso Pagado original y reasignado'))
+	nombre_pagador = models.CharField(max_length=50, default='', verbose_name=_('Nombre del Pagador'))
 
 	class Meta:
 		db_table = 'pagos_cotizaciones'
