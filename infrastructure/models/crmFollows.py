@@ -7,7 +7,6 @@ from infrastructure.models.crmStudentsIncomplete import UsuariosEstudianteCrm
 from infrastructure.models.crmTypeFollows import TipoSeguimientos
 from infrastructure.models.users import Usuarios
 
-
 class Seguimientos(Modelo):
 
     oportunidad = models.ForeignKey(Oportunidades, related_name='seguimientos', null=True, on_delete=models.PROTECT)
