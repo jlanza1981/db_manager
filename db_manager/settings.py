@@ -44,8 +44,34 @@ INSTALLED_APPS = [
     'social_django',
 ]
 
+# Apps de dominio (placeholders para futura migración de modelos desde infrastructure)
 LC_APP = [
-    'infrastructure',
+    'core',
+    'geography',
+    'institutions',
+    'courses',
+    'crm',
+    'marketing',
+    'affiliates',
+    'surveys',
+    'favorites',
+    'catalog',  # Nueva app catálogo (Category)
+    'media',  # Biblioteca multimedia centralizada
+    'blog',  # Blog depende de media
+    'finance',
+    'housing',
+    'careers',
+    'profiles',  # App perfiles (UserAcademicInfo, UserOccupation, UserFinancialInformation)
+    'profiling',
+    'services',  # Nueva app de servicios
+    'payments',  # App pagos (tablas legacy)
+    'quotations',  # App cotizaciones
+    'payment_orders',  # App planillas online
+    'events',  # Nueva app eventos
+    'menu',    # Nueva app menú
+    'jobs',  # Nueva app empleos
+    'news',  # Nueva app notificaciones
+    'website',  # App sitio web (nombre corregido)
 ]
 
 INSTALLED_APPS = INSTALLED_APPS + LC_APP
@@ -137,3 +163,5 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Modelo de usuario personalizado (fase transicional: tabla existente 'usuarios')
+AUTH_USER_MODEL = 'core.User'
