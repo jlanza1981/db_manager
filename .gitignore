@@ -1,4 +1,4 @@
-infrastructure/migrations
+migrations
 .idea/
 .vscode/
 *.egg-info
@@ -11,7 +11,6 @@ MANIFEST
 dist/
 docs/_build/
 docs/locale/
-node_modules/
 tests/coverage_html/
 tests/.coverage
 build/
@@ -22,15 +21,13 @@ db.sqlite3
 media_cluster/
 media_root/
 .env/
+.venv
+.venv/
 .env
 Thumbs.db
 *.psd
 debug.log
 static/
-api_venv/
 gunicorn-err.log
 gunicorn.log
 apivenv/
-celery_worker-err.log
-celery_worker.log
-crm_google_key.json
