@@ -24,7 +24,7 @@ class Countries(BaseModel):
     por_defecto = models.BooleanField(default=False)
     nombre_moneda = models.CharField(max_length=100, default='', null=False, blank=False, verbose_name=_('nombre de la moneda país'))
     currency_symbol = models.CharField(max_length=6, default='', null=False, blank=False, verbose_name=_('simbolo de la moneda país'))
-    continente = models.ForeignKey(Continent, null=True, blank=True, related_name='paises_por_continente', on_delete=models.PROTECT)
+    continente = models.ForeignKey(Continent, null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Continente'), related_name='countries_continent')
     email_contacto = models.CharField(max_length=602, null=True, blank=True, verbose_name=_('Correo de Contacto '))
 
     def __str__(self):
@@ -39,7 +39,7 @@ class Countries(BaseModel):
 
 class Cities(BaseModel):
     ciudad = models.CharField(max_length=60, null=False, blank=False, verbose_name=_('Ciudad'))
-    pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT)
+    pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, verbose_name=_('País'), related_name='cities_country')
 
     def __str__(self):
         return self.ciudad

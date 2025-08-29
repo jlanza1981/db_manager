@@ -2,9 +2,9 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
 
+from core.models import BaseModel
 
-# Modelo renombrado en inglés manteniendo la misma tabla.
-class UserProfile(models.Model):
+class UserProfile(BaseModel):
     CATEGORY = (
         ('A', 'Muy probable que compre'),
         ('B', 'Probable que compre con condiciones'),
@@ -21,15 +21,12 @@ class UserProfile(models.Model):
     advisor_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     advisor_observations = models.TextField(blank=True, null=True)
     average = models.DecimalField(max_digits=5, decimal_places=2, default=0)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user_id}:{self.total_score}"  # str para evitar problemas
+        return f"{self.user_id}:{self.total_score}"
 
     class Meta:
         db_table = 'usuario_perfilador'
-        managed = False  # transicional hasta retirar legacy wrapper
         verbose_name = _('Perfilador de Usuario')
         verbose_name_plural = _('Perfiladores de Usuario')
 

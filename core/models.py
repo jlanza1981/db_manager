@@ -5,7 +5,7 @@ from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.apps import apps
 
-from share.choices.choicesCore import VISA_CHOICES, MANAGERS
+from share.choices.core import VISA_CHOICES, MANAGERS
 from share.choices.choices import GENDER_CHOICES, MARITAL_STATUS_CHOICES, SYSTEM_TYPES_CHOICES
 from share.pathAndRename import path_and_rename
 from django.contrib.auth.models import Group
@@ -290,8 +290,8 @@ class CountriesImages(BaseModel):
 
     def save(self, *args, **kwargs):
         id_pais = self.pais.id
-        Countries = apps.get_model('geography', 'Countries')
-        data_pais = Countries.objects.get(id=id_pais)
+        countries = apps.get_model('geography', 'Countries')
+        data_pais = countries.objects.get(id=id_pais)
         self.url = slugify(data_pais.pais)
         super(CountriesImages, self).save(*args, **kwargs)
 

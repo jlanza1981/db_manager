@@ -6,7 +6,7 @@ import datetime
 
 from core.models import BaseModel
 from share.choices.choices import TYPE_CATEGORY_CHOICES
-from share.choices.choicesBlog import OWNER_CHOICES, POST_STATUS_CHOICES
+from share.choices.blog import OWNER_CHOICES, POST_STATUS_CHOICES
 
 class Author(BaseModel):
     nombre = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Nombre'))

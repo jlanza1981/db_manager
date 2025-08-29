@@ -97,6 +97,3 @@ class FavoriteWorldExpoEvent(BaseModel):
         db_table = 'favorito_evento_expomundo'
         verbose_name = _('Favorito evento expomundo')
         verbose_name_plural = _('Favoritos eventos expomundo')
-
-
-

@@ -21,46 +21,25 @@ class MediaFile(BaseModel):
         db_table = 'multimedia'
         verbose_name = _('Multimedia')
         verbose_name_plural = _('Multimedias')
-        managed = False  # Tabla legacy reutilizada
-
-# Proxy con el nombre legacy ampliamente usado
-class Multimedia(MediaFile):
-    class Meta:
-        proxy = True
-        verbose_name = _('Multimedia')
-        verbose_name_plural = _('Multimedias')
 
 class TravelDocument(BaseModel):
-    usuario = models.ForeignKey('core.User', on_delete=models.CASCADE)
-    institucion = models.ForeignKey('institutions.Institution', on_delete=models.CASCADE)
+    usuario = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='travel_document_user')
+    institucion = models.ForeignKey('institutions.Institution', on_delete=models.PROTECT, related_name='travel_document_institution')
     cerrada = models.BooleanField(default=False)
 
     class Meta:
         db_table = 'documentos_viaje'
         verbose_name = _('Documento de Viaje')
         verbose_name_plural = _('Documentos de Viaje')
-        managed = False
 
 class TravelDocumentDetail(BaseModel):
-    documento_viaje = models.ForeignKey(TravelDocument, on_delete=models.CASCADE)
+    documento_viaje = models.ForeignKey(TravelDocument, on_delete=models.PROTECT, related_name='travel_document_detail_travel_document')
     archivo = models.CharField(null=False, blank=False, max_length=150)
     nombre_archivo = models.CharField(null=False, blank=False, max_length=150)
 
     class Meta:
         db_table = 'documentos_viaje_documentos'
         verbose_name = _('Detalle Documento de Viaje')
-        verbose_name_plural = _('Detalles Documentos de Viaje')
-        managed = False
 
-# Proxies legacy en español para compatibilidad
-class DocumentosViaje(TravelDocument):
-    class Meta:
-        proxy = True
-        verbose_name = _('Documento de Viaje (legacy)')
-        verbose_name_plural = _('Documentos de Viaje (legacy)')
 
-class DetalleDocumentosViaje(TravelDocumentDetail):
-    class Meta:
-        proxy = True
-        verbose_name = _('Detalle Documento de Viaje (legacy)')
-        verbose_name_plural = _('Detalles Documentos de Viaje (legacy)')
+
