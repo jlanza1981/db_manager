@@ -61,9 +61,9 @@ class ServiceSurveyQuestionsOptions(BaseModel):
         verbose_name_plural = _('Opciones de las Preguntas de la encuesta de servicio')
 
 class StudentSurveyResponse(BaseModel):
-    student = models.ForeignKey('core.Usuarios', on_delete=models.PROTECT, related_name='survey_responses', verbose_name=_('Estudiante'))
+    student = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='survey_responses', verbose_name=_('Estudiante'))
     survey = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, related_name='responses', verbose_name=_('Encuesta'))
-    advisor = models.ForeignKey('core.Usuarios', on_delete=models.SET_NULL, null=True, blank=True, related_name='survey_responses_advisor', verbose_name=_('Asesor'))
+    advisor = models.ForeignKey('core.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='survey_responses_advisor', verbose_name=_('Asesor'))
 
     def __str__(self):
         return f"Respuesta de {self.student} a {self.survey.name}"

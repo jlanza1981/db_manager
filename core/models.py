@@ -3,8 +3,8 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
+from django.apps import apps
 
-from geography.models import Countries
 from share.choices.choicesCore import VISA_CHOICES, MANAGERS
 from share.choices.choices import GENDER_CHOICES, MARITAL_STATUS_CHOICES, SYSTEM_TYPES_CHOICES
 from share.pathAndRename import path_and_rename
@@ -31,7 +31,7 @@ class UserType(BaseModel):
     nombre = models.CharField(max_length=100)
 
     def __str__(self):
-        return self.name
+        return self.nombre
 
     class Meta:
         db_table = 'tipos_usuarios'
@@ -85,7 +85,7 @@ class UserManager(BaseUserManager):
 class SoftDeletionManager(models.Manager):
     def __init__(self, *args, **kwargs):
         self.alive_only = kwargs.pop('alive_only', True)
-        super(SoftDeletionManager, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def get_queryset(self):
         if self.alive_only:
@@ -93,7 +93,7 @@ class SoftDeletionManager(models.Manager):
         return SoftDeletionQuerySet(self.model, using=self._db).filter(activo=False)
 
     def hard_delete(self):
-        return self.get_queryset().hard_delete()
+        return self.get_queryset().delete()
 
 class SoftDeletionQuerySet(models.QuerySet):
     def delete(self):
@@ -166,7 +166,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     referido = models.ForeignKey('self', null=True, blank=True, on_delete=models.PROTECT, related_name='asesor_referido', verbose_name=_('Asesor que lo atiende'))
     is_jefe_oficina = models.BooleanField(_('es jefe de oficina'), default=False, help_text=_('Se usa para saber si el usuario es jefe de la oficina a la que pertenece'))
     gerente = models.CharField(choices=MANAGERS, max_length=1, default='')
-    oficina = models.ForeignKey('website.Offices', related_name='usuarios_oficina', null=True, on_delete=models.SET_NULL)
+    oficina = models.ForeignKey('core.Offices', related_name='usuarios_oficina', null=True, on_delete=models.SET_NULL)
     cargo = models.CharField(max_length=50, default='', null=True, blank=True, verbose_name=_('Cargo de Usuario CRM'))
     enterarse = models.ForeignKey('marketing.FindOut', on_delete=models.PROTECT, null=True, verbose_name=_('¿Cómo te enteraste de LC'))
     pagar_matricula = models.BooleanField(verbose_name=_('Pagar Matricula'), default=False, help_text=_('Permite al usuario asesor pagar las matriculas de clientes por la web'))
@@ -185,7 +185,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     recibe_noticias = models.BooleanField(default=False, verbose_name=_('Suscripción LC notícias'))
     groups = models.ManyToManyField('auth.Group', related_name='usuarios_set', blank=True, verbose_name=_('groups'))
     user_permissions = models.ManyToManyField('auth.Permission', related_name='usuarios_set', blank=True, verbose_name=_('user permissions'))
-
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['nombre', 'apellido']
     objects = UserManager()
 
     def __str__(self):
@@ -272,7 +273,7 @@ class Offices(BaseModel):
         unique_together = ('pais', 'ciudad', 'direccion')
 
 class OfficeTelephones(BaseModel):
-    oficina = models.ForeignKey('core.Offices', null=False, blank=False, on_delete=models.CASCADE)
+    oficina = models.ForeignKey('core.Offices', null=False, blank=False, on_delete=models.CASCADE, related_name='core_telefonos_oficina')
     numero = models.CharField( max_length=20, null=False, blank=False, verbose_name=_('Numero'))
 
     def __str__(self):
@@ -289,6 +290,7 @@ class CountriesImages(BaseModel):
 
     def save(self, *args, **kwargs):
         id_pais = self.pais.id
+        Countries = apps.get_model('geography', 'Countries')
         data_pais = Countries.objects.get(id=id_pais)
         self.url = slugify(data_pais.pais)
         super(CountriesImages, self).save(*args, **kwargs)

@@ -137,12 +137,12 @@ class InsuranceProvider(BaseModel):
         verbose_name_plural = _('Proveedores de seguros')
 
 class QuotationService(BaseModel):
-    cotizacion = models.ForeignKey('quotations.Cotizaciones', on_delete=models.CASCADE, verbose_name=_('Cotización'))
+    cotizacion = models.ForeignKey('quotations.Quotation', on_delete=models.CASCADE, verbose_name=_('Cotización'))
     curso_sede = models.ForeignKey('courses.CampusCourse', null=True, on_delete=models.CASCADE, verbose_name=_('Curso Sede'))
     programa_sede = models.ForeignKey('courses.CampusPrograms', null=True, default=None, on_delete=models.CASCADE, verbose_name=_('Programa Sede'))
     intensidad = models.ForeignKey('courses.Intensity', null=True, default=None, on_delete=models.CASCADE, verbose_name=_('Intensidad'))
     servicio_lc = models.ForeignKey(
-        'finance.DetallePlanServicioIntegracion', blank=True, null=True, related_name='servicio_lc', on_delete=models.SET_NULL, verbose_name=_('Detalle Plan Integración'))
+        'services.CompanyServices', blank=True, null=True, related_name='servicio_lc', on_delete=models.SET_NULL, verbose_name=_('Detalle Plan Integración'))
     servicio_sede = models.ForeignKey(
         HeadquartersServicePrice, blank=True, null=True, related_name='servicio_sede', on_delete=models.SET_NULL, verbose_name=_('Precio Servicio Sede'))
     nombre_servicio_sede = models.TextField(null=False, blank=False, default="", verbose_name=_('Nombre del Servicio'))

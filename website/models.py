@@ -37,8 +37,8 @@ class Banner(BaseModel):
     def rename_archivo(self, filename):
         return path_and_rename("banners", filename)
 
-    multimedia = models.ManyToManyField(Multimedia, through='BannerMultimedia')
-    multimedia_movil = models.ManyToManyField(Multimedia, through='BannerMultimediaMobile', related_name='movil')
+    multimedia = models.ManyToManyField('media.Multimedia', through='BannerMultimedia')
+    multimedia_movil = models.ManyToManyField('media.Multimedia', through='BannerMultimediaMobile', related_name='movil')
     tipo = models.CharField(max_length=1, null=False, blank=True, default='P', choices=TIPO_BANNER, verbose_name=_('Tipo de Banner'))
     fecha_inicio = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Inicio'))
     fecha_final = models.DateField(null=True, blank=True, verbose_name=_('Fecha Final'))
@@ -54,7 +54,7 @@ class Banner(BaseModel):
 
 class BannerMultimedia(SoftDeletionModel):
     banner = models.ForeignKey(Banner, related_name='banner', on_delete=models.CASCADE)
-    multimedia = models.ForeignKey(Multimedia, related_name='multimedia', on_delete=models.CASCADE)
+    multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia', on_delete=models.CASCADE)
     posicion = models.PositiveIntegerField(null=False, blank=False, default=1, verbose_name=_('Posición'))
     titulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Titulo'))
     subtitulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Subtitulo'))
@@ -66,8 +66,8 @@ class BannerMultimedia(SoftDeletionModel):
         managed = False
 
 class BannerMultimediaMobile(SoftDeletionModel):
-    banner = models.ForeignKey(Banner, related_name='banner_movil', on_delete=models.CASCADE)
-    multimedia = models.ForeignKey(Multimedia, related_name='multimedia_movil', on_delete=models.CASCADE)
+    banner = models.ForeignKey('website.Banner', related_name='banner_movil', on_delete=models.CASCADE)
+    multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia_movil', on_delete=models.CASCADE)
     posicion = models.PositiveIntegerField(null=False, blank=False, default=1, verbose_name=_('Posición'))
     titulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Titulo'))
     url_enlace = models.URLField(max_length=500, null=True, blank=True, default="", verbose_name=_('URL Pagina'))
@@ -172,7 +172,7 @@ class DetailCategoryRequirements(BaseModel):
     detalle = models.ForeignKey('website.CategoryDetail', on_delete=models.CASCADE)
     titulo = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Titulo'))
     descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
-    imagen = models.ForeignKey(Multimedia, null=True, on_delete=models.CASCADE)
+    imagen = models.ForeignKey('media.Multimedia', null=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = 'detalle_categorias_requisitos'
@@ -190,7 +190,7 @@ class VideosDetailCategory(BaseModel):
 
 
 class CountriesImagesSection(models.Model):
-    pais_imagen = models.ForeignKey('website.CountriesImages', on_delete=models.CASCADE)
+    pais_imagen = models.ForeignKey('core.CountriesImages', on_delete=models.CASCADE)
     seccion = models.ForeignKey('website.Section',on_delete=models.CASCADE)
 
     class Meta:
@@ -238,18 +238,6 @@ class StudyWorkCountry(SoftDeletionModel):
         db_table = 'estudia_trabaja_paises'
         verbose_name = _('Estudia Trabaja Pais')
         verbose_name_plural = _('Estudia Trabaja Pais')
-
-class OfficeTelephones(BaseModel):
-    oficina = models.ForeignKey('website.Offices', null=False, blank=False, on_delete=models.CASCADE)
-    numero = models.CharField( max_length=20, null=False, blank=False, verbose_name=_('Numero'))
-
-    def __str__(self):
-        return self.numero
-
-    class Meta:
-        db_table = 'oficinas_telefonos'
-        verbose_name = _('Telefono de oficina')
-        verbose_name_plural = _('Telefonos de oficinas')
 
 # === Contenido Web (migrados desde infrastructure) ===
 class WhoWeAre(BaseModel):

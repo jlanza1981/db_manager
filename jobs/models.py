@@ -17,7 +17,7 @@ class EmploymentOpportunity(SoftDeletionModel):
 
 class EmploymentOpportunityPosition(BaseModel):
     nombre_cargo = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Cargo'))
-    oficina = models.ForeignKey('infrastructure.Oficinas', null=False, blank=False, on_delete=models.CASCADE)
+    oficina = models.ForeignKey('core.Offices', null=False, blank=False, on_delete=models.CASCADE)
     vacante = models.IntegerField(null=False, blank=False, verbose_name=_('Nro. de Vacantes'))
     descripcion_cargo = models.TextField(null=False, blank=False, verbose_name=_('Descripción del Cargo'))
     class Meta:

@@ -71,7 +71,7 @@ class Campus(models.Model):
     campus = models.BooleanField(default=False, verbose_name=_('Es Campus'))
     created_at = models.DateTimeField(auto_now_add=True, editable=False, verbose_name=_('Fecha de Creación'))
     update_at = models.DateTimeField(auto_now=True, editable=False, verbose_name=_('Fecha de Actualización'))
-    precios_iguales = models.ForeignKey('institutions.Campus', null=True, blank=True, on_delete=models.PROTECT)
+    precios_iguales = models.ForeignKey('institutions.Campus', null=True, blank=True, on_delete=models.PROTECT, related_name='campus_precios_iguales')
     clonado_alojamiento = models.BooleanField(default=False, verbose_name=_('Clon de precios en Alojamientos'))
     clonado_recargos = models.BooleanField(default=False, verbose_name=_('Clon de precios en Recargos'))
     clonado_fijos = models.BooleanField(default=False, verbose_name=_('Clon de precios en Costos Fijos'))
