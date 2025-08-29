@@ -29,7 +29,7 @@ class InstitutionForm(BaseModel):
 class InstitutionFormOpportunity(BaseModel):
     planilla = models.ForeignKey('inscriptions.InstitutionForm', on_delete=models.PROTECT, related_name='institution_form_opportunities_forms')
     oportunidad = models.ForeignKey('crm.Opportunity', on_delete=models.PROTECT, related_name='institution_form_opportunities_opportunity')
-    value = models.ManyToManyField('inscriptions.FormInput', through='inscriptions.InstitutionFormOpportunityValue', through_fields=('formulario_oportunidad', 'entrada'))
+    value = models.ManyToManyField('inscriptions.FormInput', through='inscriptions.InstitutionFormOpportunityValue', through_fields=('planilla', 'input'))
     archivo_pdf = models.FileField(max_length=200, default='')
 
     class Meta:

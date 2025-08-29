@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core.models import BaseModel
 
-class MediaFile(BaseModel):
+class Multimedia(BaseModel):
     archivo = models.CharField(null=False, blank=False, max_length=50)
     nombre_archivo = models.CharField(null=False, blank=False, max_length=200)
     sm = models.CharField(null=False, blank=False, max_length=50)

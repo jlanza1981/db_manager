@@ -75,6 +75,9 @@ LC_APP = [
     'news',  # Nueva app notificaciones
     'website',  # App sitio web (nombre corregido)
     'company_world_exhibitions',
+    'appointments',
+    'reports',
+    'inscriptions',
 ]
 
 INSTALLED_APPS = INSTALLED_APPS + LC_APP

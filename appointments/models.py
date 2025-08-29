@@ -30,7 +30,7 @@ class Appointment(BaseModel):
     horario_contacto = models.CharField(max_length=200, null=True, blank=True, default="", choices=CONTACT_METHOD_CHOICES, verbose_name=_('¿Cuál medio prefieres para que te contacten?'))
     viajara = models.CharField(max_length=200, null=True, blank=True, default="", choices=TRAVEL_PLAN_CHOICES, verbose_name=_('¿Cuándo tienes planeado viajar?'))
     institucion = models.IntegerField(default=0, null=True, blank=True, verbose_name=_('Áreas Académicas'))
-    id_horario_contacto = models.ForeignKey('crm.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
+    id_horario_contacto = models.ForeignKey('catalog.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
     origen_lead = models.CharField(max_length=50, null=False, blank=False, default="Website", verbose_name=_('Origen del Lead'))
     promo_code = models.CharField(max_length=15, null=True, blank=True, default="", verbose_name=_('Promo Code'))
     landing = models.CharField(max_length=50, null=True, blank=True, default="", verbose_name=_('Landing'))
@@ -70,7 +70,7 @@ class AppointmentForAcademicConsultation(BaseModel):
         verbose_name_plural = _('Citas para Consultas Académicas')
 
 class AppointmentsCourseInstitution(BaseModel):
-    cita = models.ForeignKey('crm.Appointment', on_delete=models.CASCADE)
+    cita = models.ForeignKey('appointments.Appointment', on_delete=models.CASCADE)
     sede = models.IntegerField(null=False, blank=False, verbose_name=_('Sede'))
     curso_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Cursos Sedes'))
     programa_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Programas Sedes'))
@@ -83,7 +83,7 @@ class AppointmentsCourseInstitution(BaseModel):
 class AppointmentsReservations(BaseModel):
     fecha = models.DateTimeField(default=timezone.now)
     cotizacion_curso = models.ManyToManyField('quotations.QuotationCampusCourse')
-    cita= models.ForeignKey('crm.Appointment', null=False, blank=False, on_delete=models.CASCADE)
+    cita= models.ForeignKey('appointments.Appointment', null=False, blank=False, on_delete=models.CASCADE)
 
     class Meta:
         db_table = 'citas_reservas'
@@ -134,7 +134,7 @@ class Information(BaseModel):
     institucion = models.IntegerField(default=0, null=True, blank=True, verbose_name=_('Áreas Académicas'))
     id_niveles_academicos = models.ForeignKey('careers.AcademicLevel', null=True, blank=True, on_delete=models.SET_NULL)
     id_pagar_estudios = models.ForeignKey('finance.PayStudies', null=True, blank=True, on_delete=models.SET_NULL)
-    id_horario_contacto = models.ForeignKey('crm.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
+    id_horario_contacto = models.ForeignKey('catalog.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
 
     def __str__(self):
         return str(self.pais_destino) if self.pais_destino else ''
@@ -153,7 +153,7 @@ class Information(BaseModel):
         verbose_name_plural = _('Solicitudes de Información')
 
 class InformationCourseInstitution(BaseModel):
-    informacion = models.ForeignKey('crm.Information', on_delete=models.PROTECT)
+    informacion = models.ForeignKey('appointments.Information', on_delete=models.PROTECT)
     sede = models.IntegerField(null=False, blank=False, verbose_name=_('Sede'))
     curso_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Cursos'))
 

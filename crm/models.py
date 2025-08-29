@@ -18,8 +18,8 @@ def admission_letter_upload_to(instance, filename):
 class Opportunity(BaseModel):
     asesor = models.ForeignKey('core.User', null=True, related_name='opportunity_advisor', on_delete=models.PROTECT)
     estudiante = models.ForeignKey('core.User', related_name='opportunity_student', on_delete=models.PROTECT)
-    informacion = models.ForeignKey('crm.Information', null=True, related_name='opportunity_information', on_delete=models.PROTECT)
-    citas = models.ManyToManyField('crm.Appointment')
+    informacion = models.ForeignKey('appointments.Information', null=True, related_name='opportunity_information', on_delete=models.PROTECT)
+    citas = models.ManyToManyField('appointments.Appointment')
     cotizaciones = models.ManyToManyField('quotations.Quotation')
     planillas_en_linea = models.ManyToManyField('payment_orders.OnlineRegistrationForm')
     probabilidad = models.ForeignKey('crm.AssignmentProbability', null=True, on_delete=models.SET_NULL)
@@ -183,10 +183,10 @@ class AdvisorAudit(BaseModel):
     institucion = models.ForeignKey('institutions.Institution', null=True, blank=True, on_delete=models.PROTECT, related_name='advisor_audit_institution')
     monto = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=0.0)
     cotizaciones = models.ManyToManyField('quotations.Quotation')
-    cotizaciones_externas = models.ManyToManyField('crm.ExternalQuotation')
+    cotizaciones_externas = models.ManyToManyField('quotations.ExternalQuotation')
     seguimientos = models.ManyToManyField('crm.FollowUp')
     planillas = models.ManyToManyField('payment_orders.OnlineRegistrationForm')
-    nuevos_leads = models.ManyToManyField('crm.Information')
+    nuevos_leads = models.ManyToManyField('appointments.Information')
 
     class Meta:
         db_table = 'auditoria_asesores'
