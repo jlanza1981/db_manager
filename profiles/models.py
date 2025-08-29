@@ -94,6 +94,7 @@ class UserFinancialInformation(BaseModel):
         managed = False
         verbose_name = _('User Financial Information')
         verbose_name_plural = _('User Financial Informations')
+
 class LanguageExamNotes(BaseModel):
 
     usuario = models.ForeignKey('core.User', null=True, blank=True, default=0, on_delete=models.CASCADE)
@@ -108,7 +109,3 @@ class LanguageExamNotes(BaseModel):
 
     class Meta:
         db_table = 'notas_examen_idiomas'
-# Legacy proxies (optional) left to original apps; imports will alias if needed.
-__all__ = [
-    'UserAcademicInfo','UserOccupation','UserFinancialInformation'
-]

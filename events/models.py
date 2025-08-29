@@ -37,8 +37,8 @@ class EventCategory(BaseModel):
 class CompanyEvent(BaseModel):
     nombre = models.TextField(null=False, blank=False, default='Evento', verbose_name=_('Nombre del Evento'))
     url = models.SlugField(max_length=255, null=False, blank=False)
-    pais = models.ForeignKey('geography.Countries', verbose_name=_('País'), on_delete=models.PROTECT)
-    ciudad = models.ForeignKey('geography.Cities', verbose_name=_('Ciudad'), on_delete=models.PROTECT)
+    pais = models.ForeignKey('geography.Countries', verbose_name=_('País'), on_delete=models.PROTECT, related_name='company_event_country')
+    ciudad = models.ForeignKey('geography.Cities', verbose_name=_('Ciudad'), on_delete=models.PROTECT, related_name='company_event_city')
     lugar = models.TextField(null=False, blank=False, verbose_name=_('lugar donde se realiza el evento'))
     ubicacion = models.TextField(null=False, blank=False, verbose_name=_('mapa de la ubicacion del evento'))
     descripcion_evento = models.TextField(null=False, blank=False, verbose_name=_('descripcion del evento'))
@@ -63,7 +63,7 @@ class EventRating(BaseModel):
     usuario = models.ManyToManyField('core.User')
     user_rating = models.DecimalField(max_digits=2, decimal_places=1)
     rating = models.DecimalField(max_digits=2, decimal_places=1)
-    evento = models.ForeignKey('events.CompanyEvent', on_delete=models.CASCADE)
+    evento = models.ForeignKey('events.CompanyEvent', on_delete=models.CASCADE, verbose_name=_('Evento'), related_name='event_rating_event')
 
     class Meta:
         db_table = 'rating_evento'

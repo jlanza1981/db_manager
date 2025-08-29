@@ -60,3 +60,35 @@ ENGLISH_LEVELS_CHOICES = (
     (_('A1'), _('Principiante')),
     (_('A2'), _('Principiante / Intermedio')),
 )
+TYPES_PAGES_CHOICES = (
+    ('W', _('Web Site')),
+    ('E', _('Expomundo')),
+    ('N', _('Noticia LC')),
+)
+PAY_STUDY_CHOICES = (
+    ('', _('Seleccione')),
+    ('Ahorros-Personales', _('Ahorros personales')),
+    ('Apoyo familiar', _('Apoyo familiar')),
+    ('Credito', _('Crédito de un banco'))
+)
+BUDGET_STUDIES_CHOICES = (
+    ('', _('Select')),
+    ('Hasta US $7,000.00', _('Up to US $7,000.00')),
+    ('Desde US $7,000.00 a US $12,000.00', _('From US $7,000.00 to US $12,000.00')),
+    ('Desde US $12,000.00 a US $20,000.00', _('From US $12,000.00 to US $20,000.00')),
+    ('Desde US $20,000.00 US $25,000.00', _('From US $20,000.00 to US $25,000.00')),
+    ('Desde US $25,000.00 o más', _('From US $25,000.00 or more'))
+)
+CONTACT_METHOD_CHOICES = (
+    ('', _('Seleccione')),
+    ('Email', _('Email')),
+    ('Llamada Teléfonica', _('Llamada Teléfonica')),
+    ('Whatsapp', _('Whatsapp'))
+)
+OPTIONS_CARD_CHOICES = (
+    ('', _('Select')),
+    ('A través de mi representante o familiar', _('Through my representative or family')),
+    ('A través de una institución ﬁnanciera o prestamista', _('Through a financial institution or lender')),
+    ('Ninguna', _('None')),
+    ('Personal', _('Personal'))
+)

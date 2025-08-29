@@ -105,8 +105,3 @@ class StudentRegistrationForm(BaseModel):
         db_table = 'planilla_inscripcion'
         verbose_name = _('Formulario de inscripción')
         verbose_name_plural = _('Formularios de inscripción')
-# Aliases legacy
-PlanillaInscripcionOnline = OnlineRegistrationForm
-PlanillaInscripcion = StudentRegistrationForm
-PlanillaInscripcionExtension = OnlineRegistrationFormExtension
-PlanillaInscripcionAbono = OnlineRegistrationFormCredit

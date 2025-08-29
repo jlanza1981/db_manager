@@ -1,9 +1,15 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.models import SoftDeletionModel, BaseModel
+from share.choices.choices import GENDER_CHOICES
 from share.pathAndRename import path_and_rename
 
-
+ESTATUS_CHOICES = (
+    ('P', _('Pendiente')),
+    ('A', _('Aprobado')),
+    ('R', _('Reprobado')),
+    ('I', _('Inactivo'))
+)
 # NOTA: managed=False para no alterar tablas existentes; solo se renombra la clase.
 class EmploymentOpportunity(SoftDeletionModel):
     descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción para la Vista'))
@@ -27,16 +33,8 @@ class EmploymentOpportunityPosition(BaseModel):
         verbose_name_plural = _('Oportunidades de Empleo (Cargos)')
     def __str__(self):
         return self.nombre_cargo
-GENERO_CHOICES = (
-    ('m', _('Masculino')),
-    ('f', _('Femenino')),
-)
-ESTATUS_CHOICES = (
-    ('P', _('Pendiente')),
-    ('A', _('Aprobado')),
-    ('R', _('Reprobado')),
-    ('I', _('Inactivo'))
-)
+
+
 
 
 class JobOpportunityCandidates(BaseModel):
@@ -50,7 +48,7 @@ class JobOpportunityCandidates(BaseModel):
     fecha_nacimiento = models.DateField(
         null=True, blank=True, verbose_name=_('Fecha de Nacimiento'))
     genero = models.CharField(
-        choices=GENERO_CHOICES,
+        choices=GENDER_CHOICES,
         max_length=1,
         null=True,
         blank=True,
@@ -104,26 +102,4 @@ class JobOpportunityCandidates(BaseModel):
         verbose_name = _('Oportunidad de Empleo Postulados')
         verbose_name_plural = _('Oportunidades de Empleos Postulados')
 
-# Proxies legacy con nombres originales en español
-class OportunidadEmpleoPostulados(JobOpportunityCandidates):
-    class Meta:
-        proxy = True
-        verbose_name = _('Oportunidad de Empleo Postulados (legacy)')
-        verbose_name_plural = _('Oportunidades de Empleos Postulados (legacy)')
-
-class OportunidadEmpleo(EmploymentOpportunity):
-    class Meta:
-        proxy = True
-        verbose_name = _('Oportunidad de Empleo (legacy)')
-        verbose_name_plural = _('Oportunidades de Empleo (legacy)')
-class CargosOportunidadEmpleo(EmploymentOpportunityPosition):
-    class Meta:
-        proxy = True
-        verbose_name = _('Cargo Oportunidad Empleo (legacy)')
-        verbose_name_plural = _('Cargos Oportunidad Empleo (legacy)')
-
-__all__ = [
-    'EmploymentOpportunity','EmploymentOpportunityPosition',
-    'OportunidadEmpleo','CargosOportunidadEmpleo'
-]
 
