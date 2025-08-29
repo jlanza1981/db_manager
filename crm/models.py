@@ -569,7 +569,7 @@ class ReassignmentHistory(BaseModel):
 class InstitutionFormOpportunity(BaseModel):
     planilla = models.ForeignKey('crm.InstitutionForm', on_delete=models.CASCADE)
     oportunidad = models.ForeignKey('crm.Opportunity', on_delete=models.PROTECT)
-    valores = models.ManyToManyField('crm.FormInput', through='crm.InstitutionFormOpportunityValue', through_fields=('form_opportunity', 'input'))
+    valores = models.ManyToManyField('crm.FormInput', through='crm.InstitutionFormOpportunityValue', through_fields=('formulario_oportunidad', 'entrada'))
     archivo_pdf = models.FileField(max_length=200, default='')
     class Meta:
         db_table = 'planilla_institucion_oportunidad'
@@ -646,4 +646,3 @@ class AppointmentsReservations(BaseModel):
         db_table = 'citas_reservas'
         verbose_name = _('Cita Reservada')
         verbose_name_plural = _('Citas Reservadas')
-

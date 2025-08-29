@@ -110,7 +110,7 @@ class PayStudies(BaseModel):
 
 class IntegrationServicePlanDetail(BaseModel):
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Price'))
-    servicios_lc_integracion = models.ForeignKey('finance.IntegrationServicePlan', on_delete=models.CASCADE, verbose_name=_('Integration Service'))
+    servicios_lc_integracion = models.ForeignKey('services.IntegrationServicePlan', on_delete=models.CASCADE, verbose_name=_('Integration Service'))
     ciudad = models.ManyToManyField('geography.Cities', verbose_name=_('City'))
     class Meta:
         db_table = 'detalle_plan_servicio_integracion'
@@ -196,7 +196,6 @@ class PaymentPlanHeadquarters(BaseModel):  # PlanPagoSedes
         verbose_name = _('Plan de Pago por Sede')
         verbose_name_plural = _('Planes de Pago por Sedes')
         unique_together = ('nombre', 'sede', 'tipo')
-        managed = False
 
 PRICE_TYPES = (
     ('I', _('Inscripcion')),
@@ -238,7 +237,6 @@ class AdministrativeCostTypePromotionCost(BaseModel):
     costo = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('costo administrativo de LC'))
     class Meta:
         db_table = 'promociones_costo_administrativo_costos'
-        managed = False
         verbose_name = _('Administrative Cost Type Promotion Cost')
         verbose_name_plural = _('Administrative Cost Type Promotion Costs')
 
@@ -281,83 +279,3 @@ class CorrelativeLetters(BaseModel):
         db_table = 'letras_correlativos'
         verbose_name = _('Letra Correlativa')
         verbose_name_plural = _('Letras Correlativas')
-
-# ==== Legacy Spanish proxy names (compat layer) ====
-class PreciosTemporadaSedes(SeasonPriceByHeadquarters):
-    class Meta:
-        proxy = True
-        verbose_name = _('Precio por temporada por Sede (legacy)')
-        verbose_name_plural = _('Precios por temporadas por Sedes (legacy)')
-
-class PlanPagoSedes(PaymentPlanHeadquarters):
-    class Meta:
-        proxy = True
-        verbose_name = _('Plan de Pago por Sede (legacy)')
-        verbose_name_plural = _('Planes de Pago por Sedes (legacy)')
-
-class LetrasCorrelativos(CorrelativeLetters):
-    class Meta:
-        proxy = True
-        verbose_name = _('Letra Correlativa (legacy)')
-        verbose_name_plural = _('Letras Correlativas (legacy)')
-
-class PagarEstudio(PayStudies):
-    class Meta:
-        proxy = True
-        verbose_name = _('Pagar Estudio (legacy)')
-        verbose_name_plural = _('Pagar Estudios (legacy)')
-class Promociones(Promotions):
-    class Meta:
-        proxy = True
-        verbose_name = _('Promocion (legacy)')
-        verbose_name_plural = _('Promociones (legacy)')
-
-class Presupuestos(Budget):
-    class Meta:
-        proxy = True
-        verbose_name = _('Presupuesto (legacy)')
-        verbose_name_plural = _('Presupuestos (legacy)')
-class CostoAdministrativo(AdministrativeCost):
-    class Meta:
-        proxy = True
-        verbose_name = _('Costo Administrativo (legacy)')
-        verbose_name_plural = _('Costos Administrativos (legacy)')
-class TiposPromociones(TypesPromotions):
-    class Meta:
-        proxy = True
-        verbose_name = _('Tipo de Promocion (legacy)')
-        verbose_name_plural = _('Tipos de Promociones (legacy)')
-
-class DetallePlanServicioIntegracion(IntegrationServicePlanDetail):
-    class Meta:
-        proxy = True
-        verbose_name = _('Detalle plan servicio integracion (legacy)')
-        verbose_name_plural = _('Detalle planes servicio integracion (legacy)')
-
-class ProveedorPaises(InsuranceProviderCountryPrice):
-    class Meta:
-        proxy = True
-        verbose_name = _('Proveedor seguro precio país (legacy)')
-        verbose_name_plural = _('Proveedor seguros precios país (legacy)')
-class UsuarioInformacionFinanciera(UserFinancialInformation):
-    class Meta:
-        proxy = True
-        verbose_name = _('Información Financiera Usuario (legacy)')
-        verbose_name_plural = _('Informaciones Financiera Usuario (legacy)')
-class CostoAdministrativoPromociones(PromotionAdministrativeCost):
-    class Meta:
-        proxy = True
-        verbose_name = _('Promoción costo administrativo (legacy)')
-        verbose_name_plural = _('Promociones costo administrativo (legacy)')
-class TipoCostoAdministrativoLC(AdministrativeCostType):
-    class Meta:
-        proxy = True
-        verbose_name = _('Tipo de costo administrativo LC (legacy)')
-        verbose_name_plural = _('Tipos de costo administrativo LC (legacy)')
-# Proxy legacy para CostosTipoPromociones
-class CostosTipoPromociones(AdministrativeCostTypePromotionCost):
-    class Meta:
-        proxy = True
-        verbose_name = _('Promocion tipo de costo administrativo (legacy)')
-        verbose_name_plural = _('Promociones tipo de  costo administrativo (legacy)')
-

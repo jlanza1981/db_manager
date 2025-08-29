@@ -11,7 +11,7 @@ import warnings
 class PropertyType(SoftDeletionModel):
     url = models.SlugField(max_length=250)
     descripcion = models.CharField(max_length=60, verbose_name=_('Descripción'))
-    resumen = models.TextField(null=True, blank=True, default='', verbose_name=_('Descripci��n adicional'))
+    resumen = models.TextField(null=True, blank=True, default='', verbose_name=_('Descripcion adicional'))
     multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia_inmuebles_tipo', blank=True, null=True, on_delete=models.PROTECT)
     galeria = models.ManyToManyField('media.Multimedia', blank=True, related_name='galeria', default=True)
 
@@ -36,8 +36,8 @@ class Property(SoftDeletionModel):
     tipo_inmuebles = models.ForeignKey('housing.PropertyType', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Tipo de Inmueble'))
     pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, verbose_name=_('País'))
     ciudad = models.ForeignKey('geography.Cities', on_delete=models.PROTECT, verbose_name=_('Ciudad'))
-    banner = models.ForeignKey('media.Multimedia', related_name='banner', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Banner'))
-    banner_video = models.ForeignKey('media.Multimedia', related_name='banner_video', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Banner Video'))
+    banner = models.ForeignKey('media.Multimedia', related_name='property_banner', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Banner'))
+    banner_video = models.ForeignKey('media.Multimedia', related_name='property_banner_video', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Banner Video'))
     idioma = models.TextField(verbose_name=_('Idioma'))
     capacidad_personas = models.IntegerField(default=0, verbose_name=_('Capacidad'))
     ubicacion = models.URLField(max_length=300, verbose_name=_('Ubicación Google Maps'))

@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'guardian',
     'social_django',
+
 ]
 
 # Apps de dominio (placeholders para futura migración de modelos desde infrastructure)
@@ -73,6 +74,7 @@ LC_APP = [
     'jobs',  # Nueva app empleos
     'news',  # Nueva app notificaciones
     'website',  # App sitio web (nombre corregido)
+    'company_world_exhibitions',
 ]
 
 INSTALLED_APPS = INSTALLED_APPS + LC_APP

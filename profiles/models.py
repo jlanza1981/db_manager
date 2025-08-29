@@ -79,7 +79,7 @@ BUDGET_STUDIES_CHOICES = (
     ('Desde US $25,000.00 o más', _('From US $25,000.00 or more'))
 )
 class UserFinancialInformation(BaseModel):
-    usuario = models.ForeignKey('core.Usuarios', null=True, blank=True, default=None, on_delete=models.SET_NULL)
+    usuario = models.ForeignKey('core.User', null=True, blank=True, default=None, on_delete=models.SET_NULL)
     visa = models.CharField(max_length=2, null=True, blank=True, default='', choices=VISA_CHOICES, verbose_name=_('Do you have a valid visa?'))
     tarjeta_credito = models.CharField(max_length=2, null=True, blank=True, default='', choices=CHOICES_CARD, verbose_name=_('Do you have an international credit card?'))
     opciones_tarjeta_credito = models.CharField(max_length=100, null=True, blank=True, default='', choices=OPTIONS_CARD_CHOICES, verbose_name=_('Which?'))
