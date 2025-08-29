@@ -35,8 +35,8 @@ class ReportType(BaseModel):
     tabla = models.CharField(max_length=50, blank=True, null=True)
     codigo_reporte = models.CharField(max_length=100, blank=True, null=True)
     formato_reporte = models.CharField(max_length=50, choices=FORMAT_CHOICES, blank=True, null=True)
-    agrupar = models.ManyToManyField('crm.ReportGroupInX', through='crm.ReportTypeGroupAssociation')
-    filtros = models.ManyToManyField('crm.ReportFilter', through='crm.ReportTypeFilterAssociation')
+    agrupar = models.ManyToManyField('reports.ReportGroupInX', through='reports.ReportTypeGroupAssociation')
+    filtros = models.ManyToManyField('reports.ReportFilter', through='reports.ReportTypeFilterAssociation')
 
     def __str__(self):
         return self.nombre
@@ -47,8 +47,8 @@ class ReportType(BaseModel):
         verbose_name_plural = _('Tipos de Reporte')
 
 class ReportTypeGroupAssociation(BaseModel):
-    agrupar = models.ForeignKey('crm.ReportGroupInX', on_delete=models.PROTECT)
-    tipo_reporte = models.ForeignKey('crm.ReportType', on_delete=models.PROTECT)
+    agrupar = models.ForeignKey('reports.ReportGroupInX', on_delete=models.PROTECT)
+    tipo_reporte = models.ForeignKey('reports.ReportType', on_delete=models.PROTECT)
 
     class Meta:
         db_table = 'tabla_reportes_agrupar_xtabla'
@@ -56,8 +56,8 @@ class ReportTypeGroupAssociation(BaseModel):
         verbose_name_plural = _('Asociaciones Grupo/Reporte')
 
 class ReportTypeFilterAssociation(BaseModel):
-    filtro = models.ForeignKey('crm.ReportFilter', on_delete=models.PROTECT)
-    tipo_reporte = models.ForeignKey('crm.ReportType', on_delete=models.PROTECT)
+    filtro = models.ForeignKey('reports.ReportFilter', on_delete=models.PROTECT)
+    tipo_reporte = models.ForeignKey('reports.ReportType', on_delete=models.PROTECT)
 
     class Meta:
         db_table = 'tabla_reportes_filtros'
@@ -65,7 +65,7 @@ class ReportTypeFilterAssociation(BaseModel):
         verbose_name_plural = _('Asociaciones Filtro/Reporte')
 
 class ReportField(BaseModel):
-    tabla = models.ForeignKey('crm.ReportType', on_delete=models.CASCADE)
+    tabla = models.ForeignKey('reports.ReportType', on_delete=models.CASCADE)
     nombre = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
@@ -74,7 +74,7 @@ class ReportField(BaseModel):
         verbose_name_plural = _('Campos de los Reporte')
 
 class ReportFilterOption(BaseModel):
-    filtro = models.ForeignKey('crm.ReportFilter', null=True, on_delete=models.CASCADE)
+    filtro = models.ForeignKey('reports.ReportFilter', null=True, on_delete=models.CASCADE)
     nombre = models.CharField(max_length=50, blank=True, null=True)
     tipo = models.CharField(max_length=50, blank=True, null=True)
     multiple = models.BooleanField(default=False)

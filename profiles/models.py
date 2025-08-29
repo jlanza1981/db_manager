@@ -88,7 +88,7 @@ class UserFinancialInformation(BaseModel):
     horario_contacto = models.CharField(max_length=200, null=True, blank=True, default='', choices=CONTACT_HOURS, verbose_name=_('Preferred contact method'))
     id_pagar_estudios = models.ForeignKey('finance.PayStudies', null=True, blank=True, on_delete=models.SET_NULL)
     id_presupuesto_estudios = models.ForeignKey('finance.Budget', null=True, blank=True, on_delete=models.SET_NULL)
-    id_horario_contacto = models.ForeignKey('crm.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
+    id_horario_contacto = models.ForeignKey('catalog.ContactSchedule', null=True, blank=True, on_delete=models.SET_NULL)
     class Meta:
         db_table = 'usuario_informacion_finaciera'
         managed = False

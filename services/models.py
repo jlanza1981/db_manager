@@ -4,7 +4,6 @@ from django.utils.text import slugify
 
 from core.models import SoftDeletionModel, BaseModel
 from institutions.models import HeadquartersServicePrice
-from media.models import Multimedia
 from share.pathAndRename import path_and_rename
 
 GROUP_CHOICES = (
@@ -66,8 +65,8 @@ class FacilityBenefits(SoftDeletionModel):
 class CompanyServices(BaseModel):
     nombre = models.CharField(max_length=200, verbose_name=_('Nombre del Servicio'))
     url = models.SlugField(max_length=250, null=False, blank=False)
-    icono = models.ForeignKey(Multimedia, related_name='icono', verbose_name=_('Icono'), on_delete=models.CASCADE)
-    imagen_inicial = models.ForeignKey(Multimedia, null=True, blank=True, related_name='imagen_inicial', verbose_name=_('imagen'), on_delete=models.CASCADE)
+    icono = models.ForeignKey('media.Multimedia', related_name='icono', verbose_name=_('Icono'), on_delete=models.CASCADE)
+    imagen_inicial = models.ForeignKey('media.Multimedia', null=True, blank=True, related_name='imagen_inicial', verbose_name=_('imagen'), on_delete=models.CASCADE)
     grupo = models.CharField(max_length=30, choices=GROUP_CHOICES, default='', null=True, blank=True, verbose_name=_('Grupo'))
 
     def save(self, *args, **kwargs):
