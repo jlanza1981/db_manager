@@ -60,6 +60,19 @@ ENGLISH_LEVELS_CHOICES = (
     (_('A1'), _('Principiante')),
     (_('A2'), _('Principiante / Intermedio')),
 )
+ACHIEVED_CHOICES = (
+    ('', _('Seleccione')),
+    ('Graduado', _('GRADUADO')),
+    ('Estudiando', _('ESTUDIANDO')),
+    ('Otro', _('OTRO'))
+)
+OCCUPATIONS = (
+    ('', _('Seleccione')),
+    ('1', _('Estudiante')),
+    ('2', _('Profesional')),
+    ('3', _('Otro'))
+)
+
 TYPES_PAGES_CHOICES = (
     ('W', _('Web Site')),
     ('E', _('Expomundo')),
@@ -91,4 +104,19 @@ OPTIONS_CARD_CHOICES = (
     ('A través de una institución ﬁnanciera o prestamista', _('Through a financial institution or lender')),
     ('Ninguna', _('None')),
     ('Personal', _('Personal'))
+)
+ONLINE_FORM_CHOICES = (
+    ('S', _('Asignada')),
+    ('R', _('Rechazada')),
+    ('P', _('Pendiente')),
+    ('C', _('Cerrada')),
+)
+TYPE_BANNER = (
+    ('P', _('Principal')),
+    ('S', _('Promocional'))
+)
+TYPE_CATEGORY = (
+    ('I', _('Idiomas')), ('S', _('College')),
+    ('U', _('Bachillerato')),
+     ('C', _('Campamentos'))
 )

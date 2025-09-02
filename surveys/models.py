@@ -2,12 +2,6 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.models import BaseModel
 
-# NOTA: Estos modelos fueron migrados desde infrastructure.models.*
-# Se mantienen los mismos db_table para no alterar el esquema existente.
-# Mientras existan migraciones previas en la app infrastructure que crean estas tablas,
-# se marca managed = False aquí para evitar conflictos de migraciones.
-# Paso futuro: generar migraciones de transferencia (RunSQL / RenameModel) si se desea que surveys administre.
-
 TYPESURVEY = (
     ('nps', _('NPS')),
     ('abierta', _('Abierta')),
@@ -34,7 +28,7 @@ class Survey(BaseModel):
         verbose_name_plural = _('Encuestas')
 
 class ServiceSurveyQuestions(BaseModel):
-    encuesta = models.ForeignKey('surveys.Survey', related_name='questions', on_delete=models.PROTECT)
+    encuesta = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, related_name='service_survey_questions_survey', verbose_name=_('Encuesta'))
     principal_question = models.CharField(max_length=500, default='', verbose_name=_('Pregunta'))
     positive_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
     negative_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
@@ -49,7 +43,7 @@ class ServiceSurveyQuestions(BaseModel):
         verbose_name_plural = _('Preguntas de la encuesta de servicio')
 
 class ServiceSurveyQuestionsOptions(BaseModel):
-    serviceSurveyQuestions = models.ForeignKey('surveys.ServiceSurveyQuestions', related_name='options', on_delete=models.PROTECT)
+    serviceSurveyQuestions = models.ForeignKey('surveys.ServiceSurveyQuestions', on_delete=models.PROTECT, related_name='service_survey_questions_Options_service_survey_questions', verbose_name=_('Pregunta'))
     option = models.CharField(max_length=500, default='', verbose_name=_('Opción de la Pregunta'))
 
     def __str__(self):
@@ -61,9 +55,9 @@ class ServiceSurveyQuestionsOptions(BaseModel):
         verbose_name_plural = _('Opciones de las Preguntas de la encuesta de servicio')
 
 class StudentSurveyResponse(BaseModel):
-    student = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='survey_responses', verbose_name=_('Estudiante'))
-    survey = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, related_name='responses', verbose_name=_('Encuesta'))
-    advisor = models.ForeignKey('core.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='survey_responses_advisor', verbose_name=_('Asesor'))
+    student = models.ForeignKey('core.User', on_delete=models.PROTECT, verbose_name=_('Estudiante'), related_name='survey_responses_student')
+    survey = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, verbose_name=_('Encuesta'), related_name='survey_responses_survey')
+    advisor = models.ForeignKey('core.User', on_delete=models.PROTECT, null=True, blank=True, related_name='survey_responses_advisor', verbose_name=_('Asesor'))
 
     def __str__(self):
         return f"Respuesta de {self.student} a {self.survey.name}"
