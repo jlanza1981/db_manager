@@ -11,24 +11,25 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
-from decouple import Csv, config
+from decouple import Csv, config, UndefinedValueError
+import re
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-p490r#+&e1^oz5r+@b8te(@5(u733b93b1=3kz!a#jjg4(_+p6'
+SECRET_KEY = config('SECRET_KEY', default='insecure-dev-key-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
+# ALLOWED_HOSTS robust parse: split by commas and/or spaces
+_raw_hosts = config('ALLOWED_HOSTS', default='')
+ALLOWED_HOSTS = [h for h in re.split(r'[\s,]+', _raw_hosts.strip()) if h]
 
 
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -47,7 +48,6 @@ INSTALLED_APPS = [
 
 ]
 
-# Apps de dominio (placeholders para futura migración de modelos desde infrastructure)
 LC_APP = [
     'core',
     'geography',
@@ -57,23 +57,23 @@ LC_APP = [
     'marketing',
     'surveys',
     'favorites',
-    'catalog',  # Nueva app catálogo (Category)
-    'media',  # Biblioteca multimedia centralizada
-    'blog',  # Blog depende de media
+    'catalog',
+    'media',
+    'blog',
     'finance',
     'housing',
     'careers',
-    'profiles',  # App perfiles (UserAcademicInfo, UserOccupation, UserFinancialInformation)
+    'profiles',
     'profiling',
-    'services',  # Nueva app de servicios
-    'payments',  # App pagos (tablas legacy)
-    'quotations',  # App cotizaciones
-    'payment_orders',  # App planillas online
-    'events',  # Nueva app eventos
-    'menu',    # Nueva app menú
-    'jobs',  # Nueva app empleos
-    'news',  # Nueva app notificaciones
-    'website',  # App sitio web (nombre corregido)
+    'services',
+    'payments',
+    'quotations',
+    'payment_orders',
+    'events',
+    'menu',
+    'jobs',
+    'news',
+    'website',
     'company_world_exhibitions',
     'appointments',
     'reports',
@@ -114,19 +114,27 @@ TEMPLATES = [
 WSGI_APPLICATION = 'db_manager.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': config('DATABASE_NAME'),
-        'USER': config('DATABASE_USER'),
-        'PASSWORD': config('DATABASE_PASSWORD'),
-        'HOST': config('DATABASE_HOST'),
-        'PORT': config('DATABASE_PORT', cast=int),
+# Database: require Postgres via env; raise error if vars are missing
+try:
+    _db_name = config('DATABASE_NAME')
+    _db_user = config('DATABASE_USER')
+    _db_password = config('DATABASE_PASSWORD')
+    _db_host = config('DATABASE_HOST')
+    _db_port = config('DATABASE_PORT', cast=int)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': _db_name,
+            'USER': _db_user,
+            'PASSWORD': _db_password,
+            'HOST': _db_host,
+            'PORT': _db_port,
+        }
     }
-}
+except UndefinedValueError as e:
+    raise RuntimeError(
+        'Config de base de datos incompleta. Define DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, DATABASE_HOST y DATABASE_PORT en el .env'
+    ) from e
 
 
 # Password validation
@@ -160,14 +168,87 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
+# Static and media
+STATIC_URL = config('STATIC_URL', default='static/')
+STATIC_ROOT = config('STATIC_ROOT', default=str(BASE_DIR / 'staticfiles'))
+MEDIA_URL = config('MEDIA_URL', default='/media/')
+MEDIA_ROOT = config('MEDIA_ROOT', default=str(BASE_DIR / 'media'))
 
-STATIC_URL = 'static/'
+# CORS/CSRF
+_cors_raw = config('CORS_ORIGIN_WHITELIST', default='')
+CORS_ALLOWED_ORIGINS = [o for o in re.split(r'[\s,]+', _cors_raw.strip()) if o]
+# CSRF trusted origins (must include scheme)
+_domain_name = config('DOMAIN_NAME', default='').strip()
+CSRF_TRUSTED_ORIGINS = [o for o in CORS_ALLOWED_ORIGINS]
+if _domain_name:
+    CSRF_TRUSTED_ORIGINS.append(_domain_name)
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
+# Email
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=False, cast=bool)
+EMAIL_HOST = config('EMAIL_HOST', default='')
+EMAIL_PORT = config('EMAIL_PORT', default=25, cast=int)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or 'webmaster@localhost'
+
+# Admins
+_admins_raw = config('DJANGO_ADMINS', default='')
+ADMINS = []
+if _admins_raw:
+    for pair in re.split(r'[\s,]+', _admins_raw.strip()):
+        if ':' in pair:
+            name, email = pair.split(':', 1)
+            name = name.strip()
+            email = email.strip()
+            if name and email:
+                ADMINS.append((name, email))
+MANAGERS = ADMINS
+
+# Domains
+DOMAIN_NAME = _domain_name
+DOMAIN_FRONT = config('DOMAIN_FRONT', default='').strip()
+
+# External integrations / secrets
+JSON_GOOGLE_PATH = config('JSON_GOOGLE_PATH', default='')
+GSUITE_CREDENTIALS_FILE = config('GSUITE_CREDENTIALS_FILE', default='')
+ZOOM_API_ACCOUNT_ID = config('ZOOM_API_ACCOUNT_ID', default='')
+ZOOM_API_KEY = config('ZOOM_API_KEY', default='')
+ZOOM_API_SECRET = config('ZOOM_API_SECRET', default='')
+ZOOM_API_URL = config('ZOOM_API_URL', default='')
+ZOOM_USER_ID = config('ZOOM_USER_ID', default='')
+RECAPTCHA_KEY = config('RECAPTCHA_KEY', default='')
+
+# Celery
+CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='')
+CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='')
+
+# Logging (simple file handler controlled by env path)
+_log_path = config('LOG_FILE_LOCATION', default=str(BASE_DIR / 'errores.log'))
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'ERROR',
+            'class': 'logging.FileHandler',
+            'filename': _log_path,
+            'encoding': 'utf-8',
+        },
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console', 'file'],
+        'level': 'INFO',
+    },
+}
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-# Modelo de usuario personalizado (fase transicional: tabla existente 'usuarios')
+AUTHENTICATION_BACKENDS = (
+    'django.contrib.auth.backends.ModelBackend',
+    'guardian.backends.ObjectPermissionBackend',
+)
 AUTH_USER_MODEL = 'core.User'
+GUARDIAN_GET_INIT_ANONYMOUS_USER = 'core.models.get_anonymous_guardian_user_instance'
