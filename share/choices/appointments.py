@@ -28,12 +28,7 @@ STATUS_APPOINTMENT_ACADEMIC_CHOICES = (
     ('R', _('Reprobado')),
     ('I', _('Inactivo'))
 )
-ACHIEVED_CHOICES = (
-    ('', _('Seleccione')),
-    ('Graduado', _('GRADUADO')),
-    ('Estudiando', _('ESTUDIANDO')),
-    ('Otro', _('OTRO'))
-)
+
 WORKING_CHOICES = (
     ('', _('Seleccione')),
     ('si', _('SI')),

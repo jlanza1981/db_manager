@@ -2,19 +2,14 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from social_core.utils import slugify
 
-# Base y utilidades
 from core.models import SoftDeletionModel, BaseModel
 from media.models import Multimedia
+from share.choices.choices import TYPE_BANNER, TYPE_CATEGORY
 from share.pathAndRename import path_and_rename
 
-# Helper upload
+
 def testimonial_upload_to(instance, filename):
     return path_and_rename('testimonios', filename)
-
-# NOTA DE MIGRACION:
-# Modelos movidos desde infrastructure.models.* a website.models.
-# Para evitar conflictos de migraciones (tablas ya existentes) => managed = False.
-# Se renombran los modelos a inglés manteniendo db_table original.
 
 class Section(BaseModel):
     nombre = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Nombre de Sección'))
@@ -26,20 +21,14 @@ class Section(BaseModel):
         db_table = 'secciones'
         verbose_name = _('Sección')
         verbose_name_plural = _('Secciones')
-        managed = False
-
-TIPO_BANNER = (
-    ('P', _('Principal')),
-    ('S', _('Promocional'))
-)
 
 class Banner(BaseModel):
     def rename_archivo(self, filename):
         return path_and_rename("banners", filename)
 
     multimedia = models.ManyToManyField('media.Multimedia', through='BannerMultimedia')
-    multimedia_movil = models.ManyToManyField('media.Multimedia', through='BannerMultimediaMobile', related_name='movil')
-    tipo = models.CharField(max_length=1, null=False, blank=True, default='P', choices=TIPO_BANNER, verbose_name=_('Tipo de Banner'))
+    multimedia_movil = models.ManyToManyField('media.Multimedia', through='BannerMultimediaMobile')
+    tipo = models.CharField(max_length=1, default='P', choices=TYPE_BANNER, verbose_name=_('Tipo de Banner'))
     fecha_inicio = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Inicio'))
     fecha_final = models.DateField(null=True, blank=True, verbose_name=_('Fecha Final'))
 
@@ -50,11 +39,10 @@ class Banner(BaseModel):
         db_table = 'banners'
         verbose_name = _('Banner')
         verbose_name_plural = _('Banners')
-        managed = False
 
 class BannerMultimedia(SoftDeletionModel):
-    banner = models.ForeignKey(Banner, related_name='banner', on_delete=models.CASCADE)
-    multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia', on_delete=models.CASCADE)
+    banner = models.ForeignKey(Banner, on_delete=models.PROTECT, verbose_name=_('Banner'), related_name='banner_banner')
+    multimedia = models.ForeignKey('media.Multimedia', on_delete=models.PROTECT, verbose_name=_('Multimedia'), related_name='multimedia_banner')
     posicion = models.PositiveIntegerField(null=False, blank=False, default=1, verbose_name=_('Posición'))
     titulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Titulo'))
     subtitulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Subtitulo'))
@@ -63,7 +51,8 @@ class BannerMultimedia(SoftDeletionModel):
 
     class Meta:
         db_table = 'banners_multimedia'
-        managed = False
+        verbose_name = _('Multimedia de Banners')
+        verbose_name_plural = _('Multimedia de Banners')
 
 class BannerMultimediaMobile(SoftDeletionModel):
     banner = models.ForeignKey('website.Banner', related_name='banner_movil', on_delete=models.CASCADE)
@@ -76,13 +65,12 @@ class BannerMultimediaMobile(SoftDeletionModel):
         db_table = 'banners_multimedia_movil'
         verbose_name = _('Banners Multimedia Movil')
         verbose_name_plural = _('Banners Multimedia Movil')
-        managed = False
 
 class BannerSection(BaseModel):
     TIPO = (('P', _('Principal')), ('S', _('Promocional')))
-    banners = models.ForeignKey(Banner, related_name='banners', on_delete=models.CASCADE)
-    pais_seccion = models.ForeignKey('geography.Countries', related_name='pais_seccion', verbose_name=_('País'), on_delete=models.PROTECT)
-    seccion = models.ForeignKey(Section, related_name='secciones', verbose_name=_('Sección de la Pagina'), on_delete=models.PROTECT)
+    banners = models.ForeignKey(Banner, on_delete=models.PROTECT, related_name='banner_section_banners', verbose_name=_('Banners'))
+    pais_seccion = models.ForeignKey('geography.Countries', verbose_name=_('País'), on_delete=models.PROTECT, related_name='banner_section_country')
+    seccion = models.ForeignKey(Section,  verbose_name=_('Sección de la Pagina'), on_delete=models.PROTECT, related_name='banner_section_section')
     tipo = models.CharField(max_length=1, null=False, blank=True, default='P', choices=TIPO, verbose_name=_('Tipo de Banner'))
 
     class Meta:
@@ -90,9 +78,6 @@ class BannerSection(BaseModel):
         verbose_name = _('Banners por Pais y Sección')
         verbose_name_plural = _('Banners por Paises y Secciones')
         unique_together = (('pais_seccion', 'seccion'), )
-        managed = False
-
-
 
 class SeoText(BaseModel):
     titulo = models.CharField(max_length=250, null=False, blank=False, verbose_name=_('Titulo'))
@@ -112,19 +97,18 @@ class SeoText(BaseModel):
 
     class Meta:
         db_table = 'seo_textos'
-        verbose_name = _('Texto SEO')
-        verbose_name_plural = _('Textos SEO')
-        managed = False
+        verbose_name = _('Texto SEO por Pais y Sección')
+        verbose_name_plural = _('Textos SEO por Paises y Secciones')
 
 class Suggestion(BaseModel):
-    nombre = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Nombre'))
-    apellido = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Apellido'))
-    telefono = models.CharField(max_length=20, null=False, blank=False, verbose_name=_('Numero de Teléfono'))
-    email = models.EmailField(max_length=80, null=False, blank=False, db_index=True, verbose_name=_('Correo Electronico'))
-    direccion = models.TextField(null=False, blank=False, verbose_name=_('Dirección'))
-    pais = models.ForeignKey('geography.Countries', null=False, blank=False, on_delete=models.PROTECT)
-    ciudad = models.ForeignKey('geography.Cities', on_delete=models.CASCADE)
-    descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
+    nombre = models.CharField(max_length=100, verbose_name=_('Nombre'))
+    apellido = models.CharField(max_length=100, verbose_name=_('Apellido'))
+    telefono = models.CharField(max_length=20, verbose_name=_('Numero de Teléfono'))
+    email = models.EmailField(max_length=80, db_index=True, verbose_name=_('Correo Electronico'))
+    direccion = models.TextField(verbose_name=_('Dirección'))
+    pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, verbose_name=_('País'), related_name='Suggestion_country')
+    ciudad = models.ForeignKey('geography.Cities', on_delete=models.PROTECT, verbose_name=_('Ciudad'), related_name='Suggestion_city')
+    descripcion = models.TextField(verbose_name=_('Descripción'))
     respondido = models.BooleanField(blank=True, default=False, verbose_name=_('Respondido'))
 
     def __str__(self):
@@ -134,23 +118,18 @@ class Suggestion(BaseModel):
         db_table = 'sugerencias'
         verbose_name = _('Sugerencia')
         verbose_name_plural = _('Sugerencias')
-        managed = False
 
 class CoursesInUserFolder(BaseModel):
-    usuario = models.ForeignKey('core.User', on_delete=models.CASCADE)
-    curso = models.ForeignKey('courses.CampusCourse', on_delete=models.CASCADE, null=True, blank=True)
-    intensidad = models.ForeignKey('courses.Intensity', on_delete=models.CASCADE, null=True, blank=True, default=None)
-    programa = models.ForeignKey('courses.CampusPrograms', on_delete=models.CASCADE, null=True, blank=True, default=None)
+    usuario = models.ForeignKey('core.User', on_delete=models.PROTECT, verbose_name=_('Usuario'), related_name='course_in_user_folder_user')
+    curso = models.ForeignKey('courses.CampusCourse', on_delete=models.PROTECT, null=True, blank=True, default=None, verbose_name=_('Curso'), related_name='course_in_user_folder_course')
+    intensidad = models.ForeignKey('courses.Intensity', on_delete=models.PROTECT, null=True, blank=True, default=None, verbose_name=_('Intensidad'), related_name='course_in_user_folder_intensity')
+    programa = models.ForeignKey('courses.CampusPrograms', on_delete=models.PROTECT, null=True, blank=True, default=None, verbose_name=_('Programa'), related_name='course_in_user_folder_program')
 
     class Meta:
         db_table = 'carpeta_cursos_usuarios'
         verbose_name = _('Curso en la carpeta del usuario')
         verbose_name_plural = _('Cursos en la carpeta del usuario')
-TYPE_CATEGORY = (
-    ('I', _('Idiomas')), ('S', _('College')),
-    ('U', _('Bachillerato')),
-     ('C', _('Campamentos'))
-)
+
 class CategoryDetail(SoftDeletionModel):
     tipo = models.CharField(max_length=1, null=False, blank=True, db_index=True, unique=True, choices=TYPE_CATEGORY)
     titulo = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Titulo'))
@@ -169,10 +148,10 @@ class CategoryDetail(SoftDeletionModel):
         verbose_name_plural = _('Detalles de Categorias')
 
 class DetailCategoryRequirements(BaseModel):
-    detalle = models.ForeignKey('website.CategoryDetail', on_delete=models.CASCADE)
+    detalle = models.ForeignKey('website.CategoryDetail', on_delete=models.PROTECT, verbose_name=_('Detalle de Categoria'), related_name='requirements_detail_category_detail_category')
     titulo = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Titulo'))
     descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
-    imagen = models.ForeignKey('media.Multimedia', null=True, on_delete=models.CASCADE)
+    imagen = models.ForeignKey('media.Multimedia', null=True, on_delete=models.PROTECT)
 
     class Meta:
         db_table = 'detalle_categorias_requisitos'
@@ -180,7 +159,7 @@ class DetailCategoryRequirements(BaseModel):
         verbose_name_plural = _('Requisitos de Detalles de Categorias')
 
 class VideosDetailCategory(BaseModel):
-    detalle = models.ForeignKey('website.CategoryDetail', on_delete=models.PROTECT)
+    detalle = models.ForeignKey('website.CategoryDetail', on_delete=models.PROTECT, verbose_name=_('Detalle de Categoria'), related_name='videos_detail_category_detail_category')
     url_video = models.URLField(max_length=300, null=True, blank=True, default="", verbose_name=_('URL del video'))
 
     class Meta:
@@ -188,10 +167,9 @@ class VideosDetailCategory(BaseModel):
         verbose_name = _('Requisito de Detalle de Categoria')
         verbose_name_plural = _('Requisitos de Detalles de Categorias')
 
-
 class CountriesImagesSection(models.Model):
-    pais_imagen = models.ForeignKey('core.CountriesImages', on_delete=models.CASCADE)
-    seccion = models.ForeignKey('website.Section',on_delete=models.CASCADE)
+    pais_imagen = models.ForeignKey('core.CountriesImages', on_delete=models.PROTECT, verbose_name=_('Imagen de Pais'), related_name='countries_images_section_country')
+    seccion = models.ForeignKey('website.Section',on_delete=models.PROTECT, verbose_name=_('Sección de la Pagina'), related_name='countries_images_section_section')
 
     class Meta:
         db_table = 'paises_imagen_seccion'
@@ -199,15 +177,11 @@ class CountriesImagesSection(models.Model):
         verbose_name_plural = _('Imagenes de Paises por Secciones')
 
 class StudyWork(BaseModel):
-
     pais = models.ManyToManyField('geography.Countries')
-    titulo = models.CharField(
-        max_length=200, null=False, blank=False, verbose_name=_('Titulo'))
-    descripcion = models.TextField(
-        null=False, blank=False, verbose_name=_('Descripción'))
+    titulo = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Titulo'))
+    descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
     multimedia = models.ManyToManyField('media.Multimedia')
-    default = models.BooleanField(
-        default=False, verbose_name=_('Speech de venta por defecto?'))
+    default = models.BooleanField(default=False, verbose_name=_('Speech de venta por defecto?'))
 
 
     def __str__(self):
@@ -220,9 +194,9 @@ class StudyWork(BaseModel):
 
 class StudyWorkCountry(SoftDeletionModel):
     url = models.SlugField(max_length=255, null=False, blank=False)
-    imagen = models.ForeignKey('media.Multimedia', on_delete=models.CASCADE)
+    imagen = models.ForeignKey('media.Multimedia', on_delete=models.PROTECT, verbose_name=_('Imagen'), related_name='study_work_country_image')
     descripcion_pais = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
-    pais = models.ForeignKey('geography.Countries', related_name='pais_pais', on_delete=models.CASCADE)
+    pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, verbose_name=_('Pais'), related_name='study_work_country_country')
 
 
     def save(self, *args, **kwargs):
@@ -239,7 +213,6 @@ class StudyWorkCountry(SoftDeletionModel):
         verbose_name = _('Estudia Trabaja Pais')
         verbose_name_plural = _('Estudia Trabaja Pais')
 
-# === Contenido Web (migrados desde infrastructure) ===
 class WhoWeAre(BaseModel):
     titulo = models.CharField(max_length=100, verbose_name=_('Titulo'))
     vision = models.TextField(verbose_name=_('Visión'))
@@ -247,24 +220,28 @@ class WhoWeAre(BaseModel):
     resena = models.TextField(verbose_name=_('Reseña'))
     quienes_somos = models.TextField(default='', blank=True, verbose_name=_('Quienes Somos'))
     multimedia = models.ManyToManyField('media.Multimedia')
+
     def __str__(self):
         return self.titulo
+
     class Meta:
         db_table = 'quienes_somos'
         verbose_name = _('Quienes Somos')
         verbose_name_plural = _('Quienes Somos')
 
 class Testimonials(SoftDeletionModel):
-    pais = models.ForeignKey('geography.Countries', default='CAN', on_delete=models.CASCADE, verbose_name=_('Pais de Residencia'))
-    secciones = models.ForeignKey('website.Section', null=True, blank=True, on_delete=models.CASCADE, verbose_name=_('Secciones de la Pagina'))
+    pais = models.ForeignKey('geography.Countries', default='CAN', on_delete=models.PROTECT, verbose_name=_('Pais de Residencia'), related_name='testimonials_country')
+    secciones = models.ForeignKey('website.Section', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Secciones de la Pagina'), related_name='testimonials_section')
     nombre = models.CharField(max_length=100, verbose_name=_('Nombre'))
     apellido = models.CharField(max_length=100, verbose_name=_('Apellido'))
     email = models.EmailField(max_length=80, null=True, blank=True, verbose_name=_('Correo Electronico'))
     testimonial = models.TextField(null=True, blank=True, verbose_name=_('Testimonio'))
     archivo = models.FileField(null=True, blank=True, upload_to=testimonial_upload_to, verbose_name=_('Archivo'))
     url_video = models.URLField(max_length=300, null=True, blank=True, default="", verbose_name=_('URL del video de youtube'))
+
     def __str__(self):
         return self.nombre
+
     class Meta:
         db_table = 'testimonios'
         verbose_name = _('Testimonio')
@@ -275,33 +252,38 @@ class SocialResponsibility(BaseModel):
     titulo = models.CharField(max_length=100, verbose_name=_('Titulo'))
     multimedia = models.ManyToManyField('media.Multimedia')
     descripcion = models.TextField(verbose_name=_('Descripción'))
+
     def __str__(self):
         return self.titulo
+
     class Meta:
         db_table = 'responsabilidad_social'
         verbose_name = _('Responsabilidad Social')
         verbose_name_plural = _('Responsabilidades Sociales')
 
-# === Nuevos modelos migrados: Agradecimientos y Preguntas Frecuentes ===
 class Gratitude(BaseModel):
     pais = models.ManyToManyField('geography.Countries')
     titulo = models.CharField(max_length=100, verbose_name=_('Titulo'))
     descripcion = models.TextField(verbose_name=_('Descripción'))
     multimedia = models.ManyToManyField('media.Multimedia')
+
     def __str__(self):
         return self.titulo
+
     class Meta:
         db_table = 'agradecimientos'
         verbose_name = _('Agradecimiento')
         verbose_name_plural = _('Agradecimientos')
 
 class FrequentlyAskedQuestion(BaseModel):
-    secciones = models.ForeignKey('website.Section', null=True, blank=True, on_delete=models.CASCADE, verbose_name=_('Sección de la Pagina'))
+    secciones = models.ForeignKey('website.Section', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Sección de la Pagina'), related_name='faq_section')
     pregunta = models.CharField(max_length=100, unique=True, verbose_name=_('Pregunta'))
     respuesta = models.TextField(null=True, blank=True, verbose_name=_('Respuesta'))
     multimedia = models.ManyToManyField('media.Multimedia')
+
     def __str__(self):
         return self.pregunta
+
     class Meta:
         db_table = 'preguntas_frecuentes'
         verbose_name = _('Pregunta Frecuente')
