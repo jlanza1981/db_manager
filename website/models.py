@@ -26,8 +26,8 @@ class Banner(BaseModel):
     def rename_archivo(self, filename):
         return path_and_rename("banners", filename)
 
-    multimedia = models.ManyToManyField('media.Multimedia', through='BannerMultimedia')
-    multimedia_movil = models.ManyToManyField('media.Multimedia', through='BannerMultimediaMobile')
+    multimedia = models.ManyToManyField('media.Multimedia', through='BannerMultimedia', related_name='banner_multimedia')
+    multimedia_movil = models.ManyToManyField('media.Multimedia', through='BannerMultimediaMobile', related_name='banner_multimedia_movil')
     tipo = models.CharField(max_length=1, default='P', choices=TYPE_BANNER, verbose_name=_('Tipo de Banner'))
     fecha_inicio = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Inicio'))
     fecha_final = models.DateField(null=True, blank=True, verbose_name=_('Fecha Final'))

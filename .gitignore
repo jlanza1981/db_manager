@@ -1,33 +1,30 @@
-migrations
-.idea/
-.vscode/
-*.egg-info
-*.pot
-*.py[co]
-.tox/
+# Python
 __pycache__/
-media_root/
-MANIFEST
-dist/
-docs/_build/
-docs/locale/
-tests/coverage_html/
-tests/.coverage
-build/
-tests/report/
-db.sqlite3
-*.php_cs.cache
-.php_cs.cache
-media_cluster/
-media_root/
-.env/
-.venv
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual envs
 .venv/
+venv/
+.env/
+
+# Environment files
 .env
+.env.local
+.env.*.local
+
+# Django
+*.log
+staticfiles/
+media/
+migrations
+# SQLite (solo dev)
+db.sqlite3
+
+# IDEs/OS
+.vscode/
+.idea/
+.DS_Store
 Thumbs.db
-*.psd
-debug.log
-static/
-gunicorn-err.log
-gunicorn.log
-apivenv/
+
