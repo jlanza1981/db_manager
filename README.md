@@ -40,3 +40,44 @@ Notas
 - Este README captura el contexto inicial solicitado: “librería de acceso a la base de datos de LC Mundo basada en DDD”.
 - Ajustar y ampliar a medida que se concreten contratos y casos de uso.
 
+Flujo de adopción de migraciones (librería DDD)
+- Objetivo: centralizar en esta librería las migraciones de las apps de dominio; los demás sistemas las aplican pero no generan migraciones propias para estas apps.
+
+Preparación
+- Respaldo de base de datos antes de cualquier cambio.
+- Asegurar que los demás sistemas usan las mismas versiones de Django y dependencias que la librería.
+- Verificar que las apps de dominio referencian a las apps de esta librería en INSTALLED_APPS.
+
+En la librería (este repo)
+- Normalización: todas las apps cuentan con paquete migrations/ inicializado.
+- Generar migraciones iniciales/actualizaciones:
+  - Comando general: python manage.py makemigrations
+  - O por app: python manage.py makemigrations geography core institutions courses profiles ...
+- Versionar las migraciones generadas en este repositorio.
+
+En los sistemas consumidores
+- Primera adopción con tablas ya existentes: aplicar migraciones con fake-initial para alinear el estado sin recrear tablas.
+  - Migrar todo: python manage.py migrate --fake-initial
+  - O por app, siguiendo el orden sugerido más abajo: python manage.py migrate geography --fake-initial, etc.
+- Si existen divergencias de esquema (campos que no coinciden):
+  - Crear una migración de ajuste en la librería o regularizar el esquema en BD antes de aplicar.
+  - Evitar generar migraciones locales en los consumidores para estas apps.
+
+Orden sugerido de migraciones por dependencias
+- Base y catálogos: geography, core, catalog, media
+- Institucional y académica: institutions, courses
+- Usuario y perfilamiento: profiles, profiling
+- Relación con clientes y marketing: crm, marketing
+- Financiero y pagos: finance, payments, quotations, payment_orders
+- Servicios y vivienda: services, housing
+- Operativa y registro: appointments, inscriptions, favorites
+- Contenidos y eventos: blog, news, events, menu, website
+- Empleo y carrera: jobs, careers
+- Expos y reportes: company_world_exhibitions, reports
+- Otros: commissions
+
+Buenas prácticas
+- Una sola fuente de verdad para migraciones: esta librería.
+- En consumidores, no crear migraciones nuevas para estas apps.
+- Usar --fake-initial solo en la primera adopción; luego aplicar migrate normal.
+- Mantener pinned la versión de la librería en los consumidores y actualizarla de forma controlada.

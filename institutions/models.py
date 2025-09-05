@@ -61,14 +61,14 @@ class Campus(BaseModel):
     premios = models.ManyToManyField('media.Multimedia', related_name='campus_awards', verbose_name=_('Premios y Reconocimientos'))
     pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, verbose_name=_('Pais'), related_name='campus_country')
     ciudad = models.ForeignKey('geography.Cities', on_delete=models.PROTECT, verbose_name=_('Ciudad'), related_name='campus_city')
-    institucion = models.ForeignKey('institutions.Institution', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='campus_institution')
+    institucion = models.ForeignKey('Institution', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='campus_institution')
     estado_carga = models.CharField(max_length=1, default='G', choices=DATA_LOAD_CAMPUS_CHOICES, verbose_name=_('Estado Carga'))
     estatus = models.CharField(max_length=1, default='A',choices=STATUS_CAMPUS_CHOICES, verbose_name=_('Estatus'))
     publicado_sede = models.BooleanField(default=False, verbose_name=_('Publicado'))
     cursos = models.ManyToManyField('courses.Course', through='courses.CampusCourse')
     is_featured = models.BooleanField(default=False, verbose_name=_('Mostrar en carga inicial'))
     campus = models.BooleanField(default=False, verbose_name=_('Es Campus'))
-    precios_iguales = models.ForeignKey('institutions.Campus', null=True, blank=True, on_delete=models.PROTECT, related_name='campus_equal_prices')
+    precios_iguales = models.ForeignKey('Campus', null=True, blank=True, on_delete=models.PROTECT, related_name='campus_equal_prices')
     clonado_alojamiento = models.BooleanField(default=False, verbose_name=_('Clon de precios en Alojamientos'))
     clonado_recargos = models.BooleanField(default=False, verbose_name=_('Clon de precios en Recargos'))
     clonado_fijos = models.BooleanField(default=False, verbose_name=_('Clon de precios en Costos Fijos'))
@@ -90,7 +90,7 @@ class Campus(BaseModel):
         get_latest_by = 'created_at'
 
 class InstitutionUser(BaseModel):
-    institution = models.ForeignKey('institutions.Institution', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='institution_user_institution')
+    institution = models.ForeignKey('Institution', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='institution_user_institution')
     usuario = models.ForeignKey('core.User', on_delete=models.PROTECT, verbose_name=_('Usuario'), related_name='institution_user_user')
     pais = models.ManyToManyField('geography.Countries', verbose_name=_('Pais'))
 
@@ -102,7 +102,7 @@ class InstitutionUser(BaseModel):
 class InstitutionCalendar(SoftDeletionModel):
     nombre = models.CharField(max_length=100, verbose_name=_('Nombre del Calendario'))
     anno = models.CharField(max_length=100, default='', verbose_name=_('Periodo Academico'))
-    institucion = models.ManyToManyField('institutions.Institution')
+    institucion = models.ManyToManyField('Institution')
     pais = models.ManyToManyField('geography.Countries', verbose_name=_('Pais'))
     categoria = models.ForeignKey('catalog.Categories', on_delete=models.PROTECT, default=1, verbose_name=_('Categorias'), related_name='calendar_institution_category')
 
@@ -112,7 +112,7 @@ class InstitutionCalendar(SoftDeletionModel):
         verbose_name_plural = _('Calendarios Instituciones')
 
 class InstitutionCalendarDetail(BaseModel):
-    calendario = models.ForeignKey('institutions.InstitutionCalendar', on_delete=models.CASCADE)
+    calendario = models.ForeignKey('InstitutionCalendar', on_delete=models.CASCADE)
     fecha_inicio = models.DateTimeField(verbose_name=_('Fecha de Inicio'))
     tipo = models.CharField(max_length=1, default='', verbose_name=_('Tipo de Fecha'))
 
@@ -124,7 +124,7 @@ class InstitutionCalendarDetail(BaseModel):
 
 class InstitutionSchedule(SoftDeletionModel):
     nombre = models.CharField(max_length=100, verbose_name=_('Nombre del Horario'))
-    sede = models.ManyToManyField('institutions.Campus')
+    sede = models.ManyToManyField('Campus')
 
     def __str__(self):
         return self.nombre
@@ -135,7 +135,7 @@ class InstitutionSchedule(SoftDeletionModel):
         verbose_name_plural = _('Horarios Instituciones')
 
 class InstitutionScheduleDetail(BaseModel):
-    horario = models.ForeignKey('institutions.InstitutionSchedule', on_delete=models.CASCADE)
+    horario = models.ForeignKey('InstitutionSchedule', on_delete=models.CASCADE)
     dia = models.IntegerField(default=0, verbose_name=_('Dia de la semana'))
 
     class Meta:
@@ -145,7 +145,7 @@ class InstitutionScheduleDetail(BaseModel):
         get_latest_by = 'id'
 
 class InstitutionSchedulePeriod(BaseModel):
-    horario = models.ForeignKey('institutions.InstitutionScheduleDetail', on_delete=models.PROTECT, verbose_name=_('Horario Detalle'), related_name='institution_schedule_period_period')
+    horario = models.ForeignKey('InstitutionScheduleDetail', on_delete=models.PROTECT, verbose_name=_('Horario Detalle'), related_name='institution_schedule_period_period')
     titulo = models.CharField(max_length=100, default='', verbose_name=_('Titulo del horario'))
     hora_inicio = models.CharField(max_length=10, verbose_name=_('Hora de Inicio'))
     hora_fin = models.CharField(max_length=10, verbose_name=_('Hora Fin'))
@@ -160,7 +160,7 @@ class InstitutionRating(BaseModel):
     usuario = models.ManyToManyField('core.User')
     user_rating = models.DecimalField(max_digits=2, decimal_places=1)
     rating = models.DecimalField(max_digits=2, decimal_places=1)
-    institucion = models.ForeignKey('institutions.Campus', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='institution_rating_institution')
+    institucion = models.ForeignKey('Campus', on_delete=models.PROTECT, verbose_name=_('Institución'), related_name='institution_rating_institution')
 
     class Meta:
         db_table = 'rating_institucion'
@@ -168,7 +168,7 @@ class InstitutionRating(BaseModel):
         verbose_name_plural = _('Calificaciones de la Institución')
 
 class HeadquartersServicePrice(BaseModel):
-    sede = models.ForeignKey('institutions.Campus', on_delete=models.PROTECT, verbose_name=_('Sede'), related_name='headquarters_service_price_campus')
+    sede = models.ForeignKey('Campus', on_delete=models.PROTECT, verbose_name=_('Sede'), related_name='headquarters_service_price_campus')
     tipo_servicio = models.ForeignKey('services.CompanyServices', null=True, blank=True, verbose_name=_('Tipo de Servicio'), on_delete=models.PROTECT, related_name='headquarters_service_price_service_type')
     descripcion_precio = models.CharField(max_length=100, null=False, blank=True, verbose_name=_('Descripción del Servicio'))
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, null=False, blank=True, verbose_name=_('Precio'))

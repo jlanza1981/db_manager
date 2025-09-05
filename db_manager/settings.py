@@ -18,8 +18,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# SECRET_KEY moved to environment; default is only for local dev.
 SECRET_KEY = config('SECRET_KEY', default='insecure-dev-key-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -30,6 +32,8 @@ _raw_hosts = config('ALLOWED_HOSTS', default='')
 ALLOWED_HOSTS = [h for h in re.split(r'[\s,]+', _raw_hosts.strip()) if h]
 
 
+
+# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -48,36 +52,38 @@ INSTALLED_APPS = [
 
 ]
 
+# Apps de dominio (placeholders para futura migración de modelos desde infrastructure)
 LC_APP = [
-    'core',
     'geography',
+    'media',
+    'marketing',
+    'core',
+    'catalog',
     'institutions',
     'courses',
-    'crm',
-    'marketing',
-    'surveys',
-    'favorites',
-    'catalog',
-    'media',
-    'blog',
-    'finance',
-    'housing',
-    'careers',
     'profiles',
     'profiling',
-    'services',
+    'crm',
+    'finance',
     'payments',
     'quotations',
     'payment_orders',
+    'services',
+    'housing',
+    'appointments',
+    'inscriptions',
+    'favorites',
+    'blog',
+    'news',
     'events',
     'menu',
-    'jobs',
-    'news',
     'website',
+    'jobs',
+    'careers',
     'company_world_exhibitions',
-    'appointments',
     'reports',
-    'inscriptions',
+    'commissions',
+    'surveys',
 ]
 
 INSTALLED_APPS = INSTALLED_APPS + LC_APP

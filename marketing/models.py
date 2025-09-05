@@ -19,7 +19,7 @@ class MarketingEvent(BaseModel):
     imagen = models.ForeignKey('media.Multimedia', blank=True, null=True, on_delete=models.PROTECT, related_name='marketing_event_image', verbose_name=_('Imagen del Evento'))
     url_enlace = models.URLField(max_length=300, blank=True, null=True, default='', verbose_name=_('URL del video de youtube'))
     ruta = models.URLField(max_length=500, blank=True, null=True, default='', verbose_name=_('URL Pagina'))
-    expositores = models.ManyToManyField('institutions.Institution', related_name='marketing_events_exhibitor', through='marketing.MarketingEventExhibitor')
+    expositores = models.ManyToManyField('institutions.Institution', related_name='marketing_events_exhibitor', through='MarketingEventExhibitor')
     pais = models.ForeignKey('geography.Countries', blank=True, null=True, on_delete=models.PROTECT, verbose_name=_('País del Evento'), related_name='marketing_event_country')
     ciudad = models.ForeignKey('geography.Cities', blank=True, null=True, on_delete=models.PROTECT, verbose_name=_('Ciudad del Evento'), related_name='marketing_event_city')
     duracion = models.IntegerField(default=60, blank=True, null=True, verbose_name=_('Duración'))
@@ -33,7 +33,7 @@ class MarketingEvent(BaseModel):
         unique_together = ('fecha_evento', 'hora_evento', 'modalidad')
 
 class MarketingEventExhibitor(BaseModel):
-    eventos_marketing = models.ForeignKey('marketing.MarketingEvent', on_delete=models.CASCADE, related_name='marketing_event_exhibitors_eventos_marketing')
+    eventos_marketing = models.ForeignKey('MarketingEvent', on_delete=models.CASCADE, related_name='marketing_event_exhibitors_eventos_marketing')
     institucion = models.ForeignKey('institutions.Institution', on_delete=models.CASCADE, related_name='marketing_event_exhibitors_institucion')
     nombre_webinar = models.CharField(max_length=250, default='', verbose_name=_('Nombre del Webinar'))
     descripcion = models.TextField(max_length=500, default='', blank=True, null=True, verbose_name=_('Breve Descripción'))
@@ -58,8 +58,8 @@ class MarketingEventExhibitor(BaseModel):
 
 class MarketingEventUser(BaseModel):
     usuario = models.ForeignKey('core.User', null=True, blank=True, default=0, on_delete=models.PROTECT, related_name='marketing_event_user_user')
-    evento = models.ForeignKey('marketing.MarketingEvent', null=True, blank=True, default=0, on_delete=models.CASCADE, related_name='marketing_event_user_events')
-    evento_expositor = models.ForeignKey('marketing.MarketingEventExhibitor', related_name='marketing_event_user_event_exhibitors', null=True, blank=True, on_delete=models.CASCADE)
+    evento = models.ForeignKey('MarketingEvent', null=True, blank=True, default=0, on_delete=models.CASCADE, related_name='marketing_event_user_events')
+    evento_expositor = models.ForeignKey('MarketingEventExhibitor', related_name='marketing_event_user_event_exhibitors', null=True, blank=True, on_delete=models.CASCADE)
     zoom_webinar_url = models.TextField(null=True, blank=True)
     escuela = models.ForeignKey('institutions.Campus', null=True, blank=True, default=0, on_delete=models.PROTECT)
     sesion_estdiante = models.BooleanField(_('EventosProximos'), default=False)
@@ -123,7 +123,7 @@ class Webinar(BaseModel):
         verbose_name_plural = _('Webinars')
 
 class UserWebinar(BaseModel):
-    webinar = models.ForeignKey('marketing.Webinar', on_delete=models.PROTECT, related_name='user_webinar_webinar', default=None,null=True)
+    webinar = models.ForeignKey('Webinar', on_delete=models.PROTECT, related_name='user_webinar_webinar', default=None,null=True)
     nombre = models.CharField(max_length=100, default='', verbose_name=_('Nombre'))
     apellido = models.CharField( max_length=100, null=True, blank=True, verbose_name=_('Apellido'))
     email = models.EmailField(max_length=80, default='', verbose_name=_('Correo Electronico'))

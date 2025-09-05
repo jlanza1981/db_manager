@@ -17,7 +17,7 @@ class CommissionType(BaseModel):
 class Commission(BaseModel):
     instituciones = models.ManyToManyField('institutions.Institution')
     categoria = models.ForeignKey('catalog.Categories', related_name='commission_category', on_delete=models.CASCADE)
-    comisiones = models.ManyToManyField('commissions.CommissionType', through='commissions.CommissionTypeCommission')
+    comisiones = models.ManyToManyField('CommissionType', through='CommissionTypeCommission')
     terminos = models.TextField(blank=False, null=False)
 
     class Meta:
@@ -26,8 +26,8 @@ class Commission(BaseModel):
         verbose_name_plural = _('Comisiones')
 
 class CommissionTypeCommission(BaseModel):
-    tipo_comision = models.ForeignKey('commissions.CommissionType', on_delete=models.CASCADE)
-    comision = models.ForeignKey('commissions.Commission', on_delete=models.CASCADE)
+    tipo_comision = models.ForeignKey('CommissionType', on_delete=models.CASCADE)
+    comision = models.ForeignKey('Commission', on_delete=models.CASCADE)
     ganancia = models.DecimalField(max_digits=5, decimal_places=2)
 
     class Meta:

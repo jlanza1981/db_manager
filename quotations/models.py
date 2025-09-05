@@ -43,7 +43,7 @@ class Quotation(BaseModel):
         verbose_name_plural = _('Cotizaciones')
 
 class QuotationCampusCourse(BaseModel):
-    cotizacion = models.ForeignKey('quotations.Quotation', on_delete=models.PROTECT, related_name='quotation_campus_course_quotation')
+    cotizacion = models.ForeignKey('Quotation', on_delete=models.PROTECT, related_name='quotation_campus_course_quotation')
     curso_sede = models.ForeignKey('courses.CampusCourse', null=True, on_delete=models.PROTECT, related_name='quotation_campus_course_campus_course')
     programa_sede = models.ForeignKey('courses.CampusPrograms', null=True, default=None, on_delete=models.PROTECT, related_name='quotation_campus_course_campus_program')
     intensidad = models.ForeignKey('courses.Intensity', null=True, default=None, on_delete=models.PROTECT, related_name='quotation_campus_course_intensity')
@@ -100,7 +100,7 @@ class QuotationCampusCourse(BaseModel):
 
 
 class QuotationExtension(BaseModel):
-    cotizacion_curso = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='extension_quotation_campus_course')
+    cotizacion_curso = models.ForeignKey('QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='extension_quotation_campus_course')
     fecha_inicio = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Inicio'))
     fecha_final = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Final'))
     precio_semana = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=0.0, verbose_name=_('Precio por Semana'))
@@ -114,7 +114,7 @@ class QuotationExtension(BaseModel):
         verbose_name_plural = _('Extensiones de las Cotizaciones')
 
 class QuotationCredit(BaseModel):
-    cotizacion_curso = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='credit_quotation_campus_course')
+    cotizacion_curso = models.ForeignKey('QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='credit_quotation_campus_course')
     monto_abono = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=0.0, verbose_name=_('Monto de la Extension'))
     tipo_abono = models.CharField(max_length=1, choices=QUOTE_CREDIT_TYPES, default='M', null=True, verbose_name=_('Tipo de Abono'))
 
@@ -124,7 +124,7 @@ class QuotationCredit(BaseModel):
         verbose_name_plural = _('Abonos de las Cotizaciones')
 
 class QuotationAdjustmentDatesStart(BaseModel):
-    cotizacion_curso = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT)
+    cotizacion_curso = models.ForeignKey('QuotationCampusCourse', null=True, on_delete=models.PROTECT)
     fecha_inicio = models.DateField(auto_now_add=False, editable=True, blank=True, null=True, verbose_name=_('Fecha de Inicio'))
     fecha_fin = models.DateField(auto_now_add=False, editable=True, blank=True, null=True, verbose_name=_('Fecha de Finalizacion'))
     cantidad_semanas = models.IntegerField(blank=True, null=True, default=0, verbose_name=_('Semanas'))
@@ -135,8 +135,8 @@ class QuotationAdjustmentDatesStart(BaseModel):
         verbose_name_plural = _('Nuevas fechas de inicio de las Cotizaciones')
 
 class QuotationsDiscountsCostAdministrative(BaseModel):
-    cotizacion = models.ForeignKey('quotations.Quotation', on_delete=models.PROTECT, related_name='quotes_discounts_costs_quotation')
-    curso_sede = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='quotes_discounts_costs_campus_course')
+    cotizacion = models.ForeignKey('Quotation', on_delete=models.PROTECT, related_name='quotes_discounts_costs_quotation')
+    curso_sede = models.ForeignKey('QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='quotes_discounts_costs_campus_course')
     programa_sede = models.ForeignKey('courses.CampusPrograms', null=True, default=None, on_delete=models.PROTECT, related_name='quotes_discounts_costs_campus_program')
     intensidad = models.ForeignKey('courses.Intensity', null=True, default=None, on_delete=models.PROTECT, related_name='quotes_discounts_costs_intensity')
     nombre_descuento = models.TextField(null=False, blank=False, default="", verbose_name=_('Nombre del Servicio'))
@@ -150,8 +150,8 @@ class QuotationsDiscountsCostAdministrative(BaseModel):
         verbose_name_plural = _('Descuentos Costo Administrativo de las Cotizaciones')
 
 class QuotesSurcharges(BaseModel):
-    cotizacion = models.ForeignKey('quotations.Quotation', on_delete=models.PROTECT, related_name='quotes_surcharges_quotation')
-    curso_sede = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='quotes_surcharges_campus_course')
+    cotizacion = models.ForeignKey('Quotation', on_delete=models.PROTECT, related_name='quotes_surcharges_quotation')
+    curso_sede = models.ForeignKey('QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='quotes_surcharges_campus_course')
     programa_sede = models.ForeignKey('courses.CampusPrograms', null=True, default=None, on_delete=models.PROTECT, related_name='quotes_surcharges_campus_program')
     intensidad = models.ForeignKey('courses.Intensity', null=True, default=None,on_delete=models.PROTECT, related_name='quotes_surcharges_intensity')
     recargo = models.ForeignKey('finance.SeasonPriceByHeadquarters', blank=True, null=True, on_delete=models.PROTECT, related_name='quotes_surcharges_season_price')

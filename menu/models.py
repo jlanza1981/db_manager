@@ -15,7 +15,7 @@ class Routes(BaseModel):
 class Menu(BaseModel):
     nombre = models.CharField(max_length=30, verbose_name=_('Titulo del Menu'))
     url = models.CharField(blank=True, max_length=255, verbose_name=_('Url'))
-    ruta = models.ForeignKey('menu.Routes', null=True, on_delete=models.PROTECT, verbose_name=_('Ruta'), related_name='menu_routes')
+    ruta = models.ForeignKey('Routes', null=True, on_delete=models.PROTECT, verbose_name=_('Ruta'), related_name='menu_routes')
     icono = models.CharField(blank=True, max_length=50, verbose_name=_('Icono'))
     sistema = models.ForeignKey('core.System', null=True, on_delete=models.PROTECT, verbose_name=_('Sistema'), related_name='menus_system')
     posicion = models.PositiveSmallIntegerField(default=0, verbose_name=_('Posicion'))
