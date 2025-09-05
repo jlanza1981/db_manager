@@ -78,7 +78,7 @@ class CountryService(BaseModel):
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Service Cost (CAD)'))
     posicion = models.PositiveIntegerField(default=1, verbose_name=_('Position'))
     publicado = models.BooleanField(default=False, verbose_name=_('Published'))
-    servicios_lc = models.ForeignKey('services.CompanyServices', on_delete=models.PROTECT, verbose_name=_('Service Type'), related_name='country_service_service')
+    servicios_lc = models.ForeignKey('CompanyServices', on_delete=models.PROTECT, verbose_name=_('Service Type'), related_name='country_service_service')
     multimedia = models.ManyToManyField('media.Multimedia')
     posee_planes = models.BooleanField(default=False, verbose_name=_('Has Plans'))
     url_video = models.URLField(max_length=300, null=True, blank=True, default='', verbose_name=_('YouTube video URL'))
@@ -89,7 +89,7 @@ class CountryService(BaseModel):
         verbose_name_plural = _('Servicios que ofrece la empresa por pais')
 
 class IntegrationServicePlan(BaseModel):
-    servicios_lc_pais = models.ForeignKey('services.CountryService', on_delete=models.PROTECT, verbose_name=_('Integration Service'), related_name='integration_service_plan_service_country')
+    servicios_lc_pais = models.ForeignKey('CountryService', on_delete=models.PROTECT, verbose_name=_('Integration Service'), related_name='integration_service_plan_service_country')
     nombre_plan = models.CharField(max_length=100, unique=True, default='', verbose_name=_('Plan Name'))
     numero_plan = models.CharField(max_length=20, null=True, blank=True, default='', verbose_name=_('Plan Number'))
     descripcion_plan = models.TextField(verbose_name=_('Description'))
@@ -111,7 +111,7 @@ class InsuranceProvider(BaseModel):
     multimedia = models.ManyToManyField('media.Multimedia')
     pais = models.ManyToManyField('geography.Countries', through='finance.InsuranceProviderCountryPrice')
     activo = models.BooleanField(default=True, verbose_name=_('Active'))
-    servicio = models.ForeignKey('services.CompanyServices', on_delete=models.PROTECT, verbose_name=_('Service Type'), related_name='insurance_provider_service')
+    servicio = models.ForeignKey('CompanyServices', on_delete=models.PROTECT, verbose_name=_('Service Type'), related_name='insurance_provider_service')
 
     def __str__(self):
         return self.nombre
@@ -130,7 +130,7 @@ class QuotationService(BaseModel):
     curso_sede = models.ForeignKey('courses.CampusCourse', null=True, on_delete=models.PROTECT, verbose_name=_('Curso Sede'), related_name='quotation_service_campus_course')
     programa_sede = models.ForeignKey('courses.CampusPrograms', null=True, default=None, on_delete=models.PROTECT, verbose_name=_('Programa Sede'), related_name='quotation_service_campus_program')
     intensidad = models.ForeignKey('courses.Intensity', null=True, default=None, on_delete=models.PROTECT, verbose_name=_('Intensidad'), related_name='quotation_service_intensity')
-    servicio_lc = models.ForeignKey('services.CompanyServices', blank=True, null=True, on_delete=models.PROTECT, verbose_name=_('Detalle Plan Integración'), related_name='quotation_service_company_service')
+    servicio_lc = models.ForeignKey('CompanyServices', blank=True, null=True, on_delete=models.PROTECT, verbose_name=_('Detalle Plan Integración'), related_name='quotation_service_company_service')
     servicio_sede = models.ForeignKey(HeadquartersServicePrice, blank=True, null=True, on_delete=models.PROTECT, verbose_name=_('Precio Servicio Sede'), related_name='quotation_service_headquarters_service_price')
     nombre_servicio_sede = models.TextField(null=False, blank=False, default="", verbose_name=_('Nombre del Servicio'))
     monto = models.DecimalField(max_digits=10, decimal_places=2, null=False, blank=False, default=0, verbose_name=_('Monto del Servicio'))

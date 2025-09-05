@@ -97,9 +97,9 @@ class AdministrativeCostType(SoftDeletionModel):
         verbose_name_plural = _('LC Administrative Cost Types')
 
 class PromotionAdministrativeCost(BaseModel):
-    promocion = models.ForeignKey('finance.Promotions', on_delete=models.PROTECT, verbose_name=_('Promotion'), related_name='promotion_administrative_Cost_promotion')
+    promocion = models.ForeignKey('Promotions', on_delete=models.PROTECT, verbose_name=_('Promotion'), related_name='promotion_administrative_Cost_promotion')
     pais = models.ManyToManyField('geography.Countries', related_name='paises', verbose_name=_('Countries'))
-    tipo = models.ManyToManyField('finance.TypesPromotions', related_name='tipos', verbose_name=_('Promotion Types'))
+    tipo = models.ManyToManyField('TypesPromotions', related_name='tipos', verbose_name=_('Promotion Types'))
 
     class Meta:
         db_table = 'promociones_costo_administrativo'
@@ -122,7 +122,7 @@ class HostingPaymentPlan(BaseModel):
     nombre = models.TextField(null=False, blank=False, verbose_name=_('Nombre del Plan'))
     descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción del plan'))
     costo = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, null=False, blank=False, verbose_name=_('costo del plan'))
-    recargo = models.ForeignKey('finance.Surcharge', on_delete=models.PROTECT, null=False, blank=False, verbose_name=_('informacion de recargo'))
+    recargo = models.ForeignKey('Surcharge', on_delete=models.PROTECT, null=False, blank=False, verbose_name=_('informacion de recargo'))
 
     def __str__(self):
         return self.descripcion
@@ -162,7 +162,7 @@ class TypesFixedPricesByHeadquarters(SoftDeletionModel):
 
 class FixedPricesByHeadquarters(BaseModel):
     sede = models.ForeignKey('institutions.Campus', on_delete=models.PROTECT, verbose_name=_('Sede'), related_name='fixed_prices_by_headquarters_campus')
-    tipo = models.ForeignKey('finance.TypesFixedPricesByHeadquarters', null=True, blank=True, verbose_name=_('Tipo de Precio Fijo'),on_delete=models.PROTECT, related_name='fixed_prices_by_headquarters_type')
+    tipo = models.ForeignKey('TypesFixedPricesByHeadquarters', null=True, blank=True, verbose_name=_('Tipo de Precio Fijo'),on_delete=models.PROTECT, related_name='fixed_prices_by_headquarters_type')
     descripcion_precio = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Descripción del Costo'))
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, null=False, blank=False, verbose_name=_('Precio'))
     descuento = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, null=False, blank=False, verbose_name=_('Descuento'))
@@ -177,8 +177,8 @@ class FixedPricesByHeadquarters(BaseModel):
         unique_together = ('descripcion_precio', 'sede')
 
 class AdministrativeCostTypePromotionCost(BaseModel):
-    costo_administrativo = models.ForeignKey('finance.PromotionAdministrativeCost', verbose_name=_('Costo Administrativo'), on_delete=models.PROTECT, related_name='administrative_cost_type_promotion_cost_administrative_cost')
-    tipo = models.ForeignKey('finance.AdministrativeCostType', on_delete=models.PROTECT, verbose_name=_('Tipo de Costo'), related_name='administrative_cost_type_promotion_cost_type')
+    costo_administrativo = models.ForeignKey('PromotionAdministrativeCost', verbose_name=_('Costo Administrativo'), on_delete=models.PROTECT, related_name='administrative_cost_type_promotion_cost_administrative_cost')
+    tipo = models.ForeignKey('AdministrativeCostType', on_delete=models.PROTECT, verbose_name=_('Tipo de Costo'), related_name='administrative_cost_type_promotion_cost_type')
     pais_moneda = models.ForeignKey('geography.Countries', null=True, default=None, on_delete=models.PROTECT, verbose_name=_('Pais de la Moneda'), related_name='administrative_cost_type_promotion_cost_country_currency')
     costo = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('costo administrativo de LC'))
 
@@ -188,7 +188,7 @@ class AdministrativeCostTypePromotionCost(BaseModel):
         verbose_name_plural = _('Tipos de costos administrativos Costos de promoción')
 
 class SeasonPriceByHeadquarters(BaseModel):
-    plan = models.ForeignKey('finance.PaymentPlanHeadquarters', default=None, on_delete=models.PROTECT, verbose_name=_('Plan de Alojamiento'), related_name='season_price_by_headquarters_plan')
+    plan = models.ForeignKey('PaymentPlanHeadquarters', default=None, on_delete=models.PROTECT, verbose_name=_('Plan de Alojamiento'), related_name='season_price_by_headquarters_plan')
     descripcion = models.CharField(max_length=100, null=False, blank=True, verbose_name=_('Descripción del Costo'))
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, null=False, blank=True, verbose_name=_('Precio'))
     fecha_inicio = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Inicio'))

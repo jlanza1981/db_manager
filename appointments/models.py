@@ -70,7 +70,7 @@ class AppointmentForAcademicConsultation(BaseModel):
         verbose_name_plural = _('Citas para Consultas Académicas')
 
 class AppointmentsCourseInstitution(BaseModel):
-    cita = models.ForeignKey('appointments.Appointment', on_delete=models.CASCADE)
+    cita = models.ForeignKey('Appointment', on_delete=models.CASCADE)
     sede = models.IntegerField(null=False, blank=False, verbose_name=_('Sede'))
     curso_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Cursos Sedes'))
     programa_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Programas Sedes'))
@@ -83,7 +83,7 @@ class AppointmentsCourseInstitution(BaseModel):
 class AppointmentsReservations(BaseModel):
     fecha = models.DateTimeField(default=timezone.now)
     cotizacion_curso = models.ManyToManyField('quotations.QuotationCampusCourse')
-    cita= models.ForeignKey('appointments.Appointment', null=False, blank=False, on_delete=models.CASCADE)
+    cita= models.ForeignKey('Appointment', null=False, blank=False, on_delete=models.CASCADE)
 
     class Meta:
         db_table = 'citas_reservas'
@@ -153,7 +153,7 @@ class Information(BaseModel):
         verbose_name_plural = _('Solicitudes de Información')
 
 class InformationCourseInstitution(BaseModel):
-    informacion = models.ForeignKey('appointments.Information', on_delete=models.PROTECT)
+    informacion = models.ForeignKey('Information', on_delete=models.PROTECT)
     sede = models.IntegerField(null=False, blank=False, verbose_name=_('Sede'))
     curso_sede = models.IntegerField(null=True, blank=True, default=0, verbose_name=_('Cursos'))
 

@@ -22,8 +22,8 @@ class Opportunity(BaseModel):
     citas = models.ManyToManyField('appointments.Appointment')
     cotizaciones = models.ManyToManyField('quotations.Quotation')
     planillas_en_linea = models.ManyToManyField('payment_orders.OnlineRegistrationForm')
-    probabilidad = models.ForeignKey('crm.AssignmentProbability', null=True, on_delete=models.SET_NULL)
-    documentos_viaje = models.ManyToManyField('crm.TravelDocument')
+    probabilidad = models.ForeignKey('AssignmentProbability', null=True, on_delete=models.SET_NULL)
+    documentos_viaje = models.ManyToManyField('TravelDocument')
     oficina = models.ForeignKey('core.Offices', null=True, on_delete=models.PROTECT)
     estatus = models.CharField(max_length=1, choices=STATUS_OPPORTUNITY_CHOICE, default='P')
     visto = models.BooleanField(default=False)
@@ -37,7 +37,7 @@ class IncompleteStudent(BaseModel):
     usuario = models.OneToOneField('core.User', db_index=True, unique=True, on_delete=models.PROTECT, related_name='incomplete_student')
     asesor = models.ForeignKey('core.User', null=True, blank=True, related_name='incomplete_student_advisor', on_delete=models.PROTECT)
     oficina = models.ForeignKey('core.Offices', null=True, on_delete=models.SET_NULL)
-    oportunidad = models.ForeignKey('crm.Opportunity', null=True, blank=True, related_name='incomplete_student_opportunity', on_delete=models.PROTECT)
+    oportunidad = models.ForeignKey('Opportunity', null=True, blank=True, related_name='incomplete_student_opportunity', on_delete=models.PROTECT)
     visto = models.BooleanField(default=False)
     activo = models.BooleanField(default=True)
 
@@ -47,7 +47,7 @@ class IncompleteStudent(BaseModel):
         verbose_name_plural = _('Estudiantes Incompletos')
 
 class OpportunityStatusCycle(BaseModel):
-    opportunity = models.ForeignKey('crm.Opportunity', on_delete=models.PROTECT, related_name='cycle_opportunity')
+    opportunity = models.ForeignKey('Opportunity', on_delete=models.PROTECT, related_name='cycle_opportunity')
     student = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='cycle_student')
     is_active = models.BooleanField(default=True)
 
@@ -57,11 +57,11 @@ class OpportunityStatusCycle(BaseModel):
         verbose_name_plural = _('Ciclos de Estatus Historial de Oportunidades')
 
 class OpportunityStatusHistory(BaseModel):
-    status_line = models.ForeignKey('crm.OpportunityStatusCycle', blank=True, null=True, on_delete=models.PROTECT, related_name='cycle_history')
-    opportunity = models.ForeignKey('crm.Opportunity', blank=True, null=True, related_name='status_history_opportunity', on_delete=models.PROTECT)
+    status_line = models.ForeignKey('OpportunityStatusCycle', blank=True, null=True, on_delete=models.PROTECT, related_name='cycle_history')
+    opportunity = models.ForeignKey('Opportunity', blank=True, null=True, related_name='status_history_opportunity', on_delete=models.PROTECT)
     student = models.ForeignKey('core.User', related_name='status_history_student', on_delete=models.PROTECT, default=None)
-    previous_status = models.ForeignKey('crm.FollowType', blank=True, null=True, default=None, related_name='status_history_previous_status', on_delete=models.SET_NULL)
-    new_status = models.ForeignKey('crm.FollowType', related_name='status_history_new_status', on_delete=models.PROTECT)
+    previous_status = models.ForeignKey('FollowType', blank=True, null=True, default=None, related_name='status_history_previous_status', on_delete=models.SET_NULL)
+    new_status = models.ForeignKey('FollowType', related_name='status_history_new_status', on_delete=models.PROTECT)
     changed_by = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='status_history_changed_by')
 
     class Meta:
@@ -71,7 +71,7 @@ class OpportunityStatusHistory(BaseModel):
 
 
 class OpportunityVisaProcessStatus(BaseModel):
-    oportunidad_estatus_historial = models.ForeignKey('crm.OpportunityStatusHistory', related_name='visa_process_status_history', on_delete=models.PROTECT)
+    oportunidad_estatus_historial = models.ForeignKey('OpportunityStatusHistory', related_name='visa_process_status_history', on_delete=models.PROTECT)
     requires_visa_process = models.BooleanField(default=False, verbose_name=_('¿Requiere Proceso de Visa?'))
     immigration_support = models.FileField(upload_to=immigration_support_upload_to, verbose_name=_('Adjuntar documento'), null=True,  blank=True)
 
@@ -81,7 +81,7 @@ class OpportunityVisaProcessStatus(BaseModel):
         verbose_name_plural = _('Historial de estatus procesos de visa')
 
 class OpportunityStatusLCRegistration(BaseModel):
-    oportunidad_estatus_historial = models.ForeignKey('crm.OpportunityStatusHistory', related_name='lc_registration_status_history', on_delete=models.PROTECT)
+    oportunidad_estatus_historial = models.ForeignKey('OpportunityStatusHistory', related_name='lc_registration_status_history', on_delete=models.PROTECT)
     escuela = models.ForeignKey('institutions.Institution', null=True, blank=True, related_name='lc_registration_school', on_delete=models.PROTECT)
     tiene_registro_lc = models.BooleanField(default=False, verbose_name=_('¿Tienes registro LC?'))
     is_family_group = models.BooleanField(default=False, verbose_name=_('¿Es Grupo Familiar?'))
@@ -99,7 +99,7 @@ class OpportunityStatusLCRegistration(BaseModel):
         verbose_name_plural = _('Registros LC Historial de estatus')
 
 class OpportunityStatusInstitutionRegistration(BaseModel):
-    oportunidad_estatus_historial = models.ForeignKey('crm.OpportunityStatusHistory', related_name='institution_registration_status_history', on_delete=models.PROTECT)
+    oportunidad_estatus_historial = models.ForeignKey('OpportunityStatusHistory', related_name='institution_registration_status_history', on_delete=models.PROTECT)
     escuela = models.ForeignKey('institutions.Institution', related_name='institution_registration_school', on_delete=models.PROTECT, null=True, blank=True)
     planilla = models.ForeignKey('payment_orders.OnlineRegistrationForm', related_name='institution_registration_form_online', null=True, blank=True, on_delete=models.PROTECT)
     cotizacion = models.ForeignKey('quotations.Quotation', related_name='institution_registration_quotation', null=True, blank=True, on_delete=models.PROTECT)
@@ -131,11 +131,11 @@ class FollowType(BaseModel):
         verbose_name_plural = _('Tipos de Seguimiento')
 
 class FollowUp(BaseModel):
-    oportunidad = models.ForeignKey('crm.Opportunity', related_name='followups_opportunity', null=True, on_delete=models.PROTECT)
-    estudiante_incompleto = models.ForeignKey('crm.IncompleteStudent', related_name='followups_incomplete_student', null=True, on_delete=models.PROTECT)
+    oportunidad = models.ForeignKey('Opportunity', related_name='followups_opportunity', null=True, on_delete=models.PROTECT)
+    estudiante_incompleto = models.ForeignKey('IncompleteStudent', related_name='followups_incomplete_student', null=True, on_delete=models.PROTECT)
     usuario = models.ForeignKey('core.User', null=True, blank=True, related_name='followups_user', on_delete=models.PROTECT)
     asesor = models.ForeignKey('core.User', on_delete=models.PROTECT, null=True, related_name='followups_advisor')
-    tipo = models.ForeignKey('crm.FollowType', on_delete=models.PROTECT, null=True, related_name='followups_followup_type')
+    tipo = models.ForeignKey('FollowType', on_delete=models.PROTECT, null=True, related_name='followups_followup_type')
     descripcion = models.CharField(max_length=500, default='')
 
     class Meta:
@@ -144,7 +144,7 @@ class FollowUp(BaseModel):
         verbose_name_plural = _('Seguimientos')
 
 class TravelDocument(BaseModel):
-    oportunidad = models.ForeignKey('crm.Opportunity', on_delete=models.CASCADE)
+    oportunidad = models.ForeignKey('Opportunity', on_delete=models.CASCADE)
     class Meta:
         db_table = 'documentos_viaje_crm'
         verbose_name = _('Documento de viaje de la oportunidad')
@@ -152,7 +152,7 @@ class TravelDocument(BaseModel):
 
 class TravelDocumentDetail(BaseModel):
 
-    documento_viaje = models.ForeignKey('crm.TravelDocument', related_name='details', on_delete=models.CASCADE)
+    documento_viaje = models.ForeignKey('TravelDocument', related_name='details', on_delete=models.CASCADE)
     nombre = models.CharField(max_length=50)
     archivo = models.FileField(max_length=200, upload_to='crm_documentos_viaje')
     estatus = models.CharField(max_length=1, choices=TRAVEL_DOCUMENT_STATUS_CHOICE, default='')
@@ -184,7 +184,7 @@ class AdvisorAudit(BaseModel):
     monto = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=0.0)
     cotizaciones = models.ManyToManyField('quotations.Quotation')
     cotizaciones_externas = models.ManyToManyField('quotations.ExternalQuotation')
-    seguimientos = models.ManyToManyField('crm.FollowUp')
+    seguimientos = models.ManyToManyField('FollowUp')
     planillas = models.ManyToManyField('payment_orders.OnlineRegistrationForm')
     nuevos_leads = models.ManyToManyField('appointments.Information')
 

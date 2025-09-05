@@ -54,7 +54,7 @@ class JobOpportunityCandidates(BaseModel):
     pais = models.ForeignKey('geography.Countries', on_delete=models.PROTECT, related_name='job_Opportunity_candidates_country')
     ciudad = models.ForeignKey('geography.Cities', on_delete=models.PROTECT, related_name='job_Opportunity_candidates_city')
     enterarse = models.ForeignKey('marketing.FindOut', on_delete=models.PROTECT, related_name='job_Opportunity_candidates_find_out', verbose_name=_('¿Cómo se enteró de la vacante?'))
-    cargo = models.ForeignKey('jobs.EmploymentOpportunityPosition', on_delete=models.PROTECT, related_name='job_Opportunity_candidates_position', verbose_name=_('Cargo al que postula'))
+    cargo = models.ForeignKey('EmploymentOpportunityPosition', on_delete=models.PROTECT, related_name='job_Opportunity_candidates_position', verbose_name=_('Cargo al que postula'))
     respondido = models.BooleanField(blank=True, default=False, verbose_name=_('Respondido'))
 
     def __str__(self):

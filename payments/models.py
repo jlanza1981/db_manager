@@ -51,8 +51,8 @@ class OnlineRegistrationPayment(BaseModel):  # PagosEnLinea
 class AssociatedPayment(BaseModel):  # PagosAsociados
     planilla = models.ForeignKey('payment_orders.OnlineRegistrationForm', null=True, on_delete=models.PROTECT, related_name='associated_payment_form')
     cotizacion_curso = models.ForeignKey('quotations.QuotationCampusCourse', null=True, on_delete=models.PROTECT, related_name='associated_payment_quotation_course')
-    pago_online = models.ForeignKey('payments.OnlineRegistrationPayment', null=True, on_delete=models.PROTECT, related_name='associated_payment_online')
-    pago_cotizacion = models.ForeignKey('payments.QuotationPayment', null=True, on_delete=models.PROTECT, related_name='associated_payment_quotation')
+    pago_online = models.ForeignKey('OnlineRegistrationPayment', null=True, on_delete=models.PROTECT, related_name='associated_payment_online')
+    pago_cotizacion = models.ForeignKey('QuotationPayment', null=True, on_delete=models.PROTECT, related_name='associated_payment_quotation')
 
     class Meta:
         db_table = 'pagos_asociados'

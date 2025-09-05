@@ -28,7 +28,7 @@ class Survey(BaseModel):
         verbose_name_plural = _('Encuestas')
 
 class ServiceSurveyQuestions(BaseModel):
-    encuesta = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, related_name='service_survey_questions_survey', verbose_name=_('Encuesta'))
+    encuesta = models.ForeignKey('Survey', on_delete=models.PROTECT, related_name='service_survey_questions_survey', verbose_name=_('Encuesta'))
     principal_question = models.CharField(max_length=500, default='', verbose_name=_('Pregunta'))
     positive_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
     negative_question = models.CharField(max_length=500, blank=True, null=True, verbose_name=_('Pregunta'))
@@ -43,7 +43,7 @@ class ServiceSurveyQuestions(BaseModel):
         verbose_name_plural = _('Preguntas de la encuesta de servicio')
 
 class ServiceSurveyQuestionsOptions(BaseModel):
-    serviceSurveyQuestions = models.ForeignKey('surveys.ServiceSurveyQuestions', on_delete=models.PROTECT, related_name='service_survey_questions_Options_service_survey_questions', verbose_name=_('Pregunta'))
+    serviceSurveyQuestions = models.ForeignKey('ServiceSurveyQuestions', on_delete=models.PROTECT, related_name='service_survey_questions_Options_service_survey_questions', verbose_name=_('Pregunta'))
     option = models.CharField(max_length=500, default='', verbose_name=_('Opción de la Pregunta'))
 
     def __str__(self):
@@ -56,7 +56,7 @@ class ServiceSurveyQuestionsOptions(BaseModel):
 
 class StudentSurveyResponse(BaseModel):
     student = models.ForeignKey('core.User', on_delete=models.PROTECT, verbose_name=_('Estudiante'), related_name='survey_responses_student')
-    survey = models.ForeignKey('surveys.Survey', on_delete=models.PROTECT, verbose_name=_('Encuesta'), related_name='survey_responses_survey')
+    survey = models.ForeignKey('Survey', on_delete=models.PROTECT, verbose_name=_('Encuesta'), related_name='survey_responses_survey')
     advisor = models.ForeignKey('core.User', on_delete=models.PROTECT, null=True, blank=True, related_name='survey_responses_advisor', verbose_name=_('Asesor'))
 
     def __str__(self):
@@ -68,9 +68,9 @@ class StudentSurveyResponse(BaseModel):
         verbose_name_plural = _('Respuestas de Encuestas')
 
 class SurveyResponseDetail(BaseModel):
-    response = models.ForeignKey('surveys.StudentSurveyResponse', on_delete=models.PROTECT, related_name='details', verbose_name=_('Respuesta'))
-    question = models.ForeignKey('surveys.ServiceSurveyQuestions', on_delete=models.PROTECT, related_name='response_details', verbose_name=_('Pregunta'))
-    option_selected = models.ForeignKey('surveys.ServiceSurveyQuestionsOptions', on_delete=models.SET_NULL, null=True, blank=True, related_name='response_details_option', verbose_name=_('Opción Seleccionada'))
+    response = models.ForeignKey('StudentSurveyResponse', on_delete=models.PROTECT, related_name='details', verbose_name=_('Respuesta'))
+    question = models.ForeignKey('ServiceSurveyQuestions', on_delete=models.PROTECT, related_name='response_details', verbose_name=_('Pregunta'))
+    option_selected = models.ForeignKey('ServiceSurveyQuestionsOptions', on_delete=models.SET_NULL, null=True, blank=True, related_name='response_details_option', verbose_name=_('Opción Seleccionada'))
     open_response = models.TextField(null=True, blank=True, verbose_name=_('Respuesta (positive, negative, neutral)'))
     score = models.IntegerField(null=True, blank=True, verbose_name=_('Calificación'), help_text=_('Calificación otorgada por el estudiante (Ej. para NPS: 0-10)'))
 

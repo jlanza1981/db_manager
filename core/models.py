@@ -166,11 +166,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     referido = models.ForeignKey('self', null=True, blank=True, on_delete=models.PROTECT, related_name='asesor_referido', verbose_name=_('Asesor que lo atiende'))
     is_jefe_oficina = models.BooleanField(_('es jefe de oficina'), default=False, help_text=_('Se usa para saber si el usuario es jefe de la oficina a la que pertenece'))
     gerente = models.CharField(choices=MANAGERS, max_length=1, default='')
-    oficina = models.ForeignKey('core.Offices', related_name='usuarios_oficina', null=True, on_delete=models.SET_NULL)
+    oficina = models.ForeignKey('Offices', related_name='usuarios_oficina', null=True, on_delete=models.SET_NULL)
     cargo = models.CharField(max_length=50, default='', null=True, blank=True, verbose_name=_('Cargo de Usuario CRM'))
     enterarse = models.ForeignKey('marketing.FindOut', on_delete=models.PROTECT, null=True, verbose_name=_('¿Cómo te enteraste de LC'))
     pagar_matricula = models.BooleanField(verbose_name=_('Pagar Matricula'), default=False, help_text=_('Permite al usuario asesor pagar las matriculas de clientes por la web'))
-    tipo_asesor = models.ManyToManyField('core.TypeAdvisor', verbose_name=_('¿Tipo de Asesor?'))
+    tipo_asesor = models.ManyToManyField('TypeAdvisor', verbose_name=_('¿Tipo de Asesor?'))
     meta = models.PositiveIntegerField(null=True, blank=True, default=0, verbose_name=_('Meta del Asesor'))
     sesion_blackfriday = models.BooleanField(_('Blackfriday'), default=False)
     sesion_live_canada = models.BooleanField(_('Live Canada Virtual'), default=False)
@@ -203,7 +203,7 @@ def get_anonymous_guardian_user_instance(user):
 
 class GroupProfile(BaseModel):
     group = models.OneToOneField(Group, unique=True, on_delete=models.CASCADE)
-    sistema = models.ForeignKey('core.System', null=True, on_delete=models.CASCADE)
+    sistema = models.ForeignKey('System', null=True, on_delete=models.CASCADE)
 
     def validate_unique(self, exclude=None):
         qs = GroupProfile.objects.filter(sistema=self.sistema)
@@ -240,7 +240,7 @@ class Advisor(BaseModel):
         verbose_name_plural = _('Asesores')
 
 class PasswordRestore(BaseModel):
-    usuario = models.OneToOneField('core.User', on_delete=models.CASCADE)
+    usuario = models.OneToOneField('User', on_delete=models.CASCADE)
     codigo = models.CharField(max_length=130, null=False, blank=False)
     expired = models.BooleanField(verbose_name=_('Expiro codigo'), default=False)
 
@@ -273,7 +273,7 @@ class Offices(BaseModel):
         unique_together = ('pais', 'ciudad', 'direccion')
 
 class OfficeTelephones(BaseModel):
-    oficina = models.ForeignKey('core.Offices', null=False, blank=False, on_delete=models.CASCADE, related_name='core_telefonos_oficina')
+    oficina = models.ForeignKey('Offices', null=False, blank=False, on_delete=models.CASCADE, related_name='core_telefonos_oficina')
     numero = models.CharField( max_length=20, null=False, blank=False, verbose_name=_('Numero'))
 
     def __str__(self):
