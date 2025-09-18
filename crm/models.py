@@ -2,7 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from core.models import BaseModel
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 from share.choices.crm import STATUS_OPPORTUNITY_CHOICE, PAYMENT_STATUS_RECORDS_CHOICE, PROGRAM_TYPE_CHOICE, \
     PAYMENT_METHOD_CHOICE, TRAVEL_DOCUMENT_STATUS_CHOICE, \
@@ -32,6 +32,10 @@ class Opportunity(BaseModel):
         db_table = 'oportunidades'
         verbose_name = _('Oportunidad')
         verbose_name_plural = _('Oportunidades')
+        permissions = [
+            ("view_reassign", "Can view Reasignar"),
+            ("view_closed_opportunities", "Can view Oportunidades Cerradas"),
+        ]
 
 class IncompleteStudent(BaseModel):
     usuario = models.OneToOneField('core.User', db_index=True, unique=True, on_delete=models.PROTECT, related_name='incomplete_student')

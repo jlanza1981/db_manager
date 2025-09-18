@@ -53,6 +53,6 @@ class EnrollmentTemplate(BaseModel):
 
     class Meta:
         db_table = 'plantilla_inscripcion'
-        managed = False
+
         verbose_name = _('Plantilla Inscripción')
         verbose_name_plural = _('Plantillas Inscripción')

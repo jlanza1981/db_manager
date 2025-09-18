@@ -8,3 +8,4 @@ python-decouple==3.8
 setuptools==75.8.0
 wheel==0.45.1
 social-auth-app-django==5.4.3
+PyJWT==2.9.0

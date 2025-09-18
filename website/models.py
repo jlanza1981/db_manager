@@ -4,12 +4,15 @@ from social_core.utils import slugify
 
 from core.models import SoftDeletionModel, BaseModel
 from media.models import Multimedia
-from share.choices.choices import TYPE_BANNER, TYPE_CATEGORY
-from share.pathAndRename import path_and_rename
+from share.choices.choices import TYPE_BANNER, TYPE_CATEGORY, GENDER_CHOICES
+from share.path_and_rename import path_and_rename
 
 
 def testimonial_upload_to(instance, filename):
     return path_and_rename('testimonios', filename)
+
+def advisor_upload_to(instance, filename):
+    return path_and_rename('asesores', filename)
 
 class Section(BaseModel):
     nombre = models.CharField(max_length=100, null=False, blank=False, verbose_name=_('Nombre de Sección'))
@@ -55,8 +58,8 @@ class BannerMultimedia(SoftDeletionModel):
         verbose_name_plural = _('Multimedia de Banners')
 
 class BannerMultimediaMobile(SoftDeletionModel):
-    banner = models.ForeignKey('Banner', related_name='banner_movil', on_delete=models.CASCADE)
-    multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia_movil', on_delete=models.CASCADE)
+    banner = models.ForeignKey('Banner', related_name='banner_movil', on_delete=models.PROTECT)
+    multimedia = models.ForeignKey('media.Multimedia', related_name='multimedia_movil', on_delete=models.PROTECT)
     posicion = models.PositiveIntegerField(null=False, blank=False, default=1, verbose_name=_('Posición'))
     titulo = models.CharField(max_length=500, null=True, blank=True, verbose_name=_('Titulo'))
     url_enlace = models.URLField(max_length=500, null=True, blank=True, default="", verbose_name=_('URL Pagina'))
@@ -288,3 +291,26 @@ class FrequentlyAskedQuestion(BaseModel):
         db_table = 'preguntas_frecuentes'
         verbose_name = _('Pregunta Frecuente')
         verbose_name_plural = _('Preguntas Frecuentes')
+
+class Advisor(BaseModel):
+    #ESTE MODELO ES DE LA SECCION PORQUE LC DE LA PAGINA WEB
+    nombre = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Nombre'))
+    apellido = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Apellido'))
+    cedula = models.CharField(max_length=15, null=False, blank=False, db_index=True, unique=True,         verbose_name=_('Documento de Identidad'))
+    edad = models.PositiveIntegerField(null=False, blank=False, default=0, verbose_name=_('Edad'))
+    descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
+    genero = models.CharField(choices=GENDER_CHOICES, max_length=15, null=False, blank=False, verbose_name=_('Genero'))
+    telefono = models.CharField(max_length=20, null=False, blank=False, verbose_name=_('Teléfono'))
+    correo = models.EmailField(max_length=80, null=False, blank=False, db_index=True, unique=True, verbose_name=_('Correo Electronico'))
+    foto = models.FileField(max_length=200, null=False, blank=False, upload_to=advisor_upload_to, verbose_name=_('Foto'))
+    fecha_nacimiento = models.DateField(auto_now_add=False, editable=True, null=False, blank=False, verbose_name=_('Fecha de Nacimiento'))
+    activo = models.BooleanField(default=True, verbose_name=_('Activo'))
+    pais = models.ForeignKey('geography.Countries', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Pais de Asesoria'))
+
+    def __str__(self):
+        return self.nombre + " " + self.apellido
+
+    class Meta:
+        db_table = 'asesores'
+        verbose_name = _('Asesor')
+        verbose_name_plural = _('Asesores')

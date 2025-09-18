@@ -4,7 +4,7 @@ from django.utils.text import slugify
 
 from core.models import SoftDeletionModel, BaseModel
 from institutions.models import HeadquartersServicePrice
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 GROUP_CHOICES = (
     ('ASESORIA', _('ASESORIA')),

@@ -2,7 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.models import SoftDeletionModel, BaseModel
 from share.choices.choices import GENDER_CHOICES
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 CANDIDATE_STATUS_CHOICES = (
     ('P', _('Pendiente')),

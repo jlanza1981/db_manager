@@ -5,7 +5,7 @@ from core.models import BaseModel
 from share.choices.choices import ONLINE_FORM_CHOICES
 from share.choices.courses import TYPES_DURATION_CHOICES
 from share.choices.quotations import QUOTE_CREDIT_TYPES
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 
 def file_upload_to(instance, filename):
