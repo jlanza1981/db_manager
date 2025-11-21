@@ -64,20 +64,68 @@ En los sistemas consumidores
   - Evitar generar migraciones locales en los consumidores para estas apps.
 
 Orden sugerido de migraciones por dependencias
-- Base y catálogos: geography, core, catalog, media
-- Institucional y académica: institutions, courses
-- Usuario y perfilamiento: profiles, profiling
-- Relación con clientes y marketing: crm, marketing
-- Financiero y pagos: finance, payments, quotations, payment_orders
-- Servicios y vivienda: services, housing
-- Operativa y registro: appointments, inscriptions, favorites
-- Contenidos y eventos: blog, news, events, menu, website
-- Empleo y carrera: jobs, careers
-- Expos y reportes: company_world_exhibitions, reports
-- Otros: commissions
+si existe la base de datos con tablas previas, aplicar --fake-initial para alinear el estado sin recrear tablas.
+borrar de la tabla django_migrations
+agregar campo si es necesario
+ALTER TABLE django_content_type ADD COLUMN name varchar(100) NOT NULL DEFAULT '';
+ejecutar python manage.py showmigrations
+
+python manage.py makemigrations
+python manage.py migrate --plan -v 3
+
+python manage.py migrate --fake geography
+python manage.py migrate --fake core
+python manage.py migrate --fake contenttypes
+python manage.py migrate --fake admin
+python manage.py migrate --fake institutions
+python manage.py migrate --fake finance
+python manage.py migrate --fake crm
+python manage.py migrate --fake courses
+python manage.py migrate --fake quotations
+python manage.py migrate --fake media
+python manage.py migrate --fake services
+python manage.py migrate --fake catalog
+python manage.py migrate --fake careers
+python manage.py migrate --fake marketing
+python manage.py migrate --fake housing
+python manage.py migrate --fake appointments
+python manage.py migrate --fake auth
+python manage.py migrate --fake authtoken
+python manage.py migrate --fake blog
+python manage.py migrate --fake commissions
+python manage.py migrate --fake events
+python manage.py migrate --fake company_world_exhibitions
+python manage.py migrate --fake payment_orders
+python manage.py migrate --fake website
+python manage.py migrate --fake favorites
+python manage.py migrate --fake guardian
+python manage.py migrate --fake inscriptions
+python manage.py migrate --fake jobs
+python manage.py migrate --fake menu
+python manage.py migrate --fake news
+python manage.py migrate --fake payments
+python manage.py migrate --fake profiles
+python manage.py migrate --fake profiling
+python manage.py migrate --fake reports
+python manage.py migrate --fake sessions
+python manage.py migrate --fake social_django
+python manage.py migrate --fake surveys
+
+Normalizaar Permisologia si ya existe la base de datos (solo si es necesario)
+-- Primero limpia los permisos asociados a grupos
+TRUNCATE TABLE auth_group_permissions RESTART IDENTITY CASCADE;
+-- Finalmente limpia la tabla de permisos
+TRUNCATE TABLE auth_permission RESTART IDENTITY CASCADE;
+TRUNCATE TABLE django_content_type RESTART IDENTITY CASCADE;
+python manage.py migrate --run-syncdb
+python manage.py update_permissions
+(Ese comando no existe en Django puro, pero muchas veces se usa con django-extensions. Si no lo tienes, Django regenera permisos automáticamente en cada migrate).
 
 Buenas prácticas
 - Una sola fuente de verdad para migraciones: esta librería.
 - En consumidores, no crear migraciones nuevas para estas apps.
 - Usar --fake-initial solo en la primera adopción; luego aplicar migrate normal.
 - Mantener pinned la versión de la librería en los consumidores y actualizarla de forma controlada.
+
+Instalar en modo editable
+pip install -e .

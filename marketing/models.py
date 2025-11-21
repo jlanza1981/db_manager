@@ -64,6 +64,7 @@ class MarketingEventUser(BaseModel):
     escuela = models.ForeignKey('institutions.Campus', null=True, blank=True, default=0, on_delete=models.PROTECT)
     sesion_estdiante = models.BooleanField(_('EventosProximos'), default=False)
     influencer = models.CharField(max_length=250, null=True, blank=True, default='', verbose_name=_('Influencer'))
+    recordatorio_enviado = models.BooleanField(_('Recordatorio enviado'), default=False)
 
     class Meta:
         db_table = 'usuario_evento'

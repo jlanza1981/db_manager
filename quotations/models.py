@@ -7,7 +7,7 @@ from core.models import BaseModel
 from share.choices.courses import TYPES_DURATION_CHOICES
 from share.choices.quotations import QUOTE_STATUS_CHOICES, OPPORTUNITY_STATE_CHOICES, STATUS_EXTERNAL_QUOTATION_CHOICES, \
     QUOTE_CREDIT_TYPES, ACCOMMODATION_TYPE_CHOICES
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 
 def external_quotes_upload_to(instance, filename):

@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
 from core.models import BaseModel, SoftDeletionModel  # usar soft delete central
 from share.choices.choices import ACCOMMODATION_STATUS_CHOICES
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 
 def furniture_archive_upload_to(instance, filename):
     return path_and_rename('servicios', filename)
@@ -24,7 +24,6 @@ class PropertyType(SoftDeletionModel):
 
     class Meta:
         db_table = 'alojamiento_inmuebles_tipo'
-        managed = False
         verbose_name = _('Property Type')
         verbose_name_plural = _('Property Types')
 

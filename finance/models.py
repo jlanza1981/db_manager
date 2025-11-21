@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.models import BaseModel, SoftDeletionModel
 from share.choices.finance import PRICE_TYPES
+from django.utils import timezone
 
 class Budget(BaseModel):
     nombre = models.CharField(max_length=100)
@@ -203,8 +204,11 @@ class SeasonPriceByHeadquarters(BaseModel):
         verbose_name_plural = _('Precios  por temporadas por Sedes')
 
 class CorrelativeLetters(BaseModel):
-    letra = models.CharField(max_length=1,default='', verbose_name=_('Letra del Correlativo'))
+    letra = models.CharField(max_length=1, default='', verbose_name=_('Letra del Correlativo'))
     tabla = models.CharField(max_length=30, null=True, blank=True, verbose_name=_('Tabla del Correlativo'))
+    document_type = models.CharField(max_length=50)
+    last_number = models.PositiveIntegerField(default=0)
+    year = models.PositiveIntegerField(default=timezone.now().year)
 
     class Meta:
         db_table = 'letras_correlativos'

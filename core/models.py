@@ -4,17 +4,16 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.apps import apps
+from django.utils import timezone  # ensure timezone import
 
 from share.choices.core import VISA_CHOICES, MANAGERS
 from share.choices.choices import GENDER_CHOICES, MARITAL_STATUS_CHOICES, SYSTEM_TYPES_CHOICES
-from share.pathAndRename import path_and_rename
+from share.path_and_rename import path_and_rename
 from django.contrib.auth.models import Group
 
 def user_upload_to(instance, filename):
     return path_and_rename('usuarios', filename)
 
-def advisor_upload_to(instance, filename):
-    return path_and_rename('asesores', filename)
 
 class BaseModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -53,6 +52,42 @@ class System(BaseModel):
         get_latest_by = 'id'
         ordering = ('id',)
 
+# --- RESTORED ApiKeySystem MODEL ---
+class ApiKeySystem(BaseModel):
+    system = models.ForeignKey(System, on_delete=models.CASCADE, related_name='api_keys')
+    name = models.CharField(max_length=50, null=True, blank=True, help_text='Optional key label')
+    key_prefix = models.CharField(max_length=16, db_index=True)
+    hashed_key = models.CharField(max_length=64, unique=True)
+    is_active = models.BooleanField(default=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    last_used_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = 'system_api_keys'
+        verbose_name = 'API Key System'
+        verbose_name_plural = 'API Keys Systems'
+        indexes = [
+            models.Index(fields=['system', 'key_prefix']),
+            models.Index(fields=['is_active']),
+        ]
+        constraints = [
+            models.UniqueConstraint(fields=['system', 'key_prefix'], name='uniq_system_key_prefix')
+        ]
+
+    def __str__(self):
+        return f"{self.system.nombre}::{self.key_prefix}"
+
+    def mark_used(self):
+        self.last_used_at = timezone.now()
+        self.save(update_fields=['last_used_at'])
+
+    def revoke(self):
+        self.is_active = False
+        self.revoked_at = timezone.now()
+        self.save(update_fields=['is_active', 'revoked_at'])
+
+# --- FIXED UserManager (removing corrupted fields) ---
 class UserManager(BaseUserManager):
     use_in_migrations = False
 
@@ -73,10 +108,8 @@ class UserManager(BaseUserManager):
     def create_superuser(self, email, password, **extra_fields):
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
-
         if extra_fields.get('is_staff') is not True:
             raise ValueError('Superuser must have is_staff=True.')
-
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Superuser must have is_superuser=True.')
 
@@ -192,10 +225,17 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return f"{self.nombre} {self.apellido or ''}".strip()
 
+    def get_full_name(self):
+        full_name = '%s %s' % (self.nombre, self.apellido)
+        return full_name.strip()
+
     class Meta:
         db_table = 'usuarios'
         verbose_name = _('Usuario')
         verbose_name_plural = _('Usuarios')
+        permissions = [
+            ("view_list_student", "Can view Estudiantes"),
+        ]
 
 def get_anonymous_guardian_user_instance(user):
     user, _ = User.objects.get_or_create(email='anonymoususer')
@@ -217,27 +257,7 @@ class GroupProfile(BaseModel):
         verbose_name_plural = _('Perfiles de Grupo')
         ordering = ('group',)
 
-class Advisor(BaseModel):
-    nombre = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Nombre'))
-    apellido = models.CharField(max_length=200, null=False, blank=False, verbose_name=_('Apellido'))
-    cedula = models.CharField(max_length=15, null=False, blank=False, db_index=True, unique=True,         verbose_name=_('Documento de Identidad'))
-    edad = models.PositiveIntegerField(null=False, blank=False, default=0, verbose_name=_('Edad'))
-    descripcion = models.TextField(null=False, blank=False, verbose_name=_('Descripción'))
-    genero = models.CharField(choices=GENDER_CHOICES, max_length=15, null=False, blank=False, verbose_name=_('Genero'))
-    telefono = models.CharField(max_length=20, null=False, blank=False, verbose_name=_('Teléfono'))
-    correo = models.EmailField(max_length=80, null=False, blank=False, db_index=True, unique=True, verbose_name=_('Correo Electronico'))
-    foto = models.FileField(max_length=200, null=False, blank=False, upload_to=advisor_upload_to, verbose_name=_('Foto'))
-    fecha_nacimiento = models.DateField(auto_now_add=False, editable=True, null=False, blank=False, verbose_name=_('Fecha de Nacimiento'))
-    activo = models.BooleanField(default=True, verbose_name=_('Activo'))
-    pais = models.ForeignKey('geography.Countries', null=True, blank=True, on_delete=models.PROTECT, verbose_name=_('Pais de Asesoria'))
 
-    def __str__(self):
-        return self.nombre + " " + self.apellido
-
-    class Meta:
-        db_table = 'asesores'
-        verbose_name = _('Asesor')
-        verbose_name_plural = _('Asesores')
 
 class PasswordRestore(BaseModel):
     usuario = models.OneToOneField('User', on_delete=models.CASCADE)
