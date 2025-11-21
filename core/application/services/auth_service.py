@@ -10,6 +10,10 @@ User = get_user_model()
 
 
 class AuthService:
+    def __init__(self, system_access_service, jwt_service):
+        self.system_access_service = system_access_service
+        self.jwt_service = jwt_service
+
     @staticmethod
     def login(
         email: str, password: str, system_id: int, api_key: str
@@ -32,7 +36,7 @@ class AuthService:
         ).exists():
             return {"success": False, "error": "usuario_no_autorizado_sistema"}
 
-        token_jwt = JwtService.issue(user, system)
+        token_jwt = JwtService.generate_token(user, system)
         return {
             "success": True,
             "user_id": user.id,

@@ -120,3 +120,17 @@ TYPE_CATEGORY = (
     ('U', _('Bachillerato')),
      ('C', _('Campamentos'))
 )
+FIELD_TYPES = [
+    ('text', 'Texto'),
+    ('hidden', 'Oculto'),
+    ('div', 'Div'),
+    ('number', 'Número'),
+    ('select', 'Select'),
+    ('readonly', 'Solo Lectura'),
+    ('radio', 'Radio'),
+    ('checkbox', 'Checkbox'),
+]
+DISCOUNT_TYPES = [
+    ('fixed', _('Fijo')),
+    ('percentage', _('Porcentual')),
+]
