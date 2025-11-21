@@ -32,3 +32,46 @@ STATUS_PAYMENT = (
 EVENT_TYPES = (
     ('expomundo', _('Expomundo')),
 )
+STATUS_PAY_CHOICES = [
+    ('PENDING', 'Pendiente de pago'),
+    ('PAID', 'Pagado'),
+    ('VERIFIED', 'Verificado por Tesorería'),
+    ('CANCELLED', 'Cancelado'),
+]
+DISCOUNT_TYPE = (
+    ('percentage', _('Porcentaje')),
+    ('fixed', _('Monto Fijo')),
+)
+SALE_TYPES = (
+    ('Q', _('Venta con cotización')),
+    ('D', _('Venta directa sin cotización')),
+)
+
+INVOICE_STATUS = (
+    ('B', _('Borrador')),
+    ('I', _('Emitida')),
+    ('PP', _('Parcialmente pagada')),
+    ('P', _('Pagada')),
+    ('A', _('Anulada')),
+    ('PV', _('Pendiente por Verificar por Tesorería')),
+    ('V', _('Verificada por Tesorería')),
+    ('R', _('Reembolsada')),
+)
+# Status from PagosEnLinea
+PAYMENT_STATUS = (
+    ('P', _('Pendiente por verificar')),
+    ('D', _('Disponible')),
+    ('V', _('Verificado')),
+    ('R', _('Rechazado')),
+    ('X', _('Anulado')),
+)
+
+PAYMENT_METHODS = (
+    ('PP', _('PayPal')),
+    ('TC', _('Credit Card')),
+    ('TD', _('Debit Card')),
+    ('TF', _('Bank Transfer')),
+    ('EF', _('Cash')),
+    ('CH', _('Check')),
+    ('OT', _('Other')),
+)

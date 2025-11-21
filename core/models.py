@@ -225,6 +225,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return f"{self.nombre} {self.apellido or ''}".strip()
 
+    def get_full_name(self):
+        full_name = '%s %s' % (self.nombre, self.apellido)
+        return full_name.strip()
+
     class Meta:
         db_table = 'usuarios'
         verbose_name = _('Usuario')

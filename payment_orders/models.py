@@ -1,9 +1,14 @@
+from decimal import Decimal
+
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 from core.models import BaseModel
-from share.choices.choices import ONLINE_FORM_CHOICES
+from share.choices.choices import ONLINE_FORM_CHOICES, FIELD_TYPES
 from share.choices.courses import TYPES_DURATION_CHOICES
+from share.choices.payments import DISCOUNT_TYPE, STATUS_PAY_CHOICES
 from share.choices.quotations import QUOTE_CREDIT_TYPES
 from share.path_and_rename import path_and_rename
 
@@ -94,3 +99,313 @@ class StudentRegistrationForm(BaseModel):
         db_table = 'planilla_inscripcion'
         verbose_name = _('Formulario de inscripción')
         verbose_name_plural = _('Formularios de inscripción')
+
+class PaymentType(BaseModel):
+    code = models.CharField(max_length=2, unique=True, verbose_name=_('Código del Tipo de Pago'))
+    description = models.CharField(max_length=100, verbose_name=_('Descripción del Tipo de Pago'))
+    combined_codes = models.CharField(max_length=10, null=True, blank=True, verbose_name=_('Codigos combinados'))
+
+    def __str__(self):
+        return self.description
+
+    class Meta:
+        db_table = 'payment_type'
+
+
+### este modelo fue pensado para definir las estructura por tipo de pago
+class PaymentStructure(BaseModel):
+    payment_type = models.ForeignKey(
+        'PaymentType',
+        on_delete=models.PROTECT,
+        related_name='structure',
+        verbose_name=_('Tipo de Pago')
+    )
+    is_active = models.BooleanField(default=True)
+    notes = models.TextField(_('Notas'), blank=True)
+    has_discount = models.BooleanField(default=False)
+    choices = models.JSONField(null=True, blank=True)
+
+    def __str__(self):
+        return f'{self.payment_type.code} - {self.payment_type.description}'
+
+    def to_json(self):
+        """
+        Retorna un JSON estructurado con:
+        - Información básica de la estructura
+        - Tipo de pago principal
+        - Fields dinámicos asociados (PaymentStructureFields)
+        """
+        return {
+            "id": self.id,
+            "payment_type": {
+                "id": self.payment_type.id,
+                "name": self.payment_type.description,
+                "code": getattr(self.payment_type, "code", None),
+            },
+            "has_discount": self.has_discount,
+            "notes": self.notes,
+            "is_active": self.is_active,
+            "fields": [
+                {
+                    "id": field.id,
+                    "name": field.name,
+                    "label": field.label,
+                    "field_type": field.field_type,
+                    "choice": field.choices,
+                    "required": field.required,
+                    "order": field.order,
+                    "default_value": field.default_value,
+                    "active": field.active,
+                }
+                for field in self.structure_section_payment_structure.all().order_by("order")
+            ],
+        }
+
+    class Meta:
+        db_table = 'payment_structure'
+        verbose_name = _('Estructura de Pago')
+        verbose_name_plural = _('Estructuras de Pago')
+
+class PaymentStructureFields(BaseModel):
+    payment_structure = models.ForeignKey('PaymentStructure', related_name='structure_section_payment_structure',
+                                          on_delete=models.PROTECT, verbose_name=_('Estructura'))
+    name = models.CharField(max_length=50)  # Ej: "precio", "descuento_pct"
+    label = models.CharField(max_length=100)  # Ej: "Precio", "Descuento (%)"
+    field_type = models.CharField(max_length=20, choices=FIELD_TYPES)
+    choices = models.JSONField(null=True, blank=True)
+    required = models.BooleanField(default=True)
+    readonly = models.BooleanField(default=False)
+    order = models.IntegerField(default=1)
+    default_value = models.CharField(max_length=100, blank=True, null=True)
+    active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f'{self.payment_structure.payment_type}::{self.name}'
+
+    class Meta:
+        db_table = 'payment_structure_section'
+        verbose_name = _('Sección de Estructura de Pago')
+        verbose_name_plural = _('Secciones de Estructura de Pago')
+        ordering = ['order']
+
+class PaymentOrder(BaseModel):
+    order_number = models.CharField(max_length=10, unique=True)
+    student = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='payment_orders')
+    advisor = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='created_orders')
+    opportunity = models.ForeignKey('crm.Opportunity', on_delete=models.PROTECT, null=True, blank=True)
+    quotation = models.ForeignKey('quotations.Quotation', on_delete=models.PROTECT, null=True, blank=True)
+    status = models.CharField(max_length=20, default='PENDING', choices=STATUS_PAY_CHOICES)
+    payment_link_date = models.DateField(auto_now_add=True, null=True, blank=True, verbose_name=_('Fecha de envío del link'))
+    payment_types = models.ManyToManyField('PaymentType', through='PaymentOrderDetails', related_name='payment_types')
+    total_order = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total de la orden'))
+    payment_order_file = models.FileField(max_length=200, null=True, blank=True, upload_to=lambda instance, filename: path_and_rename("payment_order", filename),
+                                          validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
+                                          verbose_name=_('Orden de pago generada'), help_text=_(
+            'PDF de la orden de pago  generada por el sistema, que se enviará al estudiante'))
+
+    @property
+    def calculated_total(self):
+        return self.payment_order_details.aggregate(total=models.Sum('total'))['total'] or Decimal('0.00')
+
+    def __str__(self):
+        return f"Order {self.order_number} - {self.student}"
+
+    def get_order_structure(self, another_program=None):
+        """
+        Retorna un dict con la estructura completa de la orden de pago:
+        - Datos del estudiante
+        - Datos del programa
+        - Conceptos a facturar (tipos de pago con sus montos)
+        """
+        PROGRAM_DEPENDENT_TYPES = ('M', 'B', 'T', 'E', 'L', 'R', 'S', 'W')
+
+        order_json = {
+            "order_number": self.order_number,
+            "student": {
+                "id": self.student.id,
+                "name": str(self.student),
+                "email": getattr(self.student, 'email', None)
+            },
+            "advisor": {
+                "id": self.advisor.id,
+                "name": str(self.advisor)
+            },
+            "status": self.status,
+            "payment_link_date": self.payment_link_date.isoformat() if self.payment_link_date else None,
+            "total_order": float(self.total_order),
+            "calculated_total": float(self.calculated_total),
+            "program": {},
+            "payment_concepts": []
+        }
+
+        # Programa
+        program = getattr(self, 'payment_order_program', None)
+        if program:
+            order_json["program"] = {
+                "program_type": program.program_type.nombre if program.program_type else None,
+                "program_name": program.program.nombre if program.program else program.another_program,
+                "institution": program.institution.nombre if program.institution else None,
+                "country": program.country.nombre if program.country else None,
+                "city": program.city.nombre if program.city else None,
+                "intensity": program.intensity.nombre if program.intensity else None,
+                "start_date": program.start_date.isoformat() if program.start_date else None,
+                "end_date": program.end_date.isoformat() if program.end_date else None,
+                "duration": program.duration,
+                "duration_type": program.duration_type,
+                "price_week": float(program.price_week),
+                "tuition_subtotal": float(program.tuition_subtotal),
+                "material_cost": float(program.material_cost),
+                "material_cost_type": program.material_cost_type.nombre if program.material_cost_type else None,
+                "total_material": float(program.total_material),
+                "total_enrollment": float(program.total_enrollment)
+            }
+        elif another_program:
+            order_json["program"] = another_program
+
+        # Conceptos de pago (detalles)
+        details = self.payment_order_details.select_related('payment_type', 'type_administrative_cost')
+
+        for detail in details:
+            payment_code = getattr(detail.payment_type, 'code', None)
+
+            # Tipos dependientes del programa
+            if program and payment_code in PROGRAM_DEPENDENT_TYPES:
+                # Concepto de matrícula
+                tuition_amount = float(program.tuition_subtotal)
+                order_json["payment_concepts"].append({
+                    "payment_type_code": payment_code,
+                    "payment_type_name": f"{detail.payment_type.description} (Matrícula)",
+                    "amount": tuition_amount,
+                    "discount_type": None,
+                    "discount_amount": 0.0,
+                    "sub_total": tuition_amount
+                })
+
+                # Concepto de material (si aplica)
+                if program.total_material > 0:
+                    order_json["payment_concepts"].append({
+                        "payment_type_code": payment_code,
+                        "payment_type_name": "Material",
+                        "amount": float(program.total_material),
+                        "discount_type": None,
+                        "discount_amount": 0.0,
+                        "sub_total": float(program.total_material)
+                    })
+            else:
+                # Otros tipos de pago
+                concept = {
+                    "payment_type_code": payment_code,
+                    "payment_type_name": detail.payment_type.description,
+                    "amount": float(detail.amount),
+                    "discount_type": detail.discount_type,
+                    "discount_amount": float(detail.discount_amount),
+                    "sub_total": float(detail.sub_total)
+                }
+
+                # Agregar tipo de costo administrativo si existe
+                if detail.type_administrative_cost:
+                    concept["administrative_cost_type"] = detail.type_administrative_cost.nombre
+
+                order_json["payment_concepts"].append(concept)
+
+        return order_json
+
+    class Meta:
+        db_table = 'payment_order'
+
+class PaymentOrderDetails(BaseModel):
+    payment_order = models.ForeignKey('PaymentOrder', on_delete=models.PROTECT, related_name="payment_order_details")
+    payment_type = models.ForeignKey('PaymentType', on_delete=models.PROTECT)
+    type_administrative_cost = models.ForeignKey('courses.TypesCostMaterial', on_delete=models.PROTECT, null=True, blank=True,
+                                                 related_name='payment_order_administrative_cost_type')
+    discount_type = models.CharField(max_length=10, choices=DISCOUNT_TYPE, null=True, blank=True, default='',
+                                     verbose_name=_('Tipo de descuento'))
+    discount_amount = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
+                                          verbose_name=_('Monto del descuento'))
+    amount = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto neto del pago'))
+    sub_total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total a pagar'))
+
+    def calculate_amount(self):
+        """
+        Calcula el amount automáticamente si el tipo de pago requiere usar datos del programa.
+        """
+        PROGRAM_DEPENDENT_TYPES = ('M', 'B', 'T', 'E', 'L', 'R', 'S', 'W')
+        program = getattr(self.payment_order, 'payment_order_program', None)  # usa related_name de PaymentOrderProgram
+        if getattr(self.payment_type, 'code', None) == PROGRAM_DEPENDENT_TYPES:
+            if program:
+                return program.total_enrollment
+            return Decimal('0.00')
+
+        return Decimal(self.amount or 0).quantize(Decimal('0.01'))
+
+    def get_applied_discount(self):
+        base = Decimal(self.amount)
+        discount = Decimal(self.discount_amount or 0)
+        if self.discount_type == 'percentage' and discount > 0:
+            return (base * discount / Decimal('100')).quantize(Decimal('0.01'))
+        elif self.discount_type == 'fixed' and discount > 0:
+            return min(discount, base).quantize(Decimal('0.01'))
+        return Decimal('0.00')
+
+    @property
+    def calculate_total(self):
+        return (Decimal(self.amount) - self.get_applied_discount()).quantize(Decimal('0.01'))
+
+    def save(self, *args, **kwargs):
+        # calcular amount automáticamente
+        self.amount = self.calculate_amount()
+        # calcular total usando final_total
+        self.sub_total = self.calculate_total
+        super().save(*args, **kwargs)
+
+    class Meta:
+        db_table = 'payment_order_details'
+
+
+class PaymentOrderProgram(BaseModel):
+    payment_order = models.OneToOneField(PaymentOrder, on_delete=models.PROTECT, related_name="payment_order_program")
+    program_type = models.ForeignKey('catalog.Categories', on_delete=models.PROTECT)
+    institution = models.ForeignKey('institutions.Institution', on_delete=models.PROTECT)
+    country = models.ForeignKey('geography.Countries', on_delete=models.PROTECT)
+    city = models.ForeignKey('geography.Cities', on_delete=models.PROTECT)
+    program = models.ForeignKey('courses.Course', null=True, blank=True, default=None, on_delete=models.PROTECT)
+    intensity = models.ForeignKey('courses.Intensity', null=True, blank=True, default=None, on_delete=models.PROTECT)
+    another_program = models.CharField(max_length=255, null=True, blank=True, verbose_name=_('Otro Programa'))
+    start_date = models.DateField(verbose_name=_('Fecha de Inicio'))
+    end_date = models.DateField(null=True, blank=True, verbose_name=_('Fecha de Final'))
+    duration = models.IntegerField(default=0, verbose_name=_('Duracion'))
+    duration_type = models.CharField(max_length=1, choices=TYPES_DURATION_CHOICES, default='w',
+                                     verbose_name=_('Tipo de Duración'))
+    price_week = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
+                                     verbose_name=_('Precio por semana de la matricula'))
+    material_cost = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
+                                        verbose_name=_('Costo de Material'))
+    material_cost_type = models.ForeignKey('courses.TypesCostMaterial', verbose_name=_('Tipo de Costo de Material'), null=True,
+                                           blank=True, on_delete=models.PROTECT,
+                                           related_name='payment_order_material_cost_type')
+
+    @property
+    def tuition_subtotal(self):
+        duration = Decimal(self.duration or 0)
+        price_week = Decimal(self.price_week or 0)
+        return (price_week * duration).quantize(Decimal('0.01'))
+
+    @property
+    def total_material(self):
+        return Decimal(self.material_cost or 0).quantize(Decimal('0.01'))
+
+    @property
+    def total_enrollment(self):
+        return (self.tuition_subtotal + self.total_material).quantize(Decimal('0.01'))
+
+    def clean(self):
+        nombre = (self.program_type.nombre or '').lower()
+        dt = self.duration_type  # 'A' = años, 'S' = semestres, 'w' = semanas
+
+        if nombre == 'idiomas' and dt != 'w':
+            raise ValidationError(_('Los programas de idiomas deben tener duración en semanas.'))
+        if nombre in ('maestria', 'educacion superior') and dt not in ('S', 'A'):
+            raise ValidationError(_('Las maestrías deben tener duración en semestres o años.'))
+
+    class Meta:
+        db_table = 'payment_order_program'
