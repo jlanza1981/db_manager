@@ -1,0 +1,47 @@
+[
+  {
+    "model": "payment_orders.paymentcategory",
+    "pk": 1,
+    "fields": {
+      "code": "ADMINISTRATIVE",
+      "name": "COSTOS ADMINISTRATIVOS",
+      "requires_program": false,
+      "created_at": "2025-12-01T00:00:00Z",
+      "updated_at": "2025-12-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentcategory",
+    "pk": 2,
+    "fields": {
+      "code": "PROGRAM",
+      "name": "PROGRAMA",
+      "requires_program": true,
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentcategory",
+    "pk": 3,
+    "fields": {
+      "code": "ACCOMMODATION",
+      "name": "COSTOS POR VIAJE Y ALOJAMIENTO",
+      "requires_program": false,
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentcategory",
+    "pk": 4,
+    "fields": {
+      "code": "SERVICES",
+      "name": "SERVICIOS ADICIONALES",
+      "requires_program": false,
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  }
+]
+

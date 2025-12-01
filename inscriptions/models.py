@@ -48,7 +48,7 @@ class InstitutionFormOpportunityValue(BaseModel):
         verbose_name_plural = _('Valores Planilla Oportunidad')
 
 class EnrollmentTemplate(BaseModel):
-    institucion = models.ForeignKey('institutions.Institution', on_delete=models.PROTECT, related_name='enrollment_template_institution')
+    institucion = models.ForeignKey('institutions.Institution', blank=True, null=True, on_delete=models.PROTECT, related_name='enrollment_template_institution')
     archivo = models.CharField(max_length=200)
 
     class Meta:

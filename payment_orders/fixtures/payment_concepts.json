@@ -1,0 +1,184 @@
+[
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 1,
+    "fields": {
+      "code": "C",
+      "name": "Registro LC mundo",
+      "category": 1,
+      "is_active": true,
+      "description": "Registro administrativo LC mundo",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 2,
+    "fields": {
+      "code": "F",
+      "name": "Booking Fee",
+      "category": 1,
+      "is_active": true,
+      "description": "Tarifa de reservación de alojamiento",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 3,
+    "fields": {
+      "code": "I",
+      "name": "Inscripción",
+      "category": 2,
+      "is_active": true,
+      "description": "Inscripción al programa académico",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 4,
+    "fields": {
+      "code": "M",
+      "name": "Matrícula",
+      "category": 2,
+      "is_active": true,
+      "description": "Matrícula del programa de estudios",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 5,
+    "fields": {
+      "code": "E",
+      "name": "Extensión de Matrícula",
+      "category": 2,
+      "is_active": true,
+      "description": "Extensión del período de matrícula del programa",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 6,
+    "fields": {
+      "code": "A",
+      "name": "Abono de Matrícula",
+      "category": 2,
+      "is_active": true,
+      "description": "Pago parcial o abono a la matrícula del programa",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 7,
+    "fields": {
+      "code": "H",
+      "name": "HomeStay",
+      "category": 3,
+      "is_active": true,
+      "description": "Alojamiento en casa de familia",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 8,
+    "fields": {
+      "code": "R",
+      "name": "Airport Pick-up",
+      "category": 4,
+      "is_active": true,
+      "description": "Servicio de recogida en el aeropuerto",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 9,
+    "fields": {
+      "code": "D",
+      "name": "Airport Drop-off",
+      "category": 4,
+      "is_active": true,
+      "description": "Servicio de traslado al aeropuerto",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 10,
+    "fields": {
+      "code": "S",
+      "name": "Seguro Médico",
+      "category": 3,
+      "is_active": true,
+      "description": "Seguro médico para estudiantes internacionales",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 11,
+    "fields": {
+      "code": "L",
+      "name": "Custodian Letter",
+      "category": 4,
+      "is_active": true,
+      "description": "Carta de custodia o tutor legal",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 12,
+    "fields": {
+      "code": "V",
+      "name": "Student Services Fee",
+      "category": 4,
+      "is_active": true,
+      "description": "Tarifa de servicios al estudiante",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 13,
+    "fields": {
+      "code": "J",
+      "name": "Servicio de Mensajería",
+      "category": 4,
+      "is_active": true,
+      "description": "Gastos de mensajería y envío de documentos",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymentconcept",
+    "pk": 14,
+    "fields": {
+      "code": "HS",
+      "name": "Homestay Special Diet",
+      "category": 3,
+      "is_active": true,
+      "description": "Dieta especial en casa de familia (vegetariana, sin gluten, etc.)",
+      "created_at": "2025-12-16T00:00:00Z",
+      "updated_at": "2025-12-16T00:00:00Z"
+    }
+  }
+]
