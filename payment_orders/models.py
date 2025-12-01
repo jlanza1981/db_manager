@@ -1,3 +1,5 @@
+import secrets
+from datetime import timedelta
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
@@ -10,6 +12,7 @@ from share.choices.choices import ONLINE_FORM_CHOICES, FIELD_TYPES
 from share.choices.courses import TYPES_DURATION_CHOICES
 from share.choices.payments import DISCOUNT_TYPE, STATUS_PAY_CHOICES
 from share.choices.quotations import QUOTE_CREDIT_TYPES
+from share.generate_correlative import generate_correlative
 from share.path_and_rename import path_and_rename
 
 
@@ -17,6 +20,8 @@ def file_upload_to(instance, filename):
     return path_and_rename('planillas_online', filename)
 def inscription_upload_to(instance, filename):
     return path_and_rename('planillas_lc', filename)
+def payment_order_upload_to(instance, filename):
+    path_and_rename("payment_order", filename)
 
 class OnlineRegistrationForm(BaseModel):
     usuario = models.ForeignKey('core.User', null=True, on_delete=models.PROTECT)
@@ -189,7 +194,7 @@ class PaymentStructureFields(BaseModel):
         ordering = ['order']
 
 class PaymentOrder(BaseModel):
-    order_number = models.CharField(max_length=10, unique=True)
+    order_number = models.CharField(max_length=15, unique=True)
     student = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='payment_orders')
     advisor = models.ForeignKey('core.User', on_delete=models.PROTECT, related_name='created_orders')
     opportunity = models.ForeignKey('crm.Opportunity', on_delete=models.PROTECT, null=True, blank=True)
@@ -198,14 +203,65 @@ class PaymentOrder(BaseModel):
     payment_link_date = models.DateField(auto_now_add=True, null=True, blank=True, verbose_name=_('Fecha de envío del link'))
     payment_types = models.ManyToManyField('PaymentType', through='PaymentOrderDetails', related_name='payment_types')
     total_order = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total de la orden'))
-    payment_order_file = models.FileField(max_length=200, null=True, blank=True, upload_to=lambda instance, filename: path_and_rename("payment_order", filename),
+    payment_order_file = models.FileField(max_length=200, null=True, blank=True, upload_to=payment_order_upload_to,
                                           validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
                                           verbose_name=_('Orden de pago generada'), help_text=_(
             'PDF de la orden de pago  generada por el sistema, que se enviará al estudiante'))
+    link_expires_at = models.DateField(default=None, null=True, blank=True)
+    token = models.CharField(max_length=128, default='', unique=True, db_index=True)
+    consumed = models.BooleanField(default=False)
+
+    def save(self, *args, **kwargs):
+        # Generate payment order number automatically if it doesn't exist
+        if not self.order_number:
+            self.order_number = generate_correlative('payment order', 'PO')
+
+        super().save(*args, **kwargs)
 
     @property
     def calculated_total(self):
-        return self.payment_order_details.aggregate(total=models.Sum('total'))['total'] or Decimal('0.00')
+        return self.payment_order_details.aggregate(sub_total=models.Sum('sub_total'))['sub_total'] or Decimal('0.00')
+
+    def cancel(self) -> bool:
+        if self.status == 'PENDING':
+            self.status = 'CANCELLED'
+            self.save(update_fields=['status', 'updated_at'])
+            return True
+        return False
+
+    def mark_as_paid(self) -> bool:
+        if self.status == 'PENDING':
+            self.status = 'PAID'
+            self.save(update_fields=['status', 'updated_at'])
+            return True
+        return False
+
+    def mark_consumed(self):
+        self.consumed = True
+        self.save(update_fields=["consumed", "updated_at"])
+
+    def verify(self) -> bool:
+        """
+        Verifica la orden por tesorería.
+        Solo se pueden verificar órdenes en estado PAID.
+
+        Returns:
+            bool: True si se verificó, False si no se puede
+        """
+        if self.status == 'PAID':
+            self.status = 'VERIFIED'
+            self.save(update_fields=['status', 'updated_at'])
+            return True
+        return False
+
+    def can_be_updated(self) -> bool:
+        return self.status == 'PENDING'
+
+    def generate_token_and_expiration_date(self, days_valid: int = 7):
+        self.token = secrets.token_urlsafe(32)
+        self.link_expires_at = (timezone.now() + timedelta(days=days_valid)).date()
+        self.save(update_fields=['token', 'link_expires_at', 'updated_at'])
+        return self.token
 
     def __str__(self):
         return f"Order {self.order_number} - {self.student}"

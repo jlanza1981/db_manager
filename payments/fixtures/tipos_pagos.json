@@ -1,0 +1,266 @@
+[
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 1,
+    "fields": {
+      "code": "C",
+      "description": "Costo Administrativo",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 2,
+    "fields": {
+      "code": "I",
+      "description": "Inscripción",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 3,
+    "fields": {
+      "code": "M",
+      "description": "Matricula",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 4,
+    "fields": {
+      "code": "B",
+      "description": "Inscripción y Matricula",
+      "combined_codes": "I,M",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 5,
+    "fields": {
+      "code": "E",
+      "description": "Extension de Matricula",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 6,
+    "fields": {
+      "code": "A",
+      "description": "Abono de Matricula",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 7,
+    "fields": {
+      "code": "IA",
+      "description": "Inscripción y Abono de Matricula",
+      "combined_codes": "I,A",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 8,
+    "fields": {
+      "code": "F",
+      "description": "Booking Fee (reservación de alojamiento)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 9,
+    "fields": {
+      "code": "H",
+      "description": "HomeStay (Alojamiento)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 10,
+    "fields": {
+      "code": "R",
+      "description": "Airport Pick-up (Recogida en el Aeropuerto)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 11,
+    "fields": {
+      "code": "D",
+      "description": "Airport Drop-off (Traslado al Aeropuerto)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 12,
+    "fields": {
+      "code": "BF",
+      "description": "Inscripción, Matricula y Booking Fee",
+      "combined_codes": "I,M,F",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 13,
+    "fields": {
+      "code": "AH",
+      "description": "Abono de Alojamiento",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 14,
+    "fields": {
+      "code": "IF",
+      "description": "Inscripción y Booking Fee",
+      "combined_codes": "I,F",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 15,
+    "fields": {
+      "code": "MF",
+      "description": "Matricula y Booking Fee",
+      "combined_codes": "M,F",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 16,
+    "fields": {
+      "code": "HF",
+      "description": "HomeStay (Alojamiento) y Booking Fee",
+      "combined_codes": "H,F",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 17,
+    "fields": {
+      "code": "U",
+      "description": "Adicionales completos",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 18,
+    "fields": {
+      "code": "T",
+      "description": "Pago Total",
+      "combined_codes": "I,M,F,U",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 19,
+    "fields": {
+      "code": "S",
+      "description": "Seguro Médico",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 20,
+    "fields": {
+      "code": "AF",
+      "description": "Abono de Matricula y Booking Fee",
+      "combined_codes": "A,F",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 21,
+    "fields": {
+      "code": "CL",
+      "description": "Custodian Letter (Carta del tutor)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 22,
+    "fields": {
+      "code": "ST",
+      "description": "Student Services Fee (Servicios al Estudiante)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 23,
+    "fields": {
+      "code": "CF",
+      "description": "Courier Fees (Gastos de mensajería)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "payment_orders.paymenttype",
+    "pk": 24,
+    "fields": {
+      "code": "HS",
+      "description": "Homestay Special Diet (Dieta especial en casa de familia)",
+      "combined_codes": "",
+      "created_at": "2025-11-10T00:00:00Z",
+      "updated_at": "2025-11-10T00:00:00Z"
+    }
+  }
+]

@@ -9,6 +9,14 @@ from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, S
 from share.generate_correlative import generate_correlative
 from share.path_and_rename import path_and_rename
 
+def administrative_document_upload_to(instance, filename):
+    path_and_rename("administrative_document", filename)
+
+def invoice_file_upload_to(instance, filename):
+    path_and_rename("invoice_file", filename)
+
+def payment_proofs_upload_to(instance, filename):
+    path_and_rename("payment_proofs", filename)
 
 class QuotationPayment(BaseModel):  # PagosCotizaciones
     fecha_pago = models.DateTimeField(verbose_name=_('Fecha de Pago'))
@@ -131,14 +139,13 @@ class Invoice(BaseModel):
     # Notes
     notes = models.TextField(null=True, blank=True, verbose_name=_('Notes'))
     administrative_document = models.FileField(max_length=200, null=True, blank=True,
-                                               upload_to=lambda instance, filename: path_and_rename(
-                                                   "administrative_document", filename), validators=[
+                                               upload_to=administrative_document_upload_to, validators=[
             FileExtensionValidator(allowed_extensions=['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx'])],
                                                verbose_name=_('Documento de Referencia'),
                                                help_text=_(
                                                    'Documentos administrativos relacionados (orden de compra, autorización, etc.)'))
     invoice_file = models.FileField(max_length=200, null=True, blank=True,
-                                    upload_to=lambda instance, filename: path_and_rename("invoice_file", filename),
+                                    upload_to=invoice_file_upload_to,
                                     validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
                                     verbose_name=_('Factura generada'), help_text=_(
             'PDF de la factura generada por el sistema, que se enviará al estudiante'))
@@ -364,7 +371,7 @@ class Payment(BaseModel):
     payment_method = models.CharField(max_length=2, choices=PAYMENT_METHODS, default='PP',
                                       verbose_name=_('Método de Pago'))
     payment_proof = models.FileField(max_length=200, null=True, blank=True,
-                                     upload_to=lambda instance, filename: path_and_rename("payment_proofs", filename),
+                                     upload_to=payment_proofs_upload_to,
                                      validators=[
                                          FileExtensionValidator(allowed_extensions=['pdf', 'jpg', 'jpeg', 'png'])],
                                      verbose_name=_('Comprobante de Pago'),
