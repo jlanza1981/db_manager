@@ -65,6 +65,7 @@ LC_APP = [
     'profiling',
     'crm',
     'finance',
+    'billing',
     'payments',
     'quotations',
     'payment_orders',

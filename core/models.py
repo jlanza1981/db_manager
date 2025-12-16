@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.db import models
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
@@ -225,9 +227,32 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return f"{self.nombre} {self.apellido or ''}".strip()
 
+    def identity_document(self):
+        return self.dni if self.dni else self.pasaporte
+
     def get_full_name(self):
         full_name = '%s %s' % (self.nombre, self.apellido)
         return full_name.strip()
+
+    def get_email(self):
+        return self.email.lower()
+
+    def calculate_age(self):
+        if not self.nacimiento:
+            return 0
+        hoy = date.today()
+        return hoy.year - self.nacimiento.year - ((hoy.month, hoy.day) < (self.nacimiento.month, self.nacimiento.day))
+
+    def generate_unique_student_code(self):
+        cod = str(self.id)
+        self.cod_cliente_web = "LC-{}".format('00000000'[len(cod):] + cod)
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.lower()
+        super().save(*args, **kwargs)  # Guarda para que self.id exista
+        if not self.cod_cliente_web:
+            self.generate_unique_student_code()
+            super().save(update_fields=['cod_cliente_web'])
 
     class Meta:
         db_table = 'usuarios'

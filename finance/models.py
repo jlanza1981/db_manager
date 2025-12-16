@@ -204,9 +204,9 @@ class SeasonPriceByHeadquarters(BaseModel):
         verbose_name_plural = _('Precios  por temporadas por Sedes')
 
 class CorrelativeLetters(BaseModel):
-    letra = models.CharField(max_length=1, default='', verbose_name=_('Letra del Correlativo'))
+    letra = models.CharField(max_length=3, default='', verbose_name=_('Letra del Correlativo'))
     tabla = models.CharField(max_length=30, null=True, blank=True, verbose_name=_('Tabla del Correlativo'))
-    document_type = models.CharField(max_length=50)
+    document_type = models.CharField(max_length=50, default='')
     last_number = models.PositiveIntegerField(default=0)
     year = models.PositiveIntegerField(default=timezone.now().year)
 

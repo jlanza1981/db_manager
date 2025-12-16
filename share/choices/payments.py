@@ -37,6 +37,7 @@ STATUS_PAY_CHOICES = [
     ('PAID', 'Pagado'),
     ('VERIFIED', 'Verificado por Tesorería'),
     ('CANCELLED', 'Cancelado'),
+    ('ACTIVE', 'Activa - En proceso de pago'),  # Nueva: recibiendo pagos parciales
 ]
 DISCOUNT_TYPE = (
     ('percentage', _('Porcentaje')),
@@ -65,7 +66,10 @@ PAYMENT_STATUS = (
     ('R', _('Rechazado')),
     ('X', _('Anulado')),
 )
-
+PAYMENT_ALLOCATION_STATUS = (
+    ('PAID', _('PAGADO')),
+    ('PENDDING', _('PENDIENTE')),
+)
 PAYMENT_METHODS = (
     ('PP', _('PayPal')),
     ('TC', _('Credit Card')),
