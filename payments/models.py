@@ -111,7 +111,7 @@ class Payment(BaseModel):
     # Advisor reference
     advisor = models.ForeignKey('core.User', null=True, blank=True, on_delete=models.PROTECT,
                                 related_name='payments_advisor', verbose_name=_('Advisor'))
-    payment_reference_number = models.CharField(max_length=200, null=True, blank=True,
+    payment_reference_number = models.CharField(max_length=50, null=True, blank=True,
                                                 verbose_name=_('Número de Referencia del Pago PayPal, Stripe u otro'))
     # Dates
     payment_date = models.DateTimeField(auto_now_add=True, editable=False, blank=True, null=True,
@@ -140,7 +140,7 @@ class Payment(BaseModel):
     def save(self, *args, **kwargs):
         # Generate payment number automatically
         if not self.payment_number:
-            self.payment_number = generate_correlative('payment', 'PAY-')
+            self.payment_number = generate_correlative('payment', 'PAY')
 
         super().save(*args, **kwargs)
 
@@ -176,7 +176,7 @@ class PaymentAllocation(BaseModel):
         on_delete=models.PROTECT
     )
 
-    concept = models.ForeignKey(
+    payment_concept = models.ForeignKey(
         'payment_orders.PaymentConcept',
         on_delete=models.PROTECT
     )

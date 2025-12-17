@@ -13,9 +13,6 @@ Define categorías generales para clasificar pagos:
 - **ACCOMMODATION**: Relacionados con alojamiento (Booking Fee, HomeStay)
 - **SERVICES**: Servicios adicionales (Traslados, seguros, etc.)
 
-**Campos importantes:**
-- `requires_program`: Indica si requiere un programa asociado
-
 ### 2. PaymentConcept (Concepto de Pago)
 Conceptos atómicos/básicos que se pueden facturar individualmente:
 - C = Registro LC mundo
@@ -28,6 +25,9 @@ Conceptos atómicos/básicos que se pueden facturar individualmente:
 - etc.
 
 Cada concepto está asociado a una categoría.
+
+**Campos importantes:**
+- `requires_program`: Indica si el concepto requiere un programa asociado
 
 ### 3. PaymentType (Tipo de Pago)
 Tipos de pago que pueden ser:
@@ -120,10 +120,10 @@ independent_category = PaymentCategory.objects.get(code='INDEPENDENT')
 independent_types = PaymentType.objects.filter(category=independent_category)
 ```
 
-### Verificar si un tipo requiere programa:
+### Verificar si un concepto requiere programa:
 ```python
-payment_type = PaymentType.objects.get(code='M')
-if payment_type.requires_program:
+payment_concept = PaymentConcept.objects.get(code='M')
+if payment_concept.requires_program:
     # Validar que existe programa asociado
     pass
 ```

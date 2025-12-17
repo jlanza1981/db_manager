@@ -113,7 +113,6 @@ class PaymentCategory(BaseModel):
     """
     code = models.CharField(max_length=20, unique=True, verbose_name=_('Código'))
     name = models.CharField(max_length=100, verbose_name=_('Nombre de la Categoría'))
-    requires_program = models.BooleanField(default=False, verbose_name=_('Requiere Programa'))
 
     def __str__(self):
         return self.name
@@ -137,7 +136,9 @@ class PaymentConcept(BaseModel):
         verbose_name=_('Categoría')
     )
     is_active = models.BooleanField(default=True, verbose_name=_('Activo'))
+    requires_program = models.BooleanField(default=False, verbose_name=_('Requiere Programa'))
     description = models.TextField(blank=True, verbose_name=_('Descripción'))
+    split_order = models.BooleanField(default=False, verbose_name=_('Dividir orden?'), help_text=_('Indica si este concepto debe ir en una orden separada cuando se combina con otros conceptos que requieren programa.'))
 
     def __str__(self):
         return f"{self.code} - {self.name}"
@@ -238,11 +239,11 @@ class PaymentOrder(BaseModel):
                                           verbose_name=_('Orden de pago generada'), help_text=_(
             'PDF de la orden de pago  generada por el sistema, que se enviará al estudiante'))
     link_expires_at = models.DateField(default=None, null=True, blank=True)
-    token = models.CharField(max_length=128, default='', unique=True, db_index=True)
+    token = models.CharField(max_length=128, null=True, blank=True, db_index=True)
     consumed = models.BooleanField(default=False)
     allows_partial_payment = models.BooleanField(default=False, verbose_name=_('Permite pagos parciales'), help_text=_('Si está activo, el estudiante puede pagar por abonos'))
     minimum_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Monto mínimo de abono'), help_text=_('Monto mínimo permitido para cada abono (opcional)'))
-
+    currency = models.CharField(max_length=10, default='USD', verbose_name=_('Moneda'))
     def save(self, *args, **kwargs):
         # Generate payment order number automatically if it doesn't exist
         if not self.order_number:
@@ -511,70 +512,8 @@ class PaymentOrderDetails(BaseModel):
     discount_amount = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
                                           verbose_name=_('Monto del descuento'))
     amount = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto neto del pago'))
+    quantity = models.IntegerField(default=1, verbose_name=_('Duracion'))
     sub_total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total a pagar'))
-
-    @staticmethod
-    def create_from_payment_type(payment_order, payment_type, amount, discount_type=None, discount_amount=Decimal('0.00'), **kwargs):
-        """
-        Crea uno o múltiples PaymentOrderDetails según si el tipo de pago es simple o combinado.
-
-        Args:
-            payment_order: Instancia de PaymentOrder
-            payment_type: Instancia de PaymentType
-            amount: Monto total para este tipo de pago
-            discount_type: Tipo de descuento ('percentage' o 'fixed')
-            discount_amount: Monto o porcentaje del descuento
-            **kwargs: Campos adicionales como type_administrative_cost
-
-        Returns:
-            list: Lista de instancias PaymentOrderDetails creadas
-        """
-        details_created = []
-
-        if payment_type.is_combined:
-            # Tipo combinado: crear un detalle por cada concepto
-            concepts = payment_type.get_concepts()
-            concept_count = concepts.count()
-
-            if concept_count == 0:
-                raise ValidationError(
-                    _('El tipo de pago combinado "{}" no tiene conceptos asociados.').format(payment_type.code)
-                )
-
-            # Dividir el monto entre los conceptos
-            amount_per_concept = (amount / concept_count).quantize(Decimal('0.01'))
-            discount_per_concept = (discount_amount / concept_count).quantize(Decimal('0.01')) if discount_amount else Decimal('0.00')
-
-            for concept in concepts:
-                detail = PaymentOrderDetails(
-                    payment_order=payment_order,
-                    payment_type=payment_type,
-                    concept=concept,
-                    amount=amount_per_concept,
-                    discount_type=discount_type,
-                    discount_amount=discount_per_concept,
-                    **kwargs
-                )
-                detail.save()
-                details_created.append(detail)
-        else:
-            # Tipo simple: crear un solo detalle
-            # Intentar obtener el concepto asociado si existe
-            concept = payment_type.get_concepts().first() if payment_type.get_concepts().exists() else None
-
-            detail = PaymentOrderDetails(
-                payment_order=payment_order,
-                payment_type=payment_type,
-                concept=concept,
-                amount=amount,
-                discount_type=discount_type,
-                discount_amount=discount_amount,
-                **kwargs
-            )
-            detail.save()
-            details_created.append(detail)
-
-        return details_created
 
     def calculate_amount(self):
         """
@@ -582,7 +521,7 @@ class PaymentOrderDetails(BaseModel):
         """
         PROGRAM_DEPENDENT_TYPES = ('M', 'B', 'T', 'E', 'L', 'R', 'S', 'W')
         program = getattr(self.payment_order, 'payment_order_program', None)  # usa related_name de PaymentOrderProgram
-        if getattr(self.payment_type, 'code', None) == PROGRAM_DEPENDENT_TYPES:
+        if getattr(self.payment_concept, 'code', None) == PROGRAM_DEPENDENT_TYPES:
             if program:
                 return program.total_enrollment
             return Decimal('0.00')

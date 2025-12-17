@@ -18,8 +18,8 @@ def user_upload_to(instance, filename):
 
 
 class BaseModel(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('fecha de Emisión'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('fecha de Actualizacion'))
 
     class Meta:
         abstract = True
