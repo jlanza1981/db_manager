@@ -79,3 +79,7 @@ PAYMENT_METHODS = (
     ('CH', _('Check')),
     ('OT', _('Other')),
 )
+CREDIT_STATUS = (
+    ('E', _('Emitido')),
+    ('P', _('Pago')),
+)
