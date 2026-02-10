@@ -1,0 +1,3438 @@
+[
+{
+    "model": "contenttypes.contenttype",
+    "pk": 1,
+    "fields": {
+        "app_label": "admin",
+        "model": "logentry"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 2,
+    "fields": {
+        "app_label": "auth",
+        "model": "permission"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 3,
+    "fields": {
+        "app_label": "auth",
+        "model": "group"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 4,
+    "fields": {
+        "app_label": "contenttypes",
+        "model": "contenttype"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 5,
+    "fields": {
+        "app_label": "sessions",
+        "model": "session"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 6,
+    "fields": {
+        "app_label": "sites",
+        "model": "site"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 7,
+    "fields": {
+        "app_label": "administrador",
+        "model": "sugerencias"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 8,
+    "fields": {
+        "app_label": "administrador",
+        "model": "categoriasevento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 9,
+    "fields": {
+        "app_label": "administrador",
+        "model": "estudiatrabaja"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 10,
+    "fields": {
+        "app_label": "administrador",
+        "model": "oficinastelefonos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 11,
+    "fields": {
+        "app_label": "administrador",
+        "model": "paises"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 12,
+    "fields": {
+        "app_label": "administrador",
+        "model": "horasevento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 13,
+    "fields": {
+        "app_label": "administrador",
+        "model": "evento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 14,
+    "fields": {
+        "app_label": "administrador",
+        "model": "secciones"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 15,
+    "fields": {
+        "app_label": "administrador",
+        "model": "servicios"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 16,
+    "fields": {
+        "app_label": "administrador",
+        "model": "bannersmultimedia"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 17,
+    "fields": {
+        "app_label": "administrador",
+        "model": "estudiatrabajapais"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 18,
+    "fields": {
+        "app_label": "administrador",
+        "model": "multimedia"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 19,
+    "fields": {
+        "app_label": "administrador",
+        "model": "servicios_lc"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 20,
+    "fields": {
+        "app_label": "administrador",
+        "model": "categorias"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 21,
+    "fields": {
+        "app_label": "administrador",
+        "model": "enterarse"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 22,
+    "fields": {
+        "app_label": "administrador",
+        "model": "fechasevento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 23,
+    "fields": {
+        "app_label": "administrador",
+        "model": "tiposervicio"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 24,
+    "fields": {
+        "app_label": "administrador",
+        "model": "paises_imagenes_seccion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 25,
+    "fields": {
+        "app_label": "administrador",
+        "model": "usuario_nivel_academico"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 26,
+    "fields": {
+        "app_label": "administrador",
+        "model": "servicios_lc_pais"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 27,
+    "fields": {
+        "app_label": "administrador",
+        "model": "oportunidadempleopostulados"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 28,
+    "fields": {
+        "app_label": "administrador",
+        "model": "banners"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 29,
+    "fields": {
+        "app_label": "administrador",
+        "model": "oportunidadempleo"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 30,
+    "fields": {
+        "app_label": "administrador",
+        "model": "usuario_ocupacion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 31,
+    "fields": {
+        "app_label": "administrador",
+        "model": "agradecimientos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 32,
+    "fields": {
+        "app_label": "administrador",
+        "model": "cargosoportunidadempleo"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 33,
+    "fields": {
+        "app_label": "administrador",
+        "model": "preguntasfrecuentes"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 34,
+    "fields": {
+        "app_label": "administrador",
+        "model": "quienessomos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 35,
+    "fields": {
+        "app_label": "administrador",
+        "model": "responsabilidadsocial"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 36,
+    "fields": {
+        "app_label": "administrador",
+        "model": "favoritos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 37,
+    "fields": {
+        "app_label": "administrador",
+        "model": "ciudades"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 38,
+    "fields": {
+        "app_label": "administrador",
+        "model": "oficinas"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 39,
+    "fields": {
+        "app_label": "administrador",
+        "model": "proveedor_seguros"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 40,
+    "fields": {
+        "app_label": "administrador",
+        "model": "informacion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 41,
+    "fields": {
+        "app_label": "administrador",
+        "model": "usuarios"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 42,
+    "fields": {
+        "app_label": "administrador",
+        "model": "paises_imagenes"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 43,
+    "fields": {
+        "app_label": "administrador",
+        "model": "testimonios"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 44,
+    "fields": {
+        "app_label": "institucion",
+        "model": "cursos_sedes"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 45,
+    "fields": {
+        "app_label": "institucion",
+        "model": "curso_fechas"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 46,
+    "fields": {
+        "app_label": "institucion",
+        "model": "curso_prelacion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 47,
+    "fields": {
+        "app_label": "institucion",
+        "model": "cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 48,
+    "fields": {
+        "app_label": "institucion",
+        "model": "intensidad"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 49,
+    "fields": {
+        "app_label": "institucion",
+        "model": "curso_precio"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 50,
+    "fields": {
+        "app_label": "institucion",
+        "model": "institucion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 51,
+    "fields": {
+        "app_label": "institucion",
+        "model": "sedes"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 52,
+    "fields": {
+        "app_label": "institucion",
+        "model": "cursos_material"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 53,
+    "fields": {
+        "app_label": "institucion",
+        "model": "cursos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 54,
+    "fields": {
+        "app_label": "institucion",
+        "model": "intensidad_prelacion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 55,
+    "fields": {
+        "app_label": "institucion",
+        "model": "material_apoyo"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 56,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "inmuebles_tipo"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 57,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "inmuebles_mobiliario"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 58,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "planpago"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 59,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "recargos"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 60,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "mascotas"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 61,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "hobbies"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 62,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "mobiliarios"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 63,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "inmuebles"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 64,
+    "fields": {
+        "app_label": "alojamiento",
+        "model": "inmuebles_instituciones"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 65,
+    "fields": {
+        "app_label": "website",
+        "model": "favoritoinstitucion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 66,
+    "fields": {
+        "app_label": "website",
+        "model": "favoritoalojamiento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 67,
+    "fields": {
+        "app_label": "website",
+        "model": "cotizacion"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 68,
+    "fields": {
+        "app_label": "website",
+        "model": "cotizaciondetalle"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 69,
+    "fields": {
+        "app_label": "blog",
+        "model": "post"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 70,
+    "fields": {
+        "app_label": "blog",
+        "model": "categoria"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 71,
+    "fields": {
+        "app_label": "expomundo",
+        "model": "reservaevento"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 72,
+    "fields": {
+        "app_label": "expomundo",
+        "model": "eventoexpomundo"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 73,
+    "fields": {
+        "app_label": "administrador",
+        "model": "citaconsultaacademica"
+    }
+},
+{
+    "model": "contenttypes.contenttype",
+    "pk": 74,
+    "fields": {
+        "app_label": "website",
+        "model": "newsletter"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 316,
+    "fields": {
+        "name": "Can add log entry",
+        "content_type": 1,
+        "codename": "add_logentry"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 317,
+    "fields": {
+        "name": "Can change log entry",
+        "content_type": 1,
+        "codename": "change_logentry"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 318,
+    "fields": {
+        "name": "Can delete log entry",
+        "content_type": 1,
+        "codename": "delete_logentry"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 319,
+    "fields": {
+        "name": "Can add permission",
+        "content_type": 2,
+        "codename": "add_permission"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 320,
+    "fields": {
+        "name": "Can change permission",
+        "content_type": 2,
+        "codename": "change_permission"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 321,
+    "fields": {
+        "name": "Can delete permission",
+        "content_type": 2,
+        "codename": "delete_permission"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 322,
+    "fields": {
+        "name": "Can add group",
+        "content_type": 3,
+        "codename": "add_group"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 323,
+    "fields": {
+        "name": "Can change group",
+        "content_type": 3,
+        "codename": "change_group"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 324,
+    "fields": {
+        "name": "Can delete group",
+        "content_type": 3,
+        "codename": "delete_group"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 325,
+    "fields": {
+        "name": "Can add content type",
+        "content_type": 4,
+        "codename": "add_contenttype"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 326,
+    "fields": {
+        "name": "Can change content type",
+        "content_type": 4,
+        "codename": "change_contenttype"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 327,
+    "fields": {
+        "name": "Can delete content type",
+        "content_type": 4,
+        "codename": "delete_contenttype"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 328,
+    "fields": {
+        "name": "Can add session",
+        "content_type": 5,
+        "codename": "add_session"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 329,
+    "fields": {
+        "name": "Can change session",
+        "content_type": 5,
+        "codename": "change_session"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 330,
+    "fields": {
+        "name": "Can delete session",
+        "content_type": 5,
+        "codename": "delete_session"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 331,
+    "fields": {
+        "name": "Can add site",
+        "content_type": 6,
+        "codename": "add_site"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 332,
+    "fields": {
+        "name": "Can change site",
+        "content_type": 6,
+        "codename": "change_site"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 333,
+    "fields": {
+        "name": "Can delete site",
+        "content_type": 6,
+        "codename": "delete_site"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 334,
+    "fields": {
+        "name": "Can add Pais",
+        "content_type": 11,
+        "codename": "add_paises"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 335,
+    "fields": {
+        "name": "Can change Pais",
+        "content_type": 11,
+        "codename": "change_paises"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 336,
+    "fields": {
+        "name": "Can delete Pais",
+        "content_type": 11,
+        "codename": "delete_paises"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 337,
+    "fields": {
+        "name": "Can view Pais",
+        "content_type": 11,
+        "codename": "view_paises"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 338,
+    "fields": {
+        "name": "Can detail Pais",
+        "content_type": 11,
+        "codename": "detail_paises"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 339,
+    "fields": {
+        "name": "Can add Ciudad",
+        "content_type": 37,
+        "codename": "add_ciudades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 340,
+    "fields": {
+        "name": "Can change Ciudad",
+        "content_type": 37,
+        "codename": "change_ciudades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 341,
+    "fields": {
+        "name": "Can delete Ciudad",
+        "content_type": 37,
+        "codename": "delete_ciudades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 342,
+    "fields": {
+        "name": "Can view Ciudad",
+        "content_type": 37,
+        "codename": "view_ciudades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 343,
+    "fields": {
+        "name": "Can detail Ciudad",
+        "content_type": 37,
+        "codename": "detail_ciudades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 344,
+    "fields": {
+        "name": "Can add Usuario",
+        "content_type": 41,
+        "codename": "add_usuarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 345,
+    "fields": {
+        "name": "Can change Usuario",
+        "content_type": 41,
+        "codename": "change_usuarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 346,
+    "fields": {
+        "name": "Can delete Usuario",
+        "content_type": 41,
+        "codename": "delete_usuarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 347,
+    "fields": {
+        "name": "Can view Usuario",
+        "content_type": 41,
+        "codename": "view_usuarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 348,
+    "fields": {
+        "name": "Can detail Usuario",
+        "content_type": 41,
+        "codename": "detail_usuarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 349,
+    "fields": {
+        "name": "Can add usuario_ocupacion",
+        "content_type": 30,
+        "codename": "add_usuario_ocupacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 350,
+    "fields": {
+        "name": "Can change usuario_ocupacion",
+        "content_type": 30,
+        "codename": "change_usuario_ocupacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 351,
+    "fields": {
+        "name": "Can delete usuario_ocupacion",
+        "content_type": 30,
+        "codename": "delete_usuario_ocupacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 352,
+    "fields": {
+        "name": "Can add usuario_nivel_academico",
+        "content_type": 25,
+        "codename": "add_usuario_nivel_academico"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 353,
+    "fields": {
+        "name": "Can change usuario_nivel_academico",
+        "content_type": 25,
+        "codename": "change_usuario_nivel_academico"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 354,
+    "fields": {
+        "name": "Can delete usuario_nivel_academico",
+        "content_type": 25,
+        "codename": "delete_usuario_nivel_academico"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 355,
+    "fields": {
+        "name": "Can add Multimedia",
+        "content_type": 18,
+        "codename": "add_multimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 356,
+    "fields": {
+        "name": "Can change Multimedia",
+        "content_type": 18,
+        "codename": "change_multimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 357,
+    "fields": {
+        "name": "Can delete Multimedia",
+        "content_type": 18,
+        "codename": "delete_multimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 358,
+    "fields": {
+        "name": "Can add Categoria",
+        "content_type": 20,
+        "codename": "add_categorias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 359,
+    "fields": {
+        "name": "Can change Categoria",
+        "content_type": 20,
+        "codename": "change_categorias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 360,
+    "fields": {
+        "name": "Can delete Categoria",
+        "content_type": 20,
+        "codename": "delete_categorias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 361,
+    "fields": {
+        "name": "Can view Categoria",
+        "content_type": 20,
+        "codename": "view_categorias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 362,
+    "fields": {
+        "name": "Can detail Categoria",
+        "content_type": 20,
+        "codename": "detail_categorias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 363,
+    "fields": {
+        "name": "Can add Secci\u00f3n",
+        "content_type": 14,
+        "codename": "add_secciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 364,
+    "fields": {
+        "name": "Can change Secci\u00f3n",
+        "content_type": 14,
+        "codename": "change_secciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 365,
+    "fields": {
+        "name": "Can delete Secci\u00f3n",
+        "content_type": 14,
+        "codename": "delete_secciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 366,
+    "fields": {
+        "name": "Can view Secci\u00f3n",
+        "content_type": 14,
+        "codename": "view_secciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 367,
+    "fields": {
+        "name": "Can detail Secci\u00f3n",
+        "content_type": 14,
+        "codename": "detail_secciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 368,
+    "fields": {
+        "name": "Can add Banner",
+        "content_type": 28,
+        "codename": "add_banners"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 369,
+    "fields": {
+        "name": "Can change Banner",
+        "content_type": 28,
+        "codename": "change_banners"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 370,
+    "fields": {
+        "name": "Can delete Banner",
+        "content_type": 28,
+        "codename": "delete_banners"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 371,
+    "fields": {
+        "name": "Can view Banner",
+        "content_type": 28,
+        "codename": "view_banners"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 372,
+    "fields": {
+        "name": "Can detail Banner",
+        "content_type": 28,
+        "codename": "detail_banners"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 373,
+    "fields": {
+        "name": "Can add Banners Multimedia",
+        "content_type": 16,
+        "codename": "add_bannersmultimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 374,
+    "fields": {
+        "name": "Can change Banners Multimedia",
+        "content_type": 16,
+        "codename": "change_bannersmultimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 375,
+    "fields": {
+        "name": "Can delete Banners Multimedia",
+        "content_type": 16,
+        "codename": "delete_bannersmultimedia"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 376,
+    "fields": {
+        "name": "Can add Estudia Trabaja Pais",
+        "content_type": 17,
+        "codename": "add_estudiatrabajapais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 377,
+    "fields": {
+        "name": "Can change Estudia Trabaja Pais",
+        "content_type": 17,
+        "codename": "change_estudiatrabajapais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 378,
+    "fields": {
+        "name": "Can delete Estudia Trabaja Pais",
+        "content_type": 17,
+        "codename": "delete_estudiatrabajapais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 379,
+    "fields": {
+        "name": "Can view Estudia Trabaja Pais",
+        "content_type": 17,
+        "codename": "view_estudiatrabajapais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 380,
+    "fields": {
+        "name": "Can detail Estudia Trabaja Pais",
+        "content_type": 17,
+        "codename": "detail_estudiatrabajapais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 381,
+    "fields": {
+        "name": "Can add Estudia Trabaja",
+        "content_type": 9,
+        "codename": "add_estudiatrabaja"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 382,
+    "fields": {
+        "name": "Can change Estudia Trabaja",
+        "content_type": 9,
+        "codename": "change_estudiatrabaja"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 383,
+    "fields": {
+        "name": "Can delete Estudia Trabaja",
+        "content_type": 9,
+        "codename": "delete_estudiatrabaja"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 384,
+    "fields": {
+        "name": "Can view Estudia Trabaja",
+        "content_type": 9,
+        "codename": "view_estudiatrabaja"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 385,
+    "fields": {
+        "name": "Can detail Estudia Trabaja",
+        "content_type": 9,
+        "codename": "detail_estudiatrabaja"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 386,
+    "fields": {
+        "name": "Can add Tipo de Servicio",
+        "content_type": 23,
+        "codename": "add_tiposervicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 387,
+    "fields": {
+        "name": "Can change Tipo de Servicio",
+        "content_type": 23,
+        "codename": "change_tiposervicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 388,
+    "fields": {
+        "name": "Can delete Tipo de Servicio",
+        "content_type": 23,
+        "codename": "delete_tiposervicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 389,
+    "fields": {
+        "name": "Can view Tipo de Servicio",
+        "content_type": 23,
+        "codename": "view_tipo_servicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 390,
+    "fields": {
+        "name": "Can detail Tipo de Servicio",
+        "content_type": 23,
+        "codename": "detail_tipo_servicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 391,
+    "fields": {
+        "name": "Can add Servicio",
+        "content_type": 15,
+        "codename": "add_servicios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 392,
+    "fields": {
+        "name": "Can change Servicio",
+        "content_type": 15,
+        "codename": "change_servicios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 393,
+    "fields": {
+        "name": "Can delete Servicio",
+        "content_type": 15,
+        "codename": "delete_servicios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 394,
+    "fields": {
+        "name": "Can view Servicio",
+        "content_type": 15,
+        "codename": "view_servicios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 395,
+    "fields": {
+        "name": "Can detail Servicio",
+        "content_type": 15,
+        "codename": "detail_servicios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 396,
+    "fields": {
+        "name": "Can add Servicio_lc",
+        "content_type": 19,
+        "codename": "add_servicios_lc"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 397,
+    "fields": {
+        "name": "Can change Servicio_lc",
+        "content_type": 19,
+        "codename": "change_servicios_lc"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 398,
+    "fields": {
+        "name": "Can delete Servicio_lc",
+        "content_type": 19,
+        "codename": "delete_servicios_lc"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 399,
+    "fields": {
+        "name": "Can view Servicio_lc",
+        "content_type": 19,
+        "codename": "view_servicios_lc"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 400,
+    "fields": {
+        "name": "Can detail Servicio_lc",
+        "content_type": 19,
+        "codename": "detail_servicios_lc"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 401,
+    "fields": {
+        "name": "Can add Servicios lc por pais",
+        "content_type": 26,
+        "codename": "add_servicios_lc_pais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 402,
+    "fields": {
+        "name": "Can change Servicios lc por pais",
+        "content_type": 26,
+        "codename": "change_servicios_lc_pais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 403,
+    "fields": {
+        "name": "Can delete Servicios lc por pais",
+        "content_type": 26,
+        "codename": "delete_servicios_lc_pais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 404,
+    "fields": {
+        "name": "Can view Servicio_lc_pais",
+        "content_type": 26,
+        "codename": "view_servicios_lc_pais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 405,
+    "fields": {
+        "name": "Can detail Servicio_lc_pais",
+        "content_type": 26,
+        "codename": "detail_servicios_lc_pais"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 406,
+    "fields": {
+        "name": "Can add Testimonio",
+        "content_type": 43,
+        "codename": "add_testimonios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 407,
+    "fields": {
+        "name": "Can change Testimonio",
+        "content_type": 43,
+        "codename": "change_testimonios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 408,
+    "fields": {
+        "name": "Can delete Testimonio",
+        "content_type": 43,
+        "codename": "delete_testimonios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 409,
+    "fields": {
+        "name": "Can view Testimonio",
+        "content_type": 43,
+        "codename": "view_testimonios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 410,
+    "fields": {
+        "name": "Can detail Testimonio",
+        "content_type": 43,
+        "codename": "detail_testimonios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 411,
+    "fields": {
+        "name": "Can add Quienes Somos",
+        "content_type": 34,
+        "codename": "add_quienessomos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 412,
+    "fields": {
+        "name": "Can change Quienes Somos",
+        "content_type": 34,
+        "codename": "change_quienessomos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 413,
+    "fields": {
+        "name": "Can delete Quienes Somos",
+        "content_type": 34,
+        "codename": "delete_quienessomos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 414,
+    "fields": {
+        "name": "Can view Quienes Somos",
+        "content_type": 34,
+        "codename": "view_quienessomos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 415,
+    "fields": {
+        "name": "Can detail Quienes Somos",
+        "content_type": 34,
+        "codename": "detail_quienessomos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 416,
+    "fields": {
+        "name": "Can add Responsabilidad Social",
+        "content_type": 35,
+        "codename": "add_responsabilidadsocial"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 417,
+    "fields": {
+        "name": "Can change Responsabilidad Social",
+        "content_type": 35,
+        "codename": "change_responsabilidadsocial"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 418,
+    "fields": {
+        "name": "Can delete Responsabilidad Social",
+        "content_type": 35,
+        "codename": "delete_responsabilidadsocial"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 419,
+    "fields": {
+        "name": "Can view Responsabilidad Social",
+        "content_type": 35,
+        "codename": "view_responsabilidadsocial"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 420,
+    "fields": {
+        "name": "Can detail Responsabilidad Social",
+        "content_type": 35,
+        "codename": "detail_responsabilidadsocial"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 421,
+    "fields": {
+        "name": "Can add Agradecimiento",
+        "content_type": 31,
+        "codename": "add_agradecimientos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 422,
+    "fields": {
+        "name": "Can change Agradecimiento",
+        "content_type": 31,
+        "codename": "change_agradecimientos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 423,
+    "fields": {
+        "name": "Can delete Agradecimiento",
+        "content_type": 31,
+        "codename": "delete_agradecimientos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 424,
+    "fields": {
+        "name": "Can view Agradecimiento",
+        "content_type": 31,
+        "codename": "view_agradecimientos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 425,
+    "fields": {
+        "name": "Can detail Agradecimiento",
+        "content_type": 31,
+        "codename": "detail_agradecimientos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 426,
+    "fields": {
+        "name": "Can add Oficina",
+        "content_type": 38,
+        "codename": "add_oficinas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 427,
+    "fields": {
+        "name": "Can change Oficina",
+        "content_type": 38,
+        "codename": "change_oficinas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 428,
+    "fields": {
+        "name": "Can delete Oficina",
+        "content_type": 38,
+        "codename": "delete_oficinas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 429,
+    "fields": {
+        "name": "Can view Oficina",
+        "content_type": 38,
+        "codename": "view_oficinas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 430,
+    "fields": {
+        "name": "Can detail Oficina",
+        "content_type": 38,
+        "codename": "detail_oficinas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 431,
+    "fields": {
+        "name": "Can add Telefono de oficina",
+        "content_type": 10,
+        "codename": "add_oficinastelefonos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 432,
+    "fields": {
+        "name": "Can change Telefono de oficina",
+        "content_type": 10,
+        "codename": "change_oficinastelefonos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 433,
+    "fields": {
+        "name": "Can delete Telefono de oficina",
+        "content_type": 10,
+        "codename": "delete_oficinastelefonos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 434,
+    "fields": {
+        "name": "Can add Oportunidad de Empleo",
+        "content_type": 32,
+        "codename": "add_cargosoportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 435,
+    "fields": {
+        "name": "Can change Oportunidad de Empleo",
+        "content_type": 32,
+        "codename": "change_cargosoportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 436,
+    "fields": {
+        "name": "Can delete Oportunidad de Empleo",
+        "content_type": 32,
+        "codename": "delete_cargosoportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 437,
+    "fields": {
+        "name": "Can view Oportunidad de Empleo",
+        "content_type": 32,
+        "codename": "view_oportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 438,
+    "fields": {
+        "name": "Can detail Oportunidad de Empleo",
+        "content_type": 32,
+        "codename": "detail_oportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 439,
+    "fields": {
+        "name": "Can add LC",
+        "content_type": 21,
+        "codename": "add_enterarse"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 440,
+    "fields": {
+        "name": "Can change LC",
+        "content_type": 21,
+        "codename": "change_enterarse"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 441,
+    "fields": {
+        "name": "Can delete LC",
+        "content_type": 21,
+        "codename": "delete_enterarse"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 442,
+    "fields": {
+        "name": "Can view Tipo de Servicio",
+        "content_type": 21,
+        "codename": "view_tipo_servicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 443,
+    "fields": {
+        "name": "Can detail Tipo de Servicio",
+        "content_type": 21,
+        "codename": "detail_tipo_servicio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 444,
+    "fields": {
+        "name": "Can add Oportunidad de Empleo Postulados",
+        "content_type": 27,
+        "codename": "add_oportunidadempleopostulados"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 445,
+    "fields": {
+        "name": "Can change Oportunidad de Empleo Postulados",
+        "content_type": 27,
+        "codename": "change_oportunidadempleopostulados"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 446,
+    "fields": {
+        "name": "Can delete Oportunidad de Empleo Postulados",
+        "content_type": 27,
+        "codename": "delete_oportunidadempleopostulados"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 447,
+    "fields": {
+        "name": "Can view Oportunidad de Empleo Postulados",
+        "content_type": 27,
+        "codename": "view_oportunidadempleopostulados"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 448,
+    "fields": {
+        "name": "Can detail Oportunidad de Empleo Postulados",
+        "content_type": 27,
+        "codename": "detail_oportunidadempleopostulados"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 449,
+    "fields": {
+        "name": "Can add Pregunta Frecuente",
+        "content_type": 33,
+        "codename": "add_preguntasfrecuentes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 450,
+    "fields": {
+        "name": "Can change Pregunta Frecuente",
+        "content_type": 33,
+        "codename": "change_preguntasfrecuentes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 451,
+    "fields": {
+        "name": "Can delete Pregunta Frecuente",
+        "content_type": 33,
+        "codename": "delete_preguntasfrecuentes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 452,
+    "fields": {
+        "name": "Can view Pregunta Frecuente",
+        "content_type": 33,
+        "codename": "view_preguntasfrecuentes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 453,
+    "fields": {
+        "name": "Can detail Pregunta Frecuente",
+        "content_type": 33,
+        "codename": "detail_preguntasfrecuentes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 454,
+    "fields": {
+        "name": "Can add Favorito",
+        "content_type": 36,
+        "codename": "add_favoritos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 455,
+    "fields": {
+        "name": "Can change Favorito",
+        "content_type": 36,
+        "codename": "change_favoritos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 456,
+    "fields": {
+        "name": "Can delete Favorito",
+        "content_type": 36,
+        "codename": "delete_favoritos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 457,
+    "fields": {
+        "name": "Can view Favorito",
+        "content_type": 36,
+        "codename": "view_favoritos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 458,
+    "fields": {
+        "name": "Can detail Favorito",
+        "content_type": 36,
+        "codename": "detail_favoritos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 459,
+    "fields": {
+        "name": "Can add Informaci\u00f3n",
+        "content_type": 40,
+        "codename": "add_informacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 460,
+    "fields": {
+        "name": "Can change Informaci\u00f3n",
+        "content_type": 40,
+        "codename": "change_informacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 461,
+    "fields": {
+        "name": "Can delete Informaci\u00f3n",
+        "content_type": 40,
+        "codename": "delete_informacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 462,
+    "fields": {
+        "name": "Can view Informacion",
+        "content_type": 40,
+        "codename": "view_informacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 463,
+    "fields": {
+        "name": "Can detail Informacion",
+        "content_type": 40,
+        "codename": "detail_informacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 464,
+    "fields": {
+        "name": "Can add Sugerencia",
+        "content_type": 7,
+        "codename": "add_sugerencias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 465,
+    "fields": {
+        "name": "Can change Sugerencia",
+        "content_type": 7,
+        "codename": "change_sugerencias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 466,
+    "fields": {
+        "name": "Can delete Sugerencia",
+        "content_type": 7,
+        "codename": "delete_sugerencias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 467,
+    "fields": {
+        "name": "Can view Sugerencia",
+        "content_type": 7,
+        "codename": "view_sugerencias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 468,
+    "fields": {
+        "name": "Can detail Sugerencia",
+        "content_type": 7,
+        "codename": "detail_sugerencias"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 469,
+    "fields": {
+        "name": "Can add Proveedor de seguro",
+        "content_type": 39,
+        "codename": "add_proveedor_seguros"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 470,
+    "fields": {
+        "name": "Can change Proveedor de seguro",
+        "content_type": 39,
+        "codename": "change_proveedor_seguros"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 471,
+    "fields": {
+        "name": "Can delete Proveedor de seguro",
+        "content_type": 39,
+        "codename": "delete_proveedor_seguros"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 472,
+    "fields": {
+        "name": "Can view Proveedor de seguro",
+        "content_type": 39,
+        "codename": "view_proveedor_seguros"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 473,
+    "fields": {
+        "name": "Can detail Proveedor de seguro",
+        "content_type": 39,
+        "codename": "detail_proveedor_seguros"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 474,
+    "fields": {
+        "name": "Can add hora del evento",
+        "content_type": 12,
+        "codename": "add_horasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 475,
+    "fields": {
+        "name": "Can change hora del evento",
+        "content_type": 12,
+        "codename": "change_horasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 476,
+    "fields": {
+        "name": "Can delete hora del evento",
+        "content_type": 12,
+        "codename": "delete_horasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 477,
+    "fields": {
+        "name": "Can add fecha del evento",
+        "content_type": 22,
+        "codename": "add_fechasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 478,
+    "fields": {
+        "name": "Can change fecha del evento",
+        "content_type": 22,
+        "codename": "change_fechasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 479,
+    "fields": {
+        "name": "Can delete fecha del evento",
+        "content_type": 22,
+        "codename": "delete_fechasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 480,
+    "fields": {
+        "name": "Can add categoria de evento",
+        "content_type": 8,
+        "codename": "add_categoriasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 481,
+    "fields": {
+        "name": "Can change categoria de evento",
+        "content_type": 8,
+        "codename": "change_categoriasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 482,
+    "fields": {
+        "name": "Can delete categoria de evento",
+        "content_type": 8,
+        "codename": "delete_categoriasevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 483,
+    "fields": {
+        "name": "Can add evento en ciudad donde lc opera",
+        "content_type": 13,
+        "codename": "add_evento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 484,
+    "fields": {
+        "name": "Can change evento en ciudad donde lc opera",
+        "content_type": 13,
+        "codename": "change_evento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 485,
+    "fields": {
+        "name": "Can delete evento en ciudad donde lc opera",
+        "content_type": 13,
+        "codename": "delete_evento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 486,
+    "fields": {
+        "name": "Can view Evento",
+        "content_type": 13,
+        "codename": "view_evento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 487,
+    "fields": {
+        "name": "Can detail Evento",
+        "content_type": 13,
+        "codename": "detail_evento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 488,
+    "fields": {
+        "name": "Can add paises_imagenes",
+        "content_type": 42,
+        "codename": "add_paises_imagenes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 489,
+    "fields": {
+        "name": "Can change paises_imagenes",
+        "content_type": 42,
+        "codename": "change_paises_imagenes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 490,
+    "fields": {
+        "name": "Can delete paises_imagenes",
+        "content_type": 42,
+        "codename": "delete_paises_imagenes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 491,
+    "fields": {
+        "name": "Can view paises imagenes",
+        "content_type": 42,
+        "codename": "view_paises_imagenes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 492,
+    "fields": {
+        "name": "Can detail paises imagenes",
+        "content_type": 42,
+        "codename": "detail_paises_imagenes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 493,
+    "fields": {
+        "name": "Can add Imagen de Paises por Seccion",
+        "content_type": 24,
+        "codename": "add_paises_imagenes_seccion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 494,
+    "fields": {
+        "name": "Can change Imagen de Paises por Seccion",
+        "content_type": 24,
+        "codename": "change_paises_imagenes_seccion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 495,
+    "fields": {
+        "name": "Can delete Imagen de Paises por Seccion",
+        "content_type": 24,
+        "codename": "delete_paises_imagenes_seccion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 496,
+    "fields": {
+        "name": "Can view Imagen de Paises por Seccion",
+        "content_type": 24,
+        "codename": "view_paises_imagen_seccion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 497,
+    "fields": {
+        "name": "Can detail Imagen de Paises por Seccion",
+        "content_type": 24,
+        "codename": "detail_paises_imagen_seccion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 498,
+    "fields": {
+        "name": "Can add Oportunidad de Empleo",
+        "content_type": 29,
+        "codename": "add_oportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 499,
+    "fields": {
+        "name": "Can change Oportunidad de Empleo",
+        "content_type": 29,
+        "codename": "change_oportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 500,
+    "fields": {
+        "name": "Can delete Oportunidad de Empleo",
+        "content_type": 29,
+        "codename": "delete_oportunidadempleo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 501,
+    "fields": {
+        "name": "Can view Oportunidad de Empleo Gestionar",
+        "content_type": 29,
+        "codename": "view_oportunidad_empleogestionar"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 502,
+    "fields": {
+        "name": "Can detail Oportunidad de Empleo Gestionar",
+        "content_type": 29,
+        "codename": "detail_oportunidad_empleogestionar"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 503,
+    "fields": {
+        "name": "Can add Oportunidad de Empleo Gestionar",
+        "content_type": 29,
+        "codename": "add_oportunidad_empleogestionar"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 504,
+    "fields": {
+        "name": "Can change Oportunidad de Empleo Gestionar",
+        "content_type": 29,
+        "codename": "change_oportunidad_empleogestionar"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 505,
+    "fields": {
+        "name": "Can delete Oportunidad de Empleo Gestionar",
+        "content_type": 29,
+        "codename": "delete_oportunidad_empleogestionar"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 506,
+    "fields": {
+        "name": "Can add Cita para Consulta Acad\u00e9mica",
+        "content_type": 73,
+        "codename": "add_citaconsultaacademica"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 507,
+    "fields": {
+        "name": "Can change Cita para Consulta Acad\u00e9mica",
+        "content_type": 73,
+        "codename": "change_citaconsultaacademica"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 508,
+    "fields": {
+        "name": "Can delete Cita para Consulta Acad\u00e9mica",
+        "content_type": 73,
+        "codename": "delete_citaconsultaacademica"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 509,
+    "fields": {
+        "name": "Can view Cita para Consulta Acad\u00e9mica",
+        "content_type": 73,
+        "codename": "view_citasconsultaacademica"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 510,
+    "fields": {
+        "name": "Can detail Cita para Consulta Acad\u00e9mica",
+        "content_type": 73,
+        "codename": "detail_citasconsultaacademica"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 511,
+    "fields": {
+        "name": "Can add Intensidad",
+        "content_type": 48,
+        "codename": "add_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 512,
+    "fields": {
+        "name": "Can change Intensidad",
+        "content_type": 48,
+        "codename": "change_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 513,
+    "fields": {
+        "name": "Can delete Intensidad",
+        "content_type": 48,
+        "codename": "delete_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 514,
+    "fields": {
+        "name": "Can view Intensidad",
+        "content_type": 48,
+        "codename": "view_intensidades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 515,
+    "fields": {
+        "name": "Can detail Intensidad",
+        "content_type": 48,
+        "codename": "detail_intensidades"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 516,
+    "fields": {
+        "name": "Can add Curso",
+        "content_type": 53,
+        "codename": "add_cursos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 517,
+    "fields": {
+        "name": "Can change Curso",
+        "content_type": 53,
+        "codename": "change_cursos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 518,
+    "fields": {
+        "name": "Can delete Curso",
+        "content_type": 53,
+        "codename": "delete_cursos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 519,
+    "fields": {
+        "name": "Can view Curso",
+        "content_type": 53,
+        "codename": "view_cursos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 520,
+    "fields": {
+        "name": "Can detail Curso",
+        "content_type": 53,
+        "codename": "detail_cursos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 521,
+    "fields": {
+        "name": "Can add curso_prelacion",
+        "content_type": 46,
+        "codename": "add_curso_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 522,
+    "fields": {
+        "name": "Can change curso_prelacion",
+        "content_type": 46,
+        "codename": "change_curso_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 523,
+    "fields": {
+        "name": "Can delete curso_prelacion",
+        "content_type": 46,
+        "codename": "delete_curso_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 524,
+    "fields": {
+        "name": "Can add intensidad_prelacion",
+        "content_type": 54,
+        "codename": "add_intensidad_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 525,
+    "fields": {
+        "name": "Can change intensidad_prelacion",
+        "content_type": 54,
+        "codename": "change_intensidad_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 526,
+    "fields": {
+        "name": "Can delete intensidad_prelacion",
+        "content_type": 54,
+        "codename": "delete_intensidad_prelacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 527,
+    "fields": {
+        "name": "Can add Instituci\u00f3n",
+        "content_type": 50,
+        "codename": "add_institucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 528,
+    "fields": {
+        "name": "Can change Instituci\u00f3n",
+        "content_type": 50,
+        "codename": "change_institucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 529,
+    "fields": {
+        "name": "Can delete Instituci\u00f3n",
+        "content_type": 50,
+        "codename": "delete_institucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 530,
+    "fields": {
+        "name": "Can view Instituci\u00f3n",
+        "content_type": 50,
+        "codename": "view_institucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 531,
+    "fields": {
+        "name": "Can detail Instituci\u00f3n",
+        "content_type": 50,
+        "codename": "detail_institucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 532,
+    "fields": {
+        "name": "Can add Sede",
+        "content_type": 51,
+        "codename": "add_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 533,
+    "fields": {
+        "name": "Can change Sede",
+        "content_type": 51,
+        "codename": "change_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 534,
+    "fields": {
+        "name": "Can delete Sede",
+        "content_type": 51,
+        "codename": "delete_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 535,
+    "fields": {
+        "name": "Can view Sede",
+        "content_type": 51,
+        "codename": "view_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 536,
+    "fields": {
+        "name": "Can detail Sede",
+        "content_type": 51,
+        "codename": "detail_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 537,
+    "fields": {
+        "name": "Can add cursos_sedes",
+        "content_type": 44,
+        "codename": "add_cursos_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 538,
+    "fields": {
+        "name": "Can change cursos_sedes",
+        "content_type": 44,
+        "codename": "change_cursos_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 539,
+    "fields": {
+        "name": "Can delete cursos_sedes",
+        "content_type": 44,
+        "codename": "delete_cursos_sedes"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 540,
+    "fields": {
+        "name": "Can add Cursos Intensidad",
+        "content_type": 47,
+        "codename": "add_cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 541,
+    "fields": {
+        "name": "Can change Cursos Intensidad",
+        "content_type": 47,
+        "codename": "change_cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 542,
+    "fields": {
+        "name": "Can delete Cursos Intensidad",
+        "content_type": 47,
+        "codename": "delete_cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 543,
+    "fields": {
+        "name": "Can view Cursos Intensidad",
+        "content_type": 47,
+        "codename": "view_cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 544,
+    "fields": {
+        "name": "Can detail Cursos Intensidad",
+        "content_type": 47,
+        "codename": "detail_cursos_sedes_intensidad"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 545,
+    "fields": {
+        "name": "Can add curso_precio",
+        "content_type": 49,
+        "codename": "add_curso_precio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 546,
+    "fields": {
+        "name": "Can change curso_precio",
+        "content_type": 49,
+        "codename": "change_curso_precio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 547,
+    "fields": {
+        "name": "Can delete curso_precio",
+        "content_type": 49,
+        "codename": "delete_curso_precio"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 548,
+    "fields": {
+        "name": "Can add curso_fechas",
+        "content_type": 45,
+        "codename": "add_curso_fechas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 549,
+    "fields": {
+        "name": "Can change curso_fechas",
+        "content_type": 45,
+        "codename": "change_curso_fechas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 550,
+    "fields": {
+        "name": "Can delete curso_fechas",
+        "content_type": 45,
+        "codename": "delete_curso_fechas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 551,
+    "fields": {
+        "name": "Can add material_apoyo",
+        "content_type": 55,
+        "codename": "add_material_apoyo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 552,
+    "fields": {
+        "name": "Can change material_apoyo",
+        "content_type": 55,
+        "codename": "change_material_apoyo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 553,
+    "fields": {
+        "name": "Can delete material_apoyo",
+        "content_type": 55,
+        "codename": "delete_material_apoyo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 554,
+    "fields": {
+        "name": "Can add Cursos Material",
+        "content_type": 52,
+        "codename": "add_cursos_material"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 555,
+    "fields": {
+        "name": "Can change Cursos Material",
+        "content_type": 52,
+        "codename": "change_cursos_material"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 556,
+    "fields": {
+        "name": "Can delete Cursos Material",
+        "content_type": 52,
+        "codename": "delete_cursos_material"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 557,
+    "fields": {
+        "name": "Can view Cursos Material",
+        "content_type": 52,
+        "codename": "view_cursos_material"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 558,
+    "fields": {
+        "name": "Can detail Cursos Material",
+        "content_type": 52,
+        "codename": "detail_cursos_material"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 559,
+    "fields": {
+        "name": "Can add Recargo",
+        "content_type": 59,
+        "codename": "add_recargos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 560,
+    "fields": {
+        "name": "Can change Recargo",
+        "content_type": 59,
+        "codename": "change_recargos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 561,
+    "fields": {
+        "name": "Can delete Recargo",
+        "content_type": 59,
+        "codename": "delete_recargos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 562,
+    "fields": {
+        "name": "Can view Recargo",
+        "content_type": 59,
+        "codename": "view_recargos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 563,
+    "fields": {
+        "name": "Can detail Recargo",
+        "content_type": 59,
+        "codename": "detail_recargos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 564,
+    "fields": {
+        "name": "Can add inmuebles_tipo",
+        "content_type": 56,
+        "codename": "add_inmuebles_tipo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 565,
+    "fields": {
+        "name": "Can change inmuebles_tipo",
+        "content_type": 56,
+        "codename": "change_inmuebles_tipo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 566,
+    "fields": {
+        "name": "Can delete inmuebles_tipo",
+        "content_type": 56,
+        "codename": "delete_inmuebles_tipo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 567,
+    "fields": {
+        "name": "Can add Plan de Pago",
+        "content_type": 58,
+        "codename": "add_planpago"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 568,
+    "fields": {
+        "name": "Can change Plan de Pago",
+        "content_type": 58,
+        "codename": "change_planpago"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 569,
+    "fields": {
+        "name": "Can delete Plan de Pago",
+        "content_type": 58,
+        "codename": "delete_planpago"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 570,
+    "fields": {
+        "name": "Can add hobby",
+        "content_type": 61,
+        "codename": "add_hobbies"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 571,
+    "fields": {
+        "name": "Can change hobby",
+        "content_type": 61,
+        "codename": "change_hobbies"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 572,
+    "fields": {
+        "name": "Can delete hobby",
+        "content_type": 61,
+        "codename": "delete_hobbies"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 573,
+    "fields": {
+        "name": "Can add mascota",
+        "content_type": 60,
+        "codename": "add_mascotas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 574,
+    "fields": {
+        "name": "Can change mascota",
+        "content_type": 60,
+        "codename": "change_mascotas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 575,
+    "fields": {
+        "name": "Can delete mascota",
+        "content_type": 60,
+        "codename": "delete_mascotas"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 576,
+    "fields": {
+        "name": "Can add Mobiliario",
+        "content_type": 62,
+        "codename": "add_mobiliarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 577,
+    "fields": {
+        "name": "Can change Mobiliario",
+        "content_type": 62,
+        "codename": "change_mobiliarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 578,
+    "fields": {
+        "name": "Can delete Mobiliario",
+        "content_type": 62,
+        "codename": "delete_mobiliarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 579,
+    "fields": {
+        "name": "Can view Mobiliario",
+        "content_type": 62,
+        "codename": "view_mobiliarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 580,
+    "fields": {
+        "name": "Can detail Mobiliario",
+        "content_type": 62,
+        "codename": "detail_mobiliarios"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 581,
+    "fields": {
+        "name": "Can add Inmueble",
+        "content_type": 63,
+        "codename": "add_inmuebles"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 582,
+    "fields": {
+        "name": "Can change Inmueble",
+        "content_type": 63,
+        "codename": "change_inmuebles"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 583,
+    "fields": {
+        "name": "Can delete Inmueble",
+        "content_type": 63,
+        "codename": "delete_inmuebles"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 584,
+    "fields": {
+        "name": "Can view Inmueble",
+        "content_type": 63,
+        "codename": "view_inmuebles"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 585,
+    "fields": {
+        "name": "Can detail Inmueble",
+        "content_type": 63,
+        "codename": "detail_inmuebles"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 586,
+    "fields": {
+        "name": "Can add inmuebles_instituciones",
+        "content_type": 64,
+        "codename": "add_inmuebles_instituciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 587,
+    "fields": {
+        "name": "Can change inmuebles_instituciones",
+        "content_type": 64,
+        "codename": "change_inmuebles_instituciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 588,
+    "fields": {
+        "name": "Can delete inmuebles_instituciones",
+        "content_type": 64,
+        "codename": "delete_inmuebles_instituciones"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 589,
+    "fields": {
+        "name": "Can add Inmueble Mobiliario",
+        "content_type": 57,
+        "codename": "add_inmuebles_mobiliario"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 590,
+    "fields": {
+        "name": "Can change Inmueble Mobiliario",
+        "content_type": 57,
+        "codename": "change_inmuebles_mobiliario"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 591,
+    "fields": {
+        "name": "Can delete Inmueble Mobiliario",
+        "content_type": 57,
+        "codename": "delete_inmuebles_mobiliario"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 592,
+    "fields": {
+        "name": "Can view Inmueble Mobiliario",
+        "content_type": 57,
+        "codename": "view_inmuebles_mobiliario"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 593,
+    "fields": {
+        "name": "Can detail Inmueble Mobiliario",
+        "content_type": 57,
+        "codename": "detail_inmuebles_mobiliario"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 594,
+    "fields": {
+        "name": "Can add favorito institucion",
+        "content_type": 65,
+        "codename": "add_favoritoinstitucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 595,
+    "fields": {
+        "name": "Can change favorito institucion",
+        "content_type": 65,
+        "codename": "change_favoritoinstitucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 596,
+    "fields": {
+        "name": "Can delete favorito institucion",
+        "content_type": 65,
+        "codename": "delete_favoritoinstitucion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 597,
+    "fields": {
+        "name": "Can add favorito alojamiento",
+        "content_type": 66,
+        "codename": "add_favoritoalojamiento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 598,
+    "fields": {
+        "name": "Can change favorito alojamiento",
+        "content_type": 66,
+        "codename": "change_favoritoalojamiento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 599,
+    "fields": {
+        "name": "Can delete favorito alojamiento",
+        "content_type": 66,
+        "codename": "delete_favoritoalojamiento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 600,
+    "fields": {
+        "name": "Can add newsletter",
+        "content_type": 74,
+        "codename": "add_newsletter"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 601,
+    "fields": {
+        "name": "Can change newsletter",
+        "content_type": 74,
+        "codename": "change_newsletter"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 602,
+    "fields": {
+        "name": "Can delete newsletter",
+        "content_type": 74,
+        "codename": "delete_newsletter"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 603,
+    "fields": {
+        "name": "Can add cotizacion",
+        "content_type": 67,
+        "codename": "add_cotizacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 604,
+    "fields": {
+        "name": "Can change cotizacion",
+        "content_type": 67,
+        "codename": "change_cotizacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 605,
+    "fields": {
+        "name": "Can delete cotizacion",
+        "content_type": 67,
+        "codename": "delete_cotizacion"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 606,
+    "fields": {
+        "name": "Can add cotizacion detalle",
+        "content_type": 68,
+        "codename": "add_cotizaciondetalle"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 607,
+    "fields": {
+        "name": "Can change cotizacion detalle",
+        "content_type": 68,
+        "codename": "change_cotizaciondetalle"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 608,
+    "fields": {
+        "name": "Can delete cotizacion detalle",
+        "content_type": 68,
+        "codename": "delete_cotizaciondetalle"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 609,
+    "fields": {
+        "name": "Can add categoria",
+        "content_type": 70,
+        "codename": "add_categoria"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 610,
+    "fields": {
+        "name": "Can change categoria",
+        "content_type": 70,
+        "codename": "change_categoria"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 611,
+    "fields": {
+        "name": "Can delete categoria",
+        "content_type": 70,
+        "codename": "delete_categoria"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 612,
+    "fields": {
+        "name": "Can view blog categoria",
+        "content_type": 70,
+        "codename": "view_blog_categoria"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 613,
+    "fields": {
+        "name": "Can detail blog categoria",
+        "content_type": 70,
+        "codename": "detail_blog_categoria"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 614,
+    "fields": {
+        "name": "Can add post",
+        "content_type": 69,
+        "codename": "add_post"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 615,
+    "fields": {
+        "name": "Can change post",
+        "content_type": 69,
+        "codename": "change_post"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 616,
+    "fields": {
+        "name": "Can delete post",
+        "content_type": 69,
+        "codename": "delete_post"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 617,
+    "fields": {
+        "name": "Can view blog post",
+        "content_type": 69,
+        "codename": "view_post"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 618,
+    "fields": {
+        "name": "Can detail blog post",
+        "content_type": 69,
+        "codename": "detail_post"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 619,
+    "fields": {
+        "name": "Can add evento expomundo",
+        "content_type": 72,
+        "codename": "add_eventoexpomundo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 620,
+    "fields": {
+        "name": "Can change evento expomundo",
+        "content_type": 72,
+        "codename": "change_eventoexpomundo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 621,
+    "fields": {
+        "name": "Can delete evento expomundo",
+        "content_type": 72,
+        "codename": "delete_eventoexpomundo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 622,
+    "fields": {
+        "name": "Can view evento expomundo",
+        "content_type": 72,
+        "codename": "view_eventoexpomundo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 623,
+    "fields": {
+        "name": "Can detail evento expomundo",
+        "content_type": 72,
+        "codename": "detail_eventoexpomundo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 624,
+    "fields": {
+        "name": "Can add reserva evento",
+        "content_type": 71,
+        "codename": "add_reservaevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 625,
+    "fields": {
+        "name": "Can change reserva evento",
+        "content_type": 71,
+        "codename": "change_reservaevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 626,
+    "fields": {
+        "name": "Can delete reserva evento",
+        "content_type": 71,
+        "codename": "delete_reservaevento"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 627,
+    "fields": {
+        "name": "Can add Documento",
+        "content_type": 75,
+        "codename": "add_documentos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 628,
+    "fields": {
+        "name": "Can change Documento",
+        "content_type": 75,
+        "codename": "change_documentos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 629,
+    "fields": {
+        "name": "Can delete Documento",
+        "content_type": 75,
+        "codename": "delete_documentos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 630,
+    "fields": {
+        "name": "Can view Documento",
+        "content_type": 75,
+        "codename": "view_documentos"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 631,
+    "fields": {
+        "name": "Can detail Documento",
+        "content_type": 75,
+        "codename": "detail_documentos"
+    }
+}
+]

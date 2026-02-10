@@ -415,6 +415,33 @@ class PaymentReceipt(BaseModel):
     def __str__(self):
         return f'{self.receipt_number} - {self.student.get_full_name()} - ${self.amount_paid}'
 
+
+    def get_receipt_structure(self):
+        receipt_json = {
+            'invoice': self.invoice.get_invoice_structure(),
+            'receipt': {
+                'receipt_number': self.receipt_number,
+                'amount_paid': "{:,.2f}".format(Decimal(self.amount_paid).quantize(Decimal('0.01'))),
+                'previous_balance': "{:,.2f}".format(Decimal(self.previous_balance).quantize(Decimal('0.01'))),
+                'new_balance': "{:,.2f}".format(Decimal(self.new_balance).quantize(Decimal('0.01'))),
+                'payment_method': self.get_payment_method_display(),
+                'payment_date': self.payment_date.strftime("%d/%m/%Y %H:%M:%S") if self.payment_date else None,
+                'currency': self.currency,
+                'notes': self.notes,
+                'payment': {
+                    'id': self.payment.id,
+                    'payment_reference_number': self.payment.payment_reference_number,
+                    'status': self.payment.status,
+                    'payment_method': self.payment.get_payment_method_display(),
+                    'amount': "{:,.2f}".format(Decimal(self.payment.amount).quantize(Decimal('0.01'))),
+                    'currency': self.payment.currency,
+                    'payer_name': self.payment.payer_name,
+
+                }
+            }
+        }
+
+        return receipt_json
     class Meta:
         db_table = 'payment_receipts'
         verbose_name = _('Recibo de Pago')

@@ -1,0 +1,42 @@
+[
+{
+    "model": "administrador.presupuestos",
+    "pk": 1,
+    "fields": {
+        "nombre": "Hasta US $7,000.00",
+        "value_anterior": "Hasta US $7,000.00"
+    }
+},
+{
+    "model": "administrador.presupuestos",
+    "pk": 2,
+    "fields": {
+        "nombre": "Desde US $7,000.00 a US $12,000.00",
+        "value_anterior": "Desde US $7,000.00 a US $12,000.00"
+    }
+},
+{
+    "model": "administrador.presupuestos",
+    "pk": 3,
+    "fields": {
+        "nombre": "Desde US $12,000.00 a US $20,000.00",
+        "value_anterior": "Desde US $12,000.00 a US $20,000.00"
+    }
+},
+{
+    "model": "administrador.presupuestos",
+    "pk": 4,
+    "fields": {
+        "nombre": "Desde US $20,000.00 US $25,000.00",
+        "value_anterior": "Desde US $20,000.00 US $25,000.00"
+    }
+},
+{
+    "model": "administrador.presupuestos",
+    "pk": 5,
+    "fields": {
+        "nombre": "Desde US $25,000.00 o más",
+        "value_anterior": "Desde US $25,000.00 o más"
+    }
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+    "model": "administrador.niveles_academicos",
+    "pk": 1,
+    "fields": {
+        "nombre": "BACHILLERATO / PREPARATORIA",
+        "value_anterior": "SECUNDARIA"
+    }
+},
+{
+    "model": "administrador.niveles_academicos",
+    "pk": 2,
+    "fields": {
+        "nombre": "LICENCIATURA",
+        "value_anterior": "UNIVERSITARIO"
+    }
+},
+{
+    "model": "administrador.niveles_academicos",
+    "pk": 3,
+    "fields": {
+        "nombre": "POSTGRADO / MAESTRÍA",
+        "value_anterior": "POSTGRADO"
+    }
+}
+]

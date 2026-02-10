@@ -1,0 +1,16 @@
+[
+{
+    "model": "crm.tipocomision",
+    "pk": 1,
+    "fields": {
+        "nombre": "Por Ventas"
+    }
+},
+{
+    "model": "crm.tipocomision",
+    "pk": 2,
+    "fields": {
+        "nombre": "Por Inscripcion"
+    }
+}
+]

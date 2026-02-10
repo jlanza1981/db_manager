@@ -3,7 +3,8 @@ from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.models import BaseModel
-from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_ALLOCATION_STATUS
+from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, PAYMENT_METHODS, PAYMENT_STATUS, \
+    PAYMENT_ALLOCATION_STATUS, STATUS_TRANSACTION
 from share.generate_correlative import generate_correlative
 from share.path_and_rename import path_and_rename
 
@@ -197,3 +198,44 @@ class PaymentAllocation(BaseModel):
         db_table = 'payment_allocations'
         verbose_name = _('asignaciones de pago')
         verbose_name_plural = _('asignaciones de pago')
+
+class PaymentTransaction(BaseModel):
+    payment_order = models.ForeignKey('payment_orders.PaymentOrder', on_delete=models.PROTECT, related_name='payment_transaction_payment_order', verbose_name=_('Orden de Pago'))
+    payment = models.ForeignKey('payments.Payment', on_delete=models.PROTECT, null=True, blank=True, related_name='payment_transaction_payment', verbose_name=_('Pago'))
+    paypal_order_id = models.CharField(max_length=100, unique=True)
+
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    currency = models.CharField(max_length=10)
+    status = models.CharField(max_length=20, choices=STATUS_TRANSACTION, default="CREATED")
+
+    gross_amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    paypal_fee = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    net_amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    # Datos opcionales de auditoría
+    payee_email = models.EmailField(null=True, blank=True)
+    payee_merchant_id = models.CharField(max_length=100, null=True, blank=True)
+    resource_json = models.JSONField(null=True, blank=True)
+
+    class Meta:
+        db_table = 'payment_transactions'
+        verbose_name = _('transacción de pago')
+        verbose_name_plural = _('transacciones de pago')
+        ordering = ['-created_at']
+        unique_together = ('paypal_order_id', 'payment_order')
+
+
+class FeeConfig(BaseModel):
+    currency = models.CharField(max_length=3, unique=True)  # CAD, USD, EUR...
+    currency_name = models.CharField(max_length=100)  # Dólares Canadienses, etc.
+    base_percentage = models.DecimalField(max_digits=5, decimal_places=4)  # ej: 0.0349
+    international_percentage = models.DecimalField(max_digits=5, decimal_places=4, default=0.0)
+    fixed_fee = models.DecimalField(max_digits=6, decimal_places=2)  # 0.49 CAD, etc.
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.currency} - Base: {self.base_percentage}, Intl: {self.international_percentage}, Fixed: {self.fixed_fee}"
+
+    class Meta:
+        db_table = 'fee_config'
+        verbose_name = _('Configuracion de fee por país')
+        verbose_name_plural = _('Configuraciones de fees por paises')

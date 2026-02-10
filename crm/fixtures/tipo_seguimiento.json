@@ -1,0 +1,203 @@
+[
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 1,
+        "fields": {
+            "nombre": "Registro LC",
+            "tipo": "E",
+            "code": "RLC",
+            "posicion": 3
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 2,
+        "fields": {
+            "nombre": "Registro Institución",
+            "tipo": "E",
+            "code": "RI",
+            "posicion": 4
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 3,
+        "fields": {
+            "nombre": "Proceso de Visa",
+            "tipo": "E",
+             "code": "PV",
+            "posicion": 5
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 4,
+        "fields": {
+            "nombre": "Venta Completada",
+            "tipo": "E",
+             "code": "VC",
+            "posicion": 6
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 5,
+        "fields": {
+            "nombre": "Cancelado",
+            "tipo": "E",
+             "code": "C",
+            "posicion": 7
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 6,
+        "fields": {
+            "nombre": "Primera Cita Agendada",
+            "tipo": "S",
+             "code": "PCA",
+            "posicion": 8
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 7,
+        "fields": {
+            "nombre": "Segunda Cita Agendada",
+            "tipo": "S",
+            "code": "SCA",
+            "posicion": 9
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 8,
+        "fields": {
+            "nombre": "En Espera",
+            "tipo": "S",
+             "code": "E",
+            "posicion": 10
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 9,
+        "fields": {
+            "nombre": "Reasignado",
+            "tipo": "S",
+             "code": "R",
+            "posicion": 11
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 10,
+        "fields": {
+            "nombre": "Contacto Inicial",
+            "tipo": "E",
+             "code": "CI",
+            "posicion": 1
+
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 11,
+        "fields": {
+            "nombre": "Cita de visa",
+            "tipo": "S",
+            "code": "CV",
+            "posicion": 11
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 12,
+        "fields": {
+            "nombre": "Cita de pre-viaje",
+            "tipo": "S",
+             "code": "CPV",
+            "posicion": 13
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 13,
+        "fields": {
+            "nombre": "Visa aprobada",
+            "tipo": "S",
+            "code": "VA",
+            "posicion": 14
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 14,
+        "fields": {
+            "nombre": "Visa rechazada",
+            "tipo": "S",
+            "code": "VR",
+             "posicion": 16
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 15,
+        "fields": {
+            "nombre": "Visa en espera",
+            "tipo": "S",
+            "code": "VE",
+             "posicion": 15
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 16,
+        "fields": {
+            "nombre": "Asignado",
+            "tipo": "E",
+            "code": "A",
+            "posicion": 0
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 17,
+        "fields": {
+            "nombre": "Proceso de asesoría",
+            "tipo": "E",
+            "code": "PE",
+             "posicion": 2
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 18,
+        "fields": {
+            "nombre": "Tercer Cita Agendada",
+            "tipo": "S",
+            "code": "SCA",
+            "posicion": 10
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 19,
+        "fields": {
+            "nombre": "Solicitud de PAL",
+            "tipo": "S",
+            "code": "SP",
+            "posicion": 16
+        }
+    },
+    {
+        "model": "crm.tiposeguimientos",
+        "pk": 20,
+        "fields": {
+            "nombre": "Solicitud Información Adicional",
+            "tipo": "S",
+            "code": "SIA",
+            "posicion": 17
+        }
+    }
+]

@@ -241,15 +241,22 @@ class PaymentOrder(BaseModel):
     link_expires_at = models.DateField(default=None, null=True, blank=True)
     token = models.CharField(max_length=128, null=True, blank=True, db_index=True)
     consumed = models.BooleanField(default=False)
-    allows_partial_payment = models.BooleanField(default=False, verbose_name=_('Permite pagos parciales'), help_text=_('Si está activo, el estudiante puede pagar por abonos'))
-    minimum_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Monto mínimo de abono'), help_text=_('Monto mínimo permitido para cada abono (opcional)'))
+    allows_partial_payment = models.BooleanField(default=True, verbose_name=_('Permite pagos parciales'), help_text=_('Si está activo, el estudiante puede pagar por abonos'))
+    minimum_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=Decimal('50.00'), verbose_name=_('Monto mínimo de abono'), help_text=_('Monto mínimo permitido para cada abono (opcional)'))
+    suggested_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Monto sugerido para el pago'), help_text=_('Monto sugerido para el pago actual. Se actualiza cada vez que el asesor envía un link de pago (1ra, 2da, 3ra, 4ta cuota, etc.)'))
     currency = models.CharField(max_length=10, default='USD', verbose_name=_('Moneda'))
+
     def save(self, *args, **kwargs):
         # Generate payment order number automatically if it doesn't exist
         if not self.order_number:
             self.order_number = generate_correlative('payment order', 'PO')
         if self.link_expires_at == '':
             self.link_expires_at = None
+        # Recalcular total_order antes de guardar
+        try:
+            self.total_order = self.calculated_total
+        except Exception:
+            pass
         super().save(*args, **kwargs)
 
     def cancel(self) -> bool:
@@ -262,6 +269,10 @@ class PaymentOrder(BaseModel):
     @property
     def calculated_total(self):
         return self.payment_order_details.aggregate(sub_total=models.Sum('sub_total'))['sub_total'] or Decimal('0.00')
+
+    def update_status(self, status):
+        self.status = status
+        self.save()
 
     def mark_as_paid(self) -> bool:
         if self.status in ['ACTIVE', 'PENDING'] and self.get_balance_due() <= 0:
@@ -320,6 +331,31 @@ class PaymentOrder(BaseModel):
         """
         return self.total_order - self.get_total_paid()
 
+    def get_payment_count(self) -> int:
+        """
+        Obtiene el número de pagos realizados para esta orden.
+        Útil para saber en qué cuota se encuentra (1ra, 2da, 3ra, 4ta, etc.)
+        """
+        invoice = self.invoices_payment_order.first()
+        if invoice:
+            # Contar pagos completados asociados a esta factura
+            # El status 'C' = COMPLETED en el modelo Payment
+            return invoice.payments_invoice.filter(status='C').count()
+        return 0
+
+    def get_next_payment_number(self) -> int:
+        """
+        Obtiene el número del siguiente pago (para mostrar "Cuota 2", "Cuota 3", etc.)
+        """
+        return self.get_payment_count() + 1
+
+    def is_partially_paid(self) -> bool:
+        """
+        Verifica si la orden tiene pagos parciales (al menos un pago pero no completada).
+        """
+        total_paid = self.get_total_paid()
+        return total_paid > 0 and total_paid < self.total_order
+
     def activate_for_payments(self) -> bool:
         """
         Activa la orden para comenzar a recibir pagos parciales.
@@ -334,21 +370,17 @@ class PaymentOrder(BaseModel):
         """
         Determina si la orden debe dividirse en dos órdenes separadas.
 
-        Una orden debe dividirse cuando contiene tipos de pago independientes (C, F)
-        combinados con tipos que requieren programa.
-
-        Returns:
-            tuple: (debe_separar, detalles_independientes, detalles_dependientes)
         """
         independent_details = []
         dependent_details = []
 
         for detail in self.payment_order_details.all():
-            payment_code = getattr(detail.payment_type, 'code', None)
-
-            if payment_code in INDEPENDENT_PAYMENT_TYPES:
+            concept_id = getattr(detail.payment_concept, 'id', None)
+            split: Optional[bool] = PaymentConcept.objects.filter(id=concept_id).values_list('split_order',
+                                                                                             flat=True).first()
+            if bool(split):
                 independent_details.append(detail)
-            elif payment_code in PROGRAM_DEPENDENT_TYPES:
+            else:
                 dependent_details.append(detail)
 
         # Solo separar si hay ambos tipos
@@ -374,11 +406,7 @@ class PaymentOrder(BaseModel):
         program = getattr(self, 'payment_order_program', None)
         if not program or not program.start_date:
             return ''
-        start = f'{program.start_date.day} de {MESES[program.start_date.month - 1]} {program.start_date.year}'
-        if program.end_date:
-            end = f'{program.end_date.day} de {MESES[program.end_date.month - 1]} {program.end_date.year}'
-            return f'{start} – {end}'
-        return start
+        return date_range_is(program.start_date, program.end_date)
 
     def get_order_structure(self, another_program=None):
         """
@@ -394,17 +422,27 @@ class PaymentOrder(BaseModel):
                 "id": self.student.id,
                 "identity_document": self.student.identity_document(),
                 "name": str(self.student.get_full_name()),
-                "email": getattr(self.student, 'email', None)
+                "email": getattr(self.student, 'email', None),
+                "customer_code": getattr(self.student, 'cod_cliente_web', None),
             },
             "advisor": {
                 "id": self.advisor.id,
-                "name": str(self.advisor)
+                "name": str(self.advisor.get_full_name()),
+                "email": getattr(self.advisor, 'email', None),
             },
             "status": self.status,
             "payment_link_date": self.payment_link_date.strftime('%d/%m/%Y') if self.payment_link_date else None,
             "link_expires_at": self.link_expires_at.strftime('%d/%m/%Y') if self.link_expires_at else None,
-            "total_order": float(self.total_order),
-            "calculated_total": float(self.calculated_total),
+            "total_order": "{:,.2f}".format(Decimal(self.total_order).quantize(Decimal('0.01'))),
+            "calculated_total": "{:,.2f}".format(Decimal(self.calculated_total).quantize(Decimal('0.01'))),
+            # Campos de pagos parciales
+            "allows_partial_payment": self.allows_partial_payment,
+            "minimum_payment_amount": Decimal(self.minimum_payment_amount).quantize(Decimal('0.01')) if self.minimum_payment_amount else None,
+            "suggested_payment_amount": "{:,.2f}".format(Decimal(self.suggested_payment_amount).quantize(Decimal('0.01'))) if self.suggested_payment_amount else None,
+            "balance_due": "{:,.2f}".format(Decimal(self.get_balance_due()).quantize(Decimal('0.01'))),
+            "total_paid": "{:,.2f}".format(Decimal(self.get_total_paid()).quantize(Decimal('0.01'))),
+            "payment_count": self.get_payment_count(),
+            "next_payment_number": self.get_next_payment_number(),
             "program": {},
             "payment_concepts": []
         }
@@ -412,75 +450,78 @@ class PaymentOrder(BaseModel):
 
         # Programa
         program = getattr(self, 'payment_order_program', None)
-        order_json['currency'] = program.country.country_code if program.country else None
+        order_json['currency'] = program.country.currency_symbol if program and program.country else 'USD'
         if program:
             order_json["program"] = {
                 "program_type": program.program_type.nombre if program.program_type else None,
                 "program_name": program.program.nombre if program.program else program.another_program,
                 "institution": program.institution.nombre if program.institution else None,
                 "currency": program.country.country_code if program.country else None,
-                "country": program.country.nombre if program.country else None,
-                "city": program.city.nombre if program.city else None,
+                "country": program.country.pais if program.country else None,
+                "city": program.city.ciudad if program.city else None,
                 "intensity": program.intensity.nombre if program.intensity else None,
-                "start_date": program.start_date.isoformat() if program.start_date else None,
-                "end_date": program.end_date.isoformat() if program.end_date else None,
-                "duration": self.formatted_date_range,
-                "duration_type": program.duration_type,
-                "price_week": float(program.price_week),
-                "tuition_subtotal": float(program.tuition_subtotal),
-                "material_cost": float(program.material_cost),
+                "start_date": program.start_date.strftime("%d/%m/%Y") if program.start_date else None,
+                "end_date": program.end_date.strftime("%d/%m/%Y") if program.end_date else None,
+                "duration": program.duration,
+                "duration_type": program.get_duration_type_display(),
+                "price_week": Decimal(program.price_week).quantize(Decimal('0.01')) if program.price_week else None,
+                "tuition_subtotal": Decimal(program.tuition_subtotal).quantize(Decimal('0.01')),
+                "material_cost": Decimal(program.material_cost).quantize(Decimal('0.01')),
                 "material_cost_type": program.material_cost_type.nombre if program.material_cost_type else None,
-                "total_material": float(program.total_material),
-                "total_enrollment": float(program.total_enrollment)
+                "total_material": Decimal(program.total_material).quantize(Decimal('0.01')),
+                "total_enrollment": Decimal(program.total_enrollment).quantize(Decimal('0.01'))
             }
         elif another_program:
             order_json["program"] = another_program
 
         # Conceptos de pago (detalles)
-        details = self.payment_order_details.select_related('payment_type', 'type_administrative_cost')
+        details = self.payment_order_details.select_related('payment_concept', 'type_administrative_cost')
 
         for detail in details:
-            payment_code = getattr(detail.payment_type, 'code', None)
+            split_order = getattr(detail.payment_concept, 'split_order', None)
+            payment_code = getattr(detail.payment_concept, 'code', None)
             cost_type = " / " + detail.type_administrative_cost.nombre if detail.type_administrative_cost else ''
-            # Tipos dependientes del programa
-            if program and payment_code in _PROGRAM_DEPENDENT_TYPES:
-                # Concepto de matrícula
-                tuition_amount = float(program.tuition_subtotal)
+
+            # Calcular el monto unitario según el tipo de concepto
+            if payment_code == 'M' and program and program.price_week:
+                # Para matrícula con price_week (idiomas), usar price_week
+                amount = Decimal(program.price_week or 0)
+            elif payment_code == 'P' and program and program.material_cost:
+                # Para materiales, usar material_cost
+                amount = Decimal(program.material_cost or 0)
+            else:
+                # Para otros conceptos o educación superior, usar el amount del detalle
+                amount = Decimal(detail.amount or 0)
+
+            if program and not bool(split_order):
+                # Concepto con programa
+                tuition_amount = Decimal(detail.sub_total).quantize(Decimal('0.01'))
                 order_json["payment_concepts"].append({
                     "payment_type_code": payment_code,
-                    "payment_type_name": f"{detail.payment_type.description}",
-                    "amount": tuition_amount,
-                    "quantity": program.duration,
-                    "unit": program.get_duration_type_display(),
+                    "payment_type_name": f"{detail.payment_concept.description}",
+                    "amount": "{:,.2f}".format(amount.quantize(Decimal('0.01'))),
+                    "quantity": program.duration if payment_code in ['M', 'P'] else 1,
+                    "unit": program.get_duration_type_display() if payment_code in ['M', 'P'] else "-",
                     "discount_type": detail.get_discount_type_display() if detail.discount_type else None,
-                    "discount_amount": float(detail.discount_amount),
-                    "sub_total": tuition_amount
+                    "discount_amount": "{:,.2f}".format(Decimal(detail.discount_amount).quantize(Decimal('0.01'))),
+                    "sub_total": "{:,.2f}".format(tuition_amount),
+                    "currency": order_json['currency']
+
                 })
 
-                # Concepto de material (si aplica)
-                if program.total_material > 0:
-                    order_json["payment_concepts"].append({
-                        "payment_type_code": payment_code,
-                        "payment_type_name": "Material de Estudio",
-                        "quantity": program.duration,
-                        "unit": program.get_duration_type_display(),
-                        "amount": float(program.total_material),
-                        "discount_type": detail.get_discount_type_display() if detail.discount_type else None,
-                        "discount_amount": float(detail.discount_amount),
-                        "sub_total": float(program.total_material)
-                    })
             else:
                 # Otros tipos de pago
 
                 concept = {
                     "payment_type_code": payment_code,
-                    "payment_type_name": detail.payment_type.description + ' ' + cost_type,
-                    "quantity": program.duration,
-                    "unit": program.get_duration_type_display(),
-                    "amount": float(detail.amount),
+                    "payment_type_name": detail.payment_concept.name + ' ' + cost_type,
+                    "quantity": 1,
+                    "unit": "-",
+                    "amount": "{:,.2f}".format(Decimal(detail.amount).quantize(Decimal('0.01'))),
                     "discount_type": detail.get_discount_type_display() if detail.discount_type else None,
-                    "discount_amount": float(detail.discount_amount),
-                    "sub_total": float(detail.sub_total)
+                    "discount_amount": "{:,.2f}".format(Decimal(detail.discount_amount).quantize(Decimal('0.01'))),
+                    "sub_total": "{:,.2f}".format(Decimal(detail.sub_total).quantize(Decimal('0.01'))),
+                    "currency": "USD"
                 }
 
                 # Agregar tipo de costo administrativo si existe
@@ -516,16 +557,22 @@ class PaymentOrderDetails(BaseModel):
     sub_total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total a pagar'))
 
     def calculate_amount(self):
-        """
-        Calcula el amount automáticamente si el tipo de pago requiere usar datos del programa.
-        """
-        PROGRAM_DEPENDENT_TYPES = ('M', 'B', 'T', 'E', 'L', 'R', 'S', 'W')
-        program = getattr(self.payment_order, 'payment_order_program', None)  # usa related_name de PaymentOrderProgram
-        if getattr(self.payment_concept, 'code', None) == PROGRAM_DEPENDENT_TYPES:
-            if program:
-                return program.total_enrollment
-            return Decimal('0.00')
+        code = getattr(self.payment_concept, 'code', None)
 
+        if code in ('M', 'P'):
+            try:
+                program = PaymentOrderProgram.objects.filter(payment_order_id=self.payment_order_id).first()
+                if program:
+                    if program.price_week and program.price_week > 0:
+                        if code == 'M':  # Matrícula
+                            return program.total_enrollment
+                        elif code == 'P':  # Material
+                            return program.total_material
+
+            except Exception:
+                pass  # Si falla, usar el amount del payload
+
+        # Para otros conceptos o si no hay programa, usar el amount del payload
         return Decimal(self.amount or 0).quantize(Decimal('0.01'))
 
     def get_applied_discount(self):
@@ -538,21 +585,38 @@ class PaymentOrderDetails(BaseModel):
         return Decimal('0.00')
 
     @property
-    def calculate_total(self):
-        return (Decimal(self.amount) - self.get_applied_discount()).quantize(Decimal('0.01'))
+    def calculate_subtotal(self):
+        return Decimal(Decimal(self.amount) - self.get_applied_discount()).quantize(Decimal('0.01'))
 
     def save(self, *args, **kwargs):
         self.clean()
         # calcular amount automáticamente
         self.amount = self.calculate_amount()
         # calcular total usando final_total
-        self.sub_total = self.calculate_total
+        self.sub_total = self.calculate_subtotal
         super().save(*args, **kwargs)
+        # Actualizar total_order del PaymentOrder asociado al agregar/actualizar un detalle
+        try:
+            order = self.payment_order
+            order.total_order = order.calculated_total
+            order.save(update_fields=['total_order', 'updated_at'])
+        except Exception:
+            pass
+
+    def delete(self, *args, **kwargs):
+        order = self.payment_order
+        super().delete(*args, **kwargs)
+        # Actualizar total_order del PaymentOrder asociado al eliminar un detalle
+        try:
+            order.total_order = order.calculated_total
+            order.save(update_fields=['total_order', 'updated_at'])
+        except Exception:
+            pass
 
     def clean(self):
-        # Validar descuento porcentual entre 1% y 50%
+        # Validar descuento porcentual entre 1% y 30%
         if self.discount_type == 'percentage':
-            if self.discount_amount < 0 or self.discount_amount > 50:
+            if self.discount_amount < 0 or self.discount_amount > 30:
                 raise ValidationError({
                     "discount_amount": _("El descuento porcentual debe estar entre 0% y 30%.")
                 })
@@ -563,6 +627,7 @@ class PaymentOrderDetails(BaseModel):
                 raise ValidationError({
                     "discount_amount": _("El descuento fijo no puede ser mayor que el monto base.")
                 })
+
     class Meta:
         db_table = 'payment_order_details'
 
@@ -580,7 +645,7 @@ class PaymentOrderProgram(BaseModel):
     duration = models.IntegerField(default=0, verbose_name=_('Duracion'))
     duration_type = models.CharField(max_length=1, choices=TYPES_DURATION_CHOICES, default='w',
                                      verbose_name=_('Tipo de Duración'))
-    price_week = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
+    price_week = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'), null=True, blank=True,
                                      verbose_name=_('Precio por semana de la matricula'))
     material_cost = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'),
                                         verbose_name=_('Costo de Material'))
@@ -596,11 +661,13 @@ class PaymentOrderProgram(BaseModel):
 
     @property
     def total_material(self):
-        return Decimal(self.material_cost or 0).quantize(Decimal('0.01'))
+        duration = Decimal(self.duration or 0)
+        material_cost = Decimal(self.material_cost or 0)
+        return (material_cost * duration).quantize(Decimal('0.01'))
 
     @property
     def total_enrollment(self):
-        return (self.tuition_subtotal + self.total_material).quantize(Decimal('0.01'))
+        return (self.tuition_subtotal).quantize(Decimal('0.01'))
 
     def clean(self):
         nombre = (self.program_type.nombre or '').lower()

@@ -1,0 +1,195 @@
+[
+{
+    "model": "roles.menu",
+    "pk": 13,
+    "fields": {
+        "nombre": "Cursos /Programas",
+        "url": "",
+        "ruta": 1,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 1,
+        "menus": null,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 14,
+    "fields": {
+        "nombre": "Estudiantes",
+        "url": "",
+        "ruta": null,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 2,
+        "menus": null,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 15,
+    "fields": {
+        "nombre": "Reportes",
+        "url": "",
+        "ruta": null,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 3,
+        "menus": null,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 16,
+    "fields": {
+        "nombre": "Definiciones",
+        "url": "",
+        "ruta": null,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 4,
+        "menus": null,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 17,
+    "fields": {
+        "nombre": "Prospectos",
+        "url": "",
+        "ruta": 2,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 1,
+        "menus": 14,
+        "permisos": [
+            462,
+            347
+        ]
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 18,
+    "fields": {
+        "nombre": "Oportunidad",
+        "url": "",
+        "ruta": 3,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 2,
+        "menus": 14,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 19,
+    "fields": {
+        "nombre": "Tr\u00e1mite",
+        "url": "",
+        "ruta": 4,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 3,
+        "menus": 14,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 20,
+    "fields": {
+        "nombre": "Reasignar",
+        "url": "",
+        "ruta": 5,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 4,
+        "menus": 14,
+        "permisos": [
+            347
+        ]
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 21,
+    "fields": {
+        "nombre": "hijo",
+        "url": "",
+        "ruta": null,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 1,
+        "menus": 17,
+        "permisos": [
+            352
+        ]
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 22,
+    "fields": {
+        "nombre": "hijo2",
+        "url": "",
+        "ruta": 1,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 2,
+        "menus": 17,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 23,
+    "fields": {
+        "nombre": "Rol",
+        "url": "",
+        "ruta": 6,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 1,
+        "menus": 16,
+        "permisos": []
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 24,
+    "fields": {
+        "nombre": "Usuario",
+        "url": "",
+        "ruta": 7,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 2,
+        "menus": 16,
+        "permisos": [
+            852,
+            853,
+            854
+        ]
+    }
+},
+{
+    "model": "roles.menu",
+    "pk": 25,
+    "fields": {
+        "nombre": "Comisiones",
+        "url": "",
+        "ruta": 8,
+        "icono": "",
+        "sistema": 5,
+        "posicion": 3,
+        "menus": 16,
+        "permisos": []
+    }
+}
+]

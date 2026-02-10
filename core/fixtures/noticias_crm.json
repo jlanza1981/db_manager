@@ -1,0 +1,28 @@
+[
+{
+    "model": "crm.noticias",
+    "pk": 1,
+    "fields": {
+        "nombre": "¿Estudia y Trabaja en Canadá?",
+        "contenido": "LC LIVE webinar para que conozcas cuáles son los destinos más populares en el mundo, los cuales te permiten estudiar y trabajar al mismo tiempo",
+        "imagen": "/static/",
+        "estatus": true,
+        "created_at": "2020-10-21",
+        "hora": "07:48:00",
+        "updated_at": "2020-10-21 00:00:00-04"
+    }
+},
+{
+    "model": "crm.noticias",
+    "pk": 2,
+    "fields": {
+        "nombre": "¿Cómo migrar a Canadá a través de la ruta educativa?",
+        "contenido": "LC LIVE webinar para que conozcas cuáles son los destinos más populares en el mundo, los cuales te permiten estudiar el idioma o un programa de educación superior",
+        "imagen": "/static/",
+        "estatus": true,
+        "created_at": "2020-10-21",
+        "hora": "07:48:00",
+        "updated_at": "2020-10-21 00:00:00-04"
+    }
+}
+]

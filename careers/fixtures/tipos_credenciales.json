@@ -1,0 +1,37 @@
+[
+{
+    "model": "institucion.tiposcredenciales",
+    "pk": 1,
+    "fields": {
+        "nombre": "Certificados"
+    }
+},
+{
+    "model": "institucion.tiposcredenciales",
+    "pk": 2,
+    "fields": {
+        "nombre": "Diplomados"
+    }
+},
+{
+    "model": "institucion.v",
+    "pk": 3,
+    "fields": {
+        "nombre": "Diplomados Avanzados"
+    }
+},
+{
+    "model": "institucion.tiposcredenciales",
+    "pk": 4,
+    "fields": {
+        "nombre": "Licenciaturas"
+    }
+},
+{
+    "model": "institucion.tiposcredenciales",
+    "pk": 5,
+    "fields": {
+        "nombre": "Postgrados y Maestrias"
+    }
+}
+]

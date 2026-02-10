@@ -1,0 +1,26 @@
+[
+{
+    "model": "administrador.ocupaciones",
+    "pk": 1,
+    "fields": {
+        "nombre": "Estudiante",
+        "value_anterior": "2"
+    }
+},
+{
+    "model": "administrador.ocupaciones",
+    "pk": 2,
+    "fields": {
+        "nombre": "Profesional",
+        "value_anterior": "3"
+    }
+},
+{
+    "model": "administrador.ocupaciones",
+    "pk": 3,
+    "fields": {
+        "nombre": "Otro",
+        "value_anterior": "5"
+    }
+}
+]

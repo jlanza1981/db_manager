@@ -1,0 +1,45 @@
+[
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "LC",
+    "fields": {
+        "nombre": "LC Admin"
+    }
+},
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "E",
+    "fields": {
+        "nombre": "Estudiante"
+    }
+},
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "I",
+    "fields": {
+        "nombre": "Institucion educativa"
+    }
+},
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "A",
+    "fields": {
+        "nombre": "Arrendatarios"
+    }
+},
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "CR",
+    "fields": {
+        "nombre": "CRM"
+    }
+},
+{
+    "model": "administrador.tiposusuarios",
+    "pk": "F",
+    "fields": {
+        "nombre": "Afiliados"
+    }
+}
+
+]
