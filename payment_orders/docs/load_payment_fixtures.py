@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/.env python
 """
 Script para cargar automáticamente todos los fixtures del sistema de pagos
 en el orden correcto.
