@@ -358,6 +358,8 @@ class InboxEvent(BaseModel):
     event_id = models.CharField(max_length=200, unique=True)
     payload = models.JSONField()
     processed = models.BooleanField(default=False)
+    payer_name = models.CharField(max_length=200, null=True, blank=True, verbose_name=_('Nombre del Pagador'))
+    payment_order_id= models.IntegerField(default=0, verbose_name=_('ID de la orden de pago'))
 
     def __str__(self):
         return self.event_type

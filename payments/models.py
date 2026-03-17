@@ -128,7 +128,9 @@ class Payment(BaseModel):
                                      verbose_name=_('Comprobante de Pago'),
                                      help_text=_('Adjuntar comprobante de transferencia, depósito, etc.'))
     # Amounts
-    amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto Pagado'),
+    amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto de la orden de pago'),
+                                 validators=[MinValueValidator(0)])
+    amount_paid = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto Pagado efectivamente'),
                                  validators=[MinValueValidator(0)])
     currency = models.CharField(max_length=10, default='USD', verbose_name=_('Moneda'))
     # Status
