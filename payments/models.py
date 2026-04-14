@@ -3,6 +3,12 @@ from django.utils import timezone
 from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
+# Para compatibilidad con migraciones desde LC (Django 2.2)
+try:
+    from django.db.models import JSONField
+except ImportError:
+    from django.contrib.postgres.fields import JSONField
 from core.models import BaseModel
 from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, PAYMENT_METHODS, PAYMENT_STATUS, \
     PAYMENT_ALLOCATION_STATUS, STATUS_TRANSACTION
@@ -318,7 +324,7 @@ class PaymentTransaction(BaseModel):
     # Datos opcionales de auditoría
     payee_email = models.EmailField(null=True, blank=True)
     payee_merchant_id = models.CharField(max_length=100, null=True, blank=True)
-    resource_json = models.JSONField(null=True, blank=True)
+    resource_json = JSONField(null=True, blank=True)  # Compatible con migraciones desde LC (Django 2.2)
 
     def update_payment(self, payment: Payment) -> bool:
         self.payment = payment

@@ -4,6 +4,12 @@ from core.models import BaseModel, SoftDeletionModel
 from share.choices.finance import PRICE_TYPES
 from django.utils import timezone
 
+# Para compatibilidad con migraciones desde LC (Django 2.2)
+try:
+    from django.db.models import JSONField
+except ImportError:
+    from django.contrib.postgres.fields import JSONField
+
 class Budget(BaseModel):
     nombre = models.CharField(max_length=100)
     value_anterior = models.CharField(max_length=100)
@@ -109,7 +115,7 @@ class PromotionAdministrativeCost(BaseModel):
 
 class Surcharge(BaseModel):
     monto = models.DecimalField(max_digits=10, decimal_places=2, null=False, blank=False, verbose_name=_('Monto'))
-    mes = models.JSONField(null=False, blank=False, verbose_name=_('Mes'))
+    mes = JSONField(null=False, blank=False, verbose_name=_('Mes'))  # Compatible con migraciones desde LC (Django 2.2)
 
     def __str__(self):
         return str(self.monto)

@@ -12,6 +12,10 @@ from share.choices.core import VISA_CHOICES, MANAGERS
 from share.choices.choices import GENDER_CHOICES, MARITAL_STATUS_CHOICES, SYSTEM_TYPES_CHOICES
 from share.path_and_rename import path_and_rename
 from django.contrib.auth.models import Group
+try:
+    from django.db.models import JSONField
+except ImportError:
+    from django.contrib.postgres.fields import JSONField
 
 def user_upload_to(instance, filename):
     return path_and_rename('usuarios', filename)
@@ -356,7 +360,7 @@ class InboxEvent(BaseModel):
     provider = models.CharField(max_length=50)
     event_type = models.CharField(max_length=100)
     event_id = models.CharField(max_length=200, unique=True)
-    payload = models.JSONField()
+    payload = JSONField(null=False, blank=False)  # Compatible con migraciones desde LC (Django 2.2)
     processed = models.BooleanField(default=False)
     payer_name = models.CharField(max_length=200, null=True, blank=True, verbose_name=_('Nombre del Pagador'))
     payment_order_id= models.IntegerField(default=0, verbose_name=_('ID de la orden de pago'))

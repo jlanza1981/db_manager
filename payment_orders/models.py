@@ -9,6 +9,12 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 
+# Para compatibilidad con migraciones desde LC (Django 2.2)
+try:
+    from django.db.models import JSONField
+except ImportError:
+    from django.contrib.postgres.fields import JSONField
+
 from core.models import BaseModel
 from share.choices.choices import ONLINE_FORM_CHOICES, FIELD_TYPES
 from share.choices.courses import TYPES_DURATION_CHOICES
@@ -167,7 +173,7 @@ class PaymentStructure(BaseModel):
     is_active = models.BooleanField(default=True)
     notes = models.TextField(_('Notas'), blank=True)
     has_discount = models.BooleanField(default=False)
-    choices = models.JSONField(null=True, blank=True)
+    choices = JSONField(null=True, blank=True)  # Compatible con migraciones desde LC (Django 2.2)
 
     def __str__(self):
         return f'{self.payment_type.code} - {self.payment_type.description}'
@@ -216,7 +222,7 @@ class PaymentStructureFields(BaseModel):
     name = models.CharField(max_length=50)  # Ej: "precio", "descuento_pct"
     label = models.CharField(max_length=100)  # Ej: "Precio", "Descuento (%)"
     field_type = models.CharField(max_length=20, choices=FIELD_TYPES)
-    choices = models.JSONField(null=True, blank=True)
+    choices = JSONField(null=True, blank=True)  # Compatible con migraciones desde LC (Django 2.2)
     required = models.BooleanField(default=True)
     readonly = models.BooleanField(default=False)
     order = models.IntegerField(default=1)
