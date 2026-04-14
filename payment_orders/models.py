@@ -1,12 +1,14 @@
 import secrets
 from datetime import timedelta
 from decimal import Decimal
+from typing import Optional
 
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
+
 from core.models import BaseModel
 from share.choices.choices import ONLINE_FORM_CHOICES, FIELD_TYPES
 from share.choices.courses import TYPES_DURATION_CHOICES
@@ -15,6 +17,7 @@ from share.choices.quotations import QUOTE_CREDIT_TYPES
 from share.constant_variables import MESES, PROGRAM_DEPENDENT_TYPES, INDEPENDENT_PAYMENT_TYPES
 from share.generate_correlative import generate_correlative
 from share.path_and_rename import path_and_rename
+from utils.dates import date_range_is
 
 
 def file_upload_to(instance, filename):
@@ -143,6 +146,11 @@ class PaymentConcept(BaseModel):
     def __str__(self):
         return f"{self.code} - {self.name}"
 
+    @classmethod
+    def set_admin_fee_split_order(cls, id: int):
+        value: Optional[bool] = cls.objects.filter(id=id).values_list('split_order', flat=True).first()
+        return bool(value)
+
     class Meta:
         db_table = 'payment_concept'
         verbose_name = _('Concepto de Pago')
@@ -245,6 +253,7 @@ class PaymentOrder(BaseModel):
     minimum_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, default=Decimal('50.00'), verbose_name=_('Monto mínimo de abono'), help_text=_('Monto mínimo permitido para cada abono (opcional)'))
     suggested_payment_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Monto sugerido para el pago'), help_text=_('Monto sugerido para el pago actual. Se actualiza cada vez que el asesor envía un link de pago (1ra, 2da, 3ra, 4ta cuota, etc.)'))
     currency = models.CharField(max_length=10, default='USD', verbose_name=_('Moneda'))
+    notes = models.TextField(null=True, blank=True, verbose_name=_('Notes'))
 
     def save(self, *args, **kwargs):
         # Generate payment order number automatically if it doesn't exist
