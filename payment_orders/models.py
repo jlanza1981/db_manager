@@ -9,11 +9,6 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 
-# Para compatibilidad con migraciones desde LC (Django 2.2)
-try:
-    from django.db.models import JSONField
-except ImportError:
-    from django.contrib.postgres.fields import JSONField
 
 from core.models import BaseModel
 from share.choices.choices import ONLINE_FORM_CHOICES, FIELD_TYPES
@@ -173,7 +168,7 @@ class PaymentStructure(BaseModel):
     is_active = models.BooleanField(default=True)
     notes = models.TextField(_('Notas'), blank=True)
     has_discount = models.BooleanField(default=False)
-    choices = JSONField(null=True, blank=True)  # Compatible con migraciones desde LC (Django 2.2)
+    choices = models.JSONField(null=True, blank=True)
 
     def __str__(self):
         return f'{self.payment_type.code} - {self.payment_type.description}'
@@ -222,7 +217,7 @@ class PaymentStructureFields(BaseModel):
     name = models.CharField(max_length=50)  # Ej: "precio", "descuento_pct"
     label = models.CharField(max_length=100)  # Ej: "Precio", "Descuento (%)"
     field_type = models.CharField(max_length=20, choices=FIELD_TYPES)
-    choices = JSONField(null=True, blank=True)  # Compatible con migraciones desde LC (Django 2.2)
+    choices = models.JSONField(null=True, blank=True)
     required = models.BooleanField(default=True)
     readonly = models.BooleanField(default=False)
     order = models.IntegerField(default=1)
@@ -267,12 +262,11 @@ class PaymentOrder(BaseModel):
             self.order_number = generate_correlative('payment order', 'PO')
         if self.link_expires_at == '':
             self.link_expires_at = None
-        # Recalcular total_order antes de guardar
-        try:
-            self.total_order = self.calculated_total
-        except Exception:
-            pass
         super().save(*args, **kwargs)
+
+    def calculate_total_order(self):
+        self.total_order = self.calculated_total
+        self.save(update_fields=['total_order', 'updated_at'])
 
     def cancel(self) -> bool:
         if self.status == 'PENDING':
@@ -285,10 +279,6 @@ class PaymentOrder(BaseModel):
     def calculated_total(self):
         return self.payment_order_details.aggregate(sub_total=models.Sum('sub_total'))['sub_total'] or Decimal('0.00')
 
-    def update_status(self, status):
-        self.status = status
-        self.save()
-
     def mark_as_paid(self) -> bool:
         if self.status in ['ACTIVE', 'PENDING'] and self.get_balance_due() <= 0:
             self.status = 'PAID'
@@ -300,6 +290,18 @@ class PaymentOrder(BaseModel):
         self.consumed = True
         self.save(update_fields=["consumed", "updated_at"])
 
+    def update_consumed_false(self):
+        self.consumed = False
+        self.save(update_fields=["consumed", "updated_at"])
+
+    def update_status(self, status):
+        self.status = status
+        self.save()
+
+    def initialize_suggested_payment_amount(self):
+        self.suggested_payment_amount = Decimal('0.00')
+        self.save(update_fields=["suggested_payment_amount", "updated_at"])
+
     def is_expired(self) -> bool:
         return timezone.now() > self.link_expires_at
 
@@ -307,9 +309,6 @@ class PaymentOrder(BaseModel):
         """
         Verifica la orden por tesorería.
         Solo se pueden verificar órdenes en estado PAID.
-
-        Returns:
-            bool: True si se verificó, False si no se puede
         """
         if self.status == 'PAID':
             self.status = 'VERIFIED'
@@ -318,7 +317,7 @@ class PaymentOrder(BaseModel):
         return False
 
     def can_be_updated(self) -> bool:
-        return self.status == 'PENDING'
+        return self.status == 'PENDING' or self.status == 'ACTIVE'
 
     def can_receive_payments(self) -> bool:
         """
@@ -337,7 +336,7 @@ class PaymentOrder(BaseModel):
         """
         invoice = self.invoices_payment_order.first()
         if invoice:
-            return invoice.total - invoice.balance_due
+            return invoice.get_total_paid()
         return Decimal('0.00')
 
     def get_balance_due(self) -> Decimal:
@@ -353,9 +352,7 @@ class PaymentOrder(BaseModel):
         """
         invoice = self.invoices_payment_order.first()
         if invoice:
-            # Contar pagos completados asociados a esta factura
-            # El status 'C' = COMPLETED en el modelo Payment
-            return invoice.payments_invoice.filter(status='C').count()
+            return invoice.invoice_credit_detail_invoice.filter(credit_status='P').count()
         return 0
 
     def get_next_payment_number(self) -> int:
@@ -369,7 +366,7 @@ class PaymentOrder(BaseModel):
         Verifica si la orden tiene pagos parciales (al menos un pago pero no completada).
         """
         total_paid = self.get_total_paid()
-        return total_paid > 0 and total_paid < self.total_order
+        return 0 < total_paid < self.total_order
 
     def activate_for_payments(self) -> bool:
         """
@@ -403,11 +400,10 @@ class PaymentOrder(BaseModel):
 
         return should_split, independent_details, dependent_details
 
-    def generate_token_and_expiration_date(self, days_valid: int = 7):
-        self.token = secrets.token_urlsafe(32)
+    def generate_expiration_date(self, days_valid: int = 7):
         self.link_expires_at = (timezone.now() + timedelta(days=days_valid)).date()
-        self.save(update_fields=['token', 'link_expires_at', 'updated_at'])
-        return self.token
+        self.save(update_fields=['link_expires_at', 'updated_at'])
+        return self.link_expires_at
 
     def __str__(self):
         return f"Order {self.order_number} - {self.student}"
@@ -432,6 +428,7 @@ class PaymentOrder(BaseModel):
         """
 
         order_json = {
+            "id": self.id,
             "order_number": self.order_number,
             "student": {
                 "id": self.student.id,
@@ -446,22 +443,27 @@ class PaymentOrder(BaseModel):
                 "email": getattr(self.advisor, 'email', None),
             },
             "status": self.status,
-            "payment_link_date": self.payment_link_date.strftime('%d/%m/%Y') if self.payment_link_date else None,
+            "registration_date": self.payment_link_date.strftime('%d/%m/%Y') if self.payment_link_date else None,
             "link_expires_at": self.link_expires_at.strftime('%d/%m/%Y') if self.link_expires_at else None,
             "total_order": "{:,.2f}".format(Decimal(self.total_order).quantize(Decimal('0.01'))),
             "calculated_total": "{:,.2f}".format(Decimal(self.calculated_total).quantize(Decimal('0.01'))),
             # Campos de pagos parciales
             "allows_partial_payment": self.allows_partial_payment,
-            "minimum_payment_amount": Decimal(self.minimum_payment_amount).quantize(Decimal('0.01')) if self.minimum_payment_amount else None,
-            "suggested_payment_amount": "{:,.2f}".format(Decimal(self.suggested_payment_amount).quantize(Decimal('0.01'))) if self.suggested_payment_amount else None,
+            "minimum_payment_amount": Decimal(self.minimum_payment_amount).quantize(
+                Decimal('0.01')) if self.minimum_payment_amount else None,
+            "suggested_payment_amount": float(Decimal(self.suggested_payment_amount).quantize(
+                Decimal('0.01'))) if self.suggested_payment_amount else None,
+            "suggested_payment_amount_texto": "{:,.2f}".format(Decimal(self.suggested_payment_amount).quantize(
+                Decimal('0.01'))) if self.suggested_payment_amount else None,
             "balance_due": "{:,.2f}".format(Decimal(self.get_balance_due()).quantize(Decimal('0.01'))),
             "total_paid": "{:,.2f}".format(Decimal(self.get_total_paid()).quantize(Decimal('0.01'))),
             "payment_count": self.get_payment_count(),
             "next_payment_number": self.get_next_payment_number(),
+            'document': 'payment_order',
             "program": {},
-            "payment_concepts": []
+            "payment_concepts": [],
+            "credits": []
         }
-        _PROGRAM_DEPENDENT_TYPES = ('M', 'B', 'T', 'E', 'L', 'R', 'S', 'W')
 
         # Programa
         program = getattr(self, 'payment_order_program', None)
@@ -500,6 +502,8 @@ class PaymentOrder(BaseModel):
             # Calcular el monto unitario según el tipo de concepto
             if payment_code == 'M' and program and program.price_week:
                 # Para matrícula con price_week (idiomas), usar price_week
+                amount = Decimal(program.price_week or 0)
+            elif payment_code == 'E' and program and program.material_cost:
                 amount = Decimal(program.price_week or 0)
             elif payment_code == 'P' and program and program.material_cost:
                 # Para materiales, usar material_cost
@@ -545,6 +549,37 @@ class PaymentOrder(BaseModel):
 
                 order_json["payment_concepts"].append(concept)
 
+        # Abonos/Créditos aplicados (InvoiceCreditDetail)
+        # Una orden tiene UNA sola factura asociada
+        invoice = self.invoices_payment_order.first()
+        if invoice:
+            credits = invoice.invoice_credit_detail_invoice.select_related(
+                'credit_balance',
+                'payment_receipt'
+            ).order_by('-created_at')
+
+            if credits.exists():
+                for credit in credits:
+                    order_json["credits"].append({
+                        "id": credit.id,
+                        "amount": "{:,.2f}".format(Decimal(credit.amount).quantize(Decimal('0.01'))),
+                        "credit_status": credit.get_credit_status_display(),
+                        "created_at": credit.created_at.strftime('%d/%m/%Y %H:%M') if credit.created_at else None,
+                        "credit_balance": {
+                            "id": credit.credit_balance.id,
+                            "total_amount": "{:,.2f}".format(
+                                Decimal(credit.credit_balance.total_amount).quantize(Decimal('0.01'))),
+                            "available_amount": "{:,.2f}".format(
+                                Decimal(credit.credit_balance.available_amount).quantize(Decimal('0.01'))),
+                            "reason": credit.credit_balance.reason,
+                            "active": credit.credit_balance.active,
+                        } if credit.credit_balance else None,
+                        "payment_receipt": {
+                            "id": credit.payment_receipt.id,
+                            "receipt_number": credit.payment_receipt.receipt_number,
+                        } if credit.payment_receipt else None,
+                    })
+
         return order_json
 
     class Meta:
@@ -572,73 +607,82 @@ class PaymentOrderDetails(BaseModel):
     sub_total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Monto total a pagar'))
 
     def calculate_amount(self):
+        """
+        Calcula el monto base del concepto de pago.
+
+        Para conceptos M (Matrícula), E (Extensión), P (Material):
+            Retorna el total del programa (ya multiplicado por duración)
+        Para otros conceptos:
+            Retorna el amount asignado
+        """
         code = getattr(self.payment_concept, 'code', None)
+        # Intentamos calcular usando el programa
+        program = getattr(self.payment_order, 'payment_order_program', None)
 
-        if code in ('M', 'P'):
-            try:
-                program = PaymentOrderProgram.objects.filter(payment_order_id=self.payment_order_id).first()
-                if program:
-                    if program.price_week and program.price_week > 0:
-                        if code == 'M':  # Matrícula
-                            return program.total_enrollment
-                        elif code == 'P':  # Material
-                            return program.total_material
+        if program and code in ('M', 'P', 'E'):
+            if code == 'M' or code == 'E' and getattr(program, 'total_enrollment', None) is not None:
+                return Decimal(program.total_enrollment).quantize(Decimal('0.01'))
+            elif code == 'P' and getattr(program, 'total_material', None) is not None:
+                return Decimal(program.total_material).quantize(Decimal('0.01'))
 
-            except Exception:
-                pass  # Si falla, usar el amount del payload
+        # Fallback seguro al payload o 0
+        amount = getattr(self, 'amount', 0) or 0
+        return Decimal(amount).quantize(Decimal('0.01'))
 
-        # Para otros conceptos o si no hay programa, usar el amount del payload
-        return Decimal(self.amount or 0).quantize(Decimal('0.01'))
+    def get_applied_discount(self, base_amount):
+        """
+        Calcula el descuento aplicado sobre un monto base.
 
-    def get_applied_discount(self):
-        base = Decimal(self.amount)
+        Args:
+            base_amount: Monto base sobre el cual aplicar el descuento
+        """
         discount = Decimal(self.discount_amount or 0)
         if self.discount_type == 'percentage' and discount > 0:
-            return (base * discount / Decimal('100')).quantize(Decimal('0.01'))
+            return (base_amount * discount / Decimal('100')).quantize(Decimal('0.01'))
         elif self.discount_type == 'fixed' and discount > 0:
-            return min(discount, base).quantize(Decimal('0.01'))
+            return min(discount, base_amount).quantize(Decimal('0.01'))
         return Decimal('0.00')
 
     @property
     def calculate_subtotal(self):
-        return Decimal(Decimal(self.amount) - self.get_applied_discount()).quantize(Decimal('0.01'))
+        """
+        Calcula el subtotal del detalle de pago.
+
+        Usa calculate_amount() que ya maneja:
+        - Para M, E, P: monto ya multiplicado por duración del programa
+        - Para otros: monto directo
+
+        Luego aplica el descuento sobre ese monto.
+        """
+        # Obtener el monto base (ya multiplicado por duración si corresponde)
+        base_amount = self.calculate_amount()
+
+        # Aplicar descuento sobre el monto base
+        discount = self.get_applied_discount(base_amount)
+
+        return (base_amount - discount).quantize(Decimal('0.01'))
 
     def save(self, *args, **kwargs):
         self.clean()
-        # calcular amount automáticamente
-        self.amount = self.calculate_amount()
-        # calcular total usando final_total
-        self.sub_total = self.calculate_subtotal
         super().save(*args, **kwargs)
-        # Actualizar total_order del PaymentOrder asociado al agregar/actualizar un detalle
-        try:
-            order = self.payment_order
-            order.total_order = order.calculated_total
-            order.save(update_fields=['total_order', 'updated_at'])
-        except Exception:
-            pass
 
     def delete(self, *args, **kwargs):
-        order = self.payment_order
         super().delete(*args, **kwargs)
-        # Actualizar total_order del PaymentOrder asociado al eliminar un detalle
-        try:
-            order.total_order = order.calculated_total
-            order.save(update_fields=['total_order', 'updated_at'])
-        except Exception:
-            pass
 
     def clean(self):
-        # Validar descuento porcentual entre 1% y 30%
+        """
+        Valida los descuentos aplicados al detalle de pago.
+        """
+        # Validar descuento porcentual entre 0% y 30%
         if self.discount_type == 'percentage':
-            if self.discount_amount < 0 or self.discount_amount > 30:
+            if self.discount_amount is not None and (self.discount_amount < 0 or self.discount_amount > 30):
                 raise ValidationError({
                     "discount_amount": _("El descuento porcentual debe estar entre 0% y 30%.")
                 })
 
         # Si es monto fijo, no puede superar el amount
         if self.discount_type == 'fixed':
-            if self.discount_amount > self.amount:
+            if self.amount and self.discount_amount and self.discount_amount > self.amount:
                 raise ValidationError({
                     "discount_amount": _("El descuento fijo no puede ser mayor que el monto base.")
                 })
