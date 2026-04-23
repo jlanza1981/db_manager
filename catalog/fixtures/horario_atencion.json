@@ -1,0 +1,26 @@
+[
+{
+    "model": "administrador.horario_contacto",
+    "pk": 1,
+    "fields": {
+        "nombre": "Email",
+        "value_anterior": "Email"
+    }
+},
+{
+    "model": "administrador.horario_contacto",
+    "pk": 2,
+    "fields": {
+        "nombre": "Llamada Teléfonica",
+        "value_anterior": "Llamada Teléfonica"
+    }
+},
+{
+    "model": "administrador.horario_contacto",
+    "pk": 3,
+    "fields": {
+        "nombre": "Whatsapp",
+        "value_anterior": "Whatsapp"
+    }
+}
+]

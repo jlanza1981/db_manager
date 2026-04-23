@@ -1,0 +1,1554 @@
+[
+{
+    "model": "administrador.ciudades",
+    "pk": 3234,
+    "fields": {
+        "ciudad": "Caracas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 3936,
+    "fields": {
+        "ciudad": "Cabimas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 3983,
+    "fields": {
+        "ciudad": "San Crist\u00f3bal",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 4337,
+    "fields": {
+        "ciudad": "Barquisimeto",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 4512,
+    "fields": {
+        "ciudad": "Valencia",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 5010,
+    "fields": {
+        "ciudad": "Maracay",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 5085,
+    "fields": {
+        "ciudad": "Los Teques",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 7437,
+    "fields": {
+        "ciudad": "C\u00faa",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 7697,
+    "fields": {
+        "ciudad": "Maracaibo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 10030,
+    "fields": {
+        "ciudad": "Cagua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 12913,
+    "fields": {
+        "ciudad": "Guatire",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 14367,
+    "fields": {
+        "ciudad": "Charallave",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 14526,
+    "fields": {
+        "ciudad": "Puerto La Cruz",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 16108,
+    "fields": {
+        "ciudad": "Guarenas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 16637,
+    "fields": {
+        "ciudad": "Puerto Ordaz",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 16858,
+    "fields": {
+        "ciudad": "M\u00e9rida",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 17090,
+    "fields": {
+        "ciudad": "San Fernando",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 17279,
+    "fields": {
+        "ciudad": "Maracaibo Norte",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 18190,
+    "fields": {
+        "ciudad": "Barcelona",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 23116,
+    "fields": {
+        "ciudad": "Cabudare",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 23564,
+    "fields": {
+        "ciudad": "Turmero",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 24694,
+    "fields": {
+        "ciudad": "Barinas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 26550,
+    "fields": {
+        "ciudad": "Clarines",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 27279,
+    "fields": {
+        "ciudad": "Lecheria",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 28157,
+    "fields": {
+        "ciudad": "Catia La Mar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 28408,
+    "fields": {
+        "ciudad": "Caja De Agua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 29876,
+    "fields": {
+        "ciudad": "San Juan De Los Morros",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 30136,
+    "fields": {
+        "ciudad": "Ciudad Ojeda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 32214,
+    "fields": {
+        "ciudad": "Villa De Cura",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 32217,
+    "fields": {
+        "ciudad": "Guacara",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 34802,
+    "fields": {
+        "ciudad": "San Antonio De Los Altos",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 35740,
+    "fields": {
+        "ciudad": "Londres",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 36412,
+    "fields": {
+        "ciudad": "Miranda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 37304,
+    "fields": {
+        "ciudad": "San Joaqu\u00edn",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 40125,
+    "fields": {
+        "ciudad": "Punto Fijo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 40483,
+    "fields": {
+        "ciudad": "Lara",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 40549,
+    "fields": {
+        "ciudad": "Torre",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 59033,
+    "fields": {
+        "ciudad": "Ciudad Bol\u00edvar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60241,
+    "fields": {
+        "ciudad": "T\u00e1riba",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60242,
+    "fields": {
+        "ciudad": "Ciudad Guayana",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60251,
+    "fields": {
+        "ciudad": "Socop\u00f3",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60276,
+    "fields": {
+        "ciudad": "Cuman\u00e1",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60278,
+    "fields": {
+        "ciudad": "La Victoria",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 60279,
+    "fields": {
+        "ciudad": "Guayana",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61924,
+    "fields": {
+        "ciudad": "El Rosal",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61925,
+    "fields": {
+        "ciudad": "Curacao",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61926,
+    "fields": {
+        "ciudad": "Maiquet\u00eda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61927,
+    "fields": {
+        "ciudad": "Chacao",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61952,
+    "fields": {
+        "ciudad": "Matur\u00edn",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61953,
+    "fields": {
+        "ciudad": "Pampatar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61954,
+    "fields": {
+        "ciudad": "Coro",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 61955,
+    "fields": {
+        "ciudad": "Valera",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 63042,
+    "fields": {
+        "ciudad": "Porlamar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 70730,
+    "fields": {
+        "ciudad": "Vargas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 70731,
+    "fields": {
+        "ciudad": "La Guaira",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 70732,
+    "fields": {
+        "ciudad": "Bailadores",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 70733,
+    "fields": {
+        "ciudad": "Guanare",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 71382,
+    "fields": {
+        "ciudad": "Machiques",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 71894,
+    "fields": {
+        "ciudad": "Car\u00fapano",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 73659,
+    "fields": {
+        "ciudad": "Santa Fe",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 77061,
+    "fields": {
+        "ciudad": "Puerto Cabello",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 77459,
+    "fields": {
+        "ciudad": "San Antonio",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 77862,
+    "fields": {
+        "ciudad": "Naguanagua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 77953,
+    "fields": {
+        "ciudad": "Caripe",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78067,
+    "fields": {
+        "ciudad": "San Diego",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78136,
+    "fields": {
+        "ciudad": "Rubio",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78171,
+    "fields": {
+        "ciudad": "Anaco",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78194,
+    "fields": {
+        "ciudad": "Caraballeda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78242,
+    "fields": {
+        "ciudad": "Margarita",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78348,
+    "fields": {
+        "ciudad": "Mariara",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78557,
+    "fields": {
+        "ciudad": "Santa Cruz",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78570,
+    "fields": {
+        "ciudad": "Acarigua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 78696,
+    "fields": {
+        "ciudad": "Urama",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 79091,
+    "fields": {
+        "ciudad": "El Vig\u00eda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 79419,
+    "fields": {
+        "ciudad": "Araure",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 79952,
+    "fields": {
+        "ciudad": "San F\u00e9lix",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 80630,
+    "fields": {
+        "ciudad": "Carora",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 81350,
+    "fields": {
+        "ciudad": "Baruta",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 81749,
+    "fields": {
+        "ciudad": "Los Robles",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 81751,
+    "fields": {
+        "ciudad": "El Valle",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 82425,
+    "fields": {
+        "ciudad": "El Tigre",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 83884,
+    "fields": {
+        "ciudad": "Santa B\u00e1rbara",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 103274,
+    "fields": {
+        "ciudad": "Sabana De Mendoza",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 103277,
+    "fields": {
+        "ciudad": "Carrizal",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 103504,
+    "fields": {
+        "ciudad": "Duaca",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 103514,
+    "fields": {
+        "ciudad": "Tucacas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104228,
+    "fields": {
+        "ciudad": "Los Ruices",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104251,
+    "fields": {
+        "ciudad": "Tocuyito",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104252,
+    "fields": {
+        "ciudad": "Mor\u00f3n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104253,
+    "fields": {
+        "ciudad": "La Encrucijada",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104254,
+    "fields": {
+        "ciudad": "Yaritagua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104263,
+    "fields": {
+        "ciudad": "Tachira",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104733,
+    "fields": {
+        "ciudad": "San Felipe",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104734,
+    "fields": {
+        "ciudad": "Chivacoa",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 104754,
+    "fields": {
+        "ciudad": "T\u00eda Juana",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 106424,
+    "fields": {
+        "ciudad": "San Antonio",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 106910,
+    "fields": {
+        "ciudad": "Los \u00c1ngeles",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 118229,
+    "fields": {
+        "ciudad": "Las Tejer\u00edas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 118277,
+    "fields": {
+        "ciudad": "Macho Muerto",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 118850,
+    "fields": {
+        "ciudad": "San Carlos Del Zulia",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 118873,
+    "fields": {
+        "ciudad": "Carabobo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 119102,
+    "fields": {
+        "ciudad": "Bol\u00edvar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 119108,
+    "fields": {
+        "ciudad": "Macuto",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120498,
+    "fields": {
+        "ciudad": "San Antonio Del T\u00e1chira",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120613,
+    "fields": {
+        "ciudad": "Ejido",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120680,
+    "fields": {
+        "ciudad": "San Carlos",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120793,
+    "fields": {
+        "ciudad": "Ocumare Del Tuy",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120852,
+    "fields": {
+        "ciudad": "Guanta",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 120922,
+    "fields": {
+        "ciudad": "Juangriego",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121067,
+    "fields": {
+        "ciudad": "Tinaquillo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121073,
+    "fields": {
+        "ciudad": "Trujillo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121543,
+    "fields": {
+        "ciudad": "Pueblo Llano",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121646,
+    "fields": {
+        "ciudad": "Sabana De Parra",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121778,
+    "fields": {
+        "ciudad": "El Tigre",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 121851,
+    "fields": {
+        "ciudad": "Valle De La Pascua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 122064,
+    "fields": {
+        "ciudad": "San Francisco",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 123059,
+    "fields": {
+        "ciudad": "Altagracia De Orituco",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 123697,
+    "fields": {
+        "ciudad": "Montalban",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124505,
+    "fields": {
+        "ciudad": "Judibana",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124754,
+    "fields": {
+        "ciudad": "Upata",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124755,
+    "fields": {
+        "ciudad": "Tacagua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124756,
+    "fields": {
+        "ciudad": "Qu\u00edbor",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124757,
+    "fields": {
+        "ciudad": "El Tocuyo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124758,
+    "fields": {
+        "ciudad": "Mucuch\u00edes",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124762,
+    "fields": {
+        "ciudad": "La Cejita",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124763,
+    "fields": {
+        "ciudad": "San Rafael Del Moj\u00e1n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124768,
+    "fields": {
+        "ciudad": "Carache",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124770,
+    "fields": {
+        "ciudad": "San Juan De Col\u00f3n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124771,
+    "fields": {
+        "ciudad": "Puerto P\u00edritu",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124772,
+    "fields": {
+        "ciudad": "Guayas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124884,
+    "fields": {
+        "ciudad": "Santa Teresa",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124885,
+    "fields": {
+        "ciudad": "Los Guayos",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124886,
+    "fields": {
+        "ciudad": "San Mateo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124887,
+    "fields": {
+        "ciudad": "Boca Del R\u00edo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 124888,
+    "fields": {
+        "ciudad": "Saga",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125027,
+    "fields": {
+        "ciudad": "Yagua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125028,
+    "fields": {
+        "ciudad": "Calabozo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125030,
+    "fields": {
+        "ciudad": "Altagracia",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125031,
+    "fields": {
+        "ciudad": "El Pilar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125032,
+    "fields": {
+        "ciudad": "Tunapuy",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125034,
+    "fields": {
+        "ciudad": "El Lim\u00f3n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125069,
+    "fields": {
+        "ciudad": "Montalb\u00e1n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125070,
+    "fields": {
+        "ciudad": "Corralito",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125071,
+    "fields": {
+        "ciudad": "Temblador",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125072,
+    "fields": {
+        "ciudad": "San Diego",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125073,
+    "fields": {
+        "ciudad": "San Jos\u00e9 De Guanipa",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125074,
+    "fields": {
+        "ciudad": "El Valle Del Esp\u00edritu Santo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125075,
+    "fields": {
+        "ciudad": "Pregonero",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125076,
+    "fields": {
+        "ciudad": "Guasdualito",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125077,
+    "fields": {
+        "ciudad": "Anzo\u00e1tegui",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125081,
+    "fields": {
+        "ciudad": "El Hatillo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125082,
+    "fields": {
+        "ciudad": "Puerto Ayacucho",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125083,
+    "fields": {
+        "ciudad": "Higuerote",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125091,
+    "fields": {
+        "ciudad": "Coche",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125095,
+    "fields": {
+        "ciudad": "Los Chaguaramos",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125097,
+    "fields": {
+        "ciudad": "Ocumare De La Costa",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125098,
+    "fields": {
+        "ciudad": "Palo Negro",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125102,
+    "fields": {
+        "ciudad": "Cocorote",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125103,
+    "fields": {
+        "ciudad": "Caja Seca",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125104,
+    "fields": {
+        "ciudad": "La Fr\u00eda",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125105,
+    "fields": {
+        "ciudad": "Lagunillas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125124,
+    "fields": {
+        "ciudad": "Caicara Del Orinoco",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125128,
+    "fields": {
+        "ciudad": "El Valle",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125133,
+    "fields": {
+        "ciudad": "La Grita",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125148,
+    "fields": {
+        "ciudad": "Paracotos",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125149,
+    "fields": {
+        "ciudad": "Santa Ana",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125150,
+    "fields": {
+        "ciudad": "Ure\u00f1a",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125152,
+    "fields": {
+        "ciudad": "Mogas",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125153,
+    "fields": {
+        "ciudad": "Bobare",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125154,
+    "fields": {
+        "ciudad": "Santa Elena De Uair\u00e9n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125621,
+    "fields": {
+        "ciudad": "Caricuao",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125622,
+    "fields": {
+        "ciudad": "El Consejo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125623,
+    "fields": {
+        "ciudad": "La Asunci\u00f3n",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125628,
+    "fields": {
+        "ciudad": "Bol\u00edvar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125713,
+    "fields": {
+        "ciudad": "San Francisco De Yare",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125737,
+    "fields": {
+        "ciudad": "Nirgua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125739,
+    "fields": {
+        "ciudad": "Punto Fijo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125760,
+    "fields": {
+        "ciudad": "Ospino",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125761,
+    "fields": {
+        "ciudad": "Bol\u00edvar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 125769,
+    "fields": {
+        "ciudad": "San Felix",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 134969,
+    "fields": {
+        "ciudad": "Aragua",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135254,
+    "fields": {
+        "ciudad": "Los Puertos De Altagracia",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135255,
+    "fields": {
+        "ciudad": "Canoabo",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135599,
+    "fields": {
+        "ciudad": "Punta De Mata",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135600,
+    "fields": {
+        "ciudad": "Tucupita",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135818,
+    "fields": {
+        "ciudad": "Naiguat\u00e1",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 135819,
+    "fields": {
+        "ciudad": "Mene Grande",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 137009,
+    "fields": {
+        "ciudad": "San Fernando De Apure",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 137010,
+    "fields": {
+        "ciudad": "Gu\u00e1rico",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 137011,
+    "fields": {
+        "ciudad": "Petare",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 137012,
+    "fields": {
+        "ciudad": "Las Mercedes",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 138019,
+    "fields": {
+        "ciudad": "Villa Del Rosario",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 146532,
+    "fields": {
+        "ciudad": "Colonia Tovar",
+        "pais": "VEN"
+    }
+},
+{
+    "model": "administrador.ciudades",
+    "pk": 147008,
+    "fields": {
+        "ciudad": "G\u00fciria",
+        "pais": "VEN"
+    }
+}
+]

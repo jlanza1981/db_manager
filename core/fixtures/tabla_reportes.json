@@ -1,0 +1,347 @@
+[
+    {
+    "model": "crm.agruparxtabla",
+    "pk": 1,
+    "fields": {
+        "nombre": "Mes",
+        "tipo": "mes"
+    }
+},
+{
+    "model": "crm.agruparxtabla",
+    "pk": 2,
+    "fields": {
+        "nombre": "Asesor",
+        "tipo": "asesor"
+    }
+},
+{
+    "model": "crm.agruparxtabla",
+    "pk": 3,
+    "fields": {
+        "nombre": "Oficina",
+        "tipo": "oficina"
+    }
+},
+{
+    "model": "crm.agruparxtabla",
+    "pk": 4,
+    "fields": {
+        "nombre": "Institución",
+        "tipo": "institucion"
+    }
+},
+{
+    "model": "crm.agruparxtabla",
+    "pk": 5,
+    "fields": {
+        "nombre": "Estudiante",
+        "tipo": "estudiante"
+    }
+},
+{
+    "model": "crm.tablareportes",
+    "pk": 1,
+    "fields": {
+        "nombre": "Asignaciones del Asesor",
+        "tabla": "oportunidades",
+        "codigo_reporte": "asignaciones-asesor-general",
+        "formato_reporte": "reporte-grafico"
+    }
+},
+{
+    "model": "crm.tablareportes",
+    "pk": 2,
+    "fields": {
+        "nombre": "detalle Asignaciones del Asesor",
+        "tabla": "oportunidades",
+        "codigo_reporte": "asignaciones-asesor-detalle",
+        "formato_reporte": "reporte"
+    }
+},
+{
+    "model": "crm.tablareportes",
+    "pk": 3,
+    "fields": {
+        "nombre": "ventas completadas",
+        "tabla": "pagos_en_linea",
+        "codigo_reporte": "ventas-completadas-general",
+        "formato_reporte": "reporte-grafico"
+    }
+},
+{
+    "model": "crm.tablareportes",
+    "pk": 4,
+    "fields": {
+        "nombre": "Detalle Ventas Completadas",
+        "tabla": "pagos_en_linea",
+        "codigo_reporte": "ventas-completadas-detalle",
+        "formato_reporte": "reporte"
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 1,
+    "fields": {
+        "agrupar": 1,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 2,
+    "fields": {
+        "agrupar": 2,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 3,
+    "fields": {
+        "agrupar": 3,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 4,
+    "fields": {
+        "agrupar": 1,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 5,
+    "fields": {
+        "agrupar": 2,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 6,
+    "fields": {
+        "agrupar": 3,
+        "tipo_reporte": 3
+    }
+},
+    {
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 7,
+    "fields": {
+        "agrupar": 4,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.TablaReportesAgruparXTabla",
+    "pk": 8,
+    "fields": {
+        "agrupar": 5,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 1,
+    "fields": {
+        "filtro": 1,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 2,
+    "fields": {
+        "filtro": 2,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 3,
+    "fields": {
+        "filtro": 3,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 4,
+    "fields": {
+        "filtro": 4,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 5,
+    "fields": {
+        "filtro": 5,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 6,
+    "fields": {
+        "filtro": 8,
+        "tipo_reporte": 1
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 7,
+    "fields": {
+        "filtro": 1,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 8,
+    "fields": {
+        "filtro": 2,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 9,
+    "fields": {
+        "filtro": 3,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 10,
+    "fields": {
+        "filtro": 4,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 11,
+    "fields": {
+        "filtro": 5,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 12,
+    "fields": {
+        "filtro": 8,
+        "tipo_reporte": 2
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 13,
+    "fields": {
+        "filtro": 1,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 14,
+    "fields": {
+        "filtro": 2,
+        "tipo_reporte": 3
+    }
+},
+
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 16,
+    "fields": {
+        "filtro": 5,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 17,
+    "fields": {
+        "filtro": 6,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 18,
+    "fields": {
+        "filtro": 7,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 19,
+    "fields": {
+        "filtro": 8,
+        "tipo_reporte": 3
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 20,
+    "fields": {
+        "filtro": 1,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 21,
+    "fields": {
+        "filtro": 2,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 22,
+    "fields": {
+        "filtro": 4,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 23,
+    "fields": {
+        "filtro": 5,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 24,
+    "fields": {
+        "filtro": 6,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 25,
+    "fields": {
+        "filtro": 7,
+        "tipo_reporte": 4
+    }
+},
+{
+    "model": "crm.FiltrosAsociados",
+    "pk": 26,
+    "fields": {
+        "filtro": 8,
+        "tipo_reporte": 4
+    }
+}
+]

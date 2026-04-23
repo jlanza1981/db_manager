@@ -1,9 +1,12 @@
-from django.core.exceptions import ValidationError
+from django.utils import timezone
+
 from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
 from core.models import BaseModel
-from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_ALLOCATION_STATUS
+from share.choices.payments import PAYMENT_TYPES, STATUS_PAYMENT, EVENT_TYPES, PAYMENT_METHODS, PAYMENT_STATUS, \
+    PAYMENT_ALLOCATION_STATUS, STATUS_TRANSACTION
 from share.generate_correlative import generate_correlative
 from share.path_and_rename import path_and_rename
 
@@ -127,7 +130,9 @@ class Payment(BaseModel):
                                      verbose_name=_('Comprobante de Pago'),
                                      help_text=_('Adjuntar comprobante de transferencia, depósito, etc.'))
     # Amounts
-    amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto Pagado'),
+    amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto de la orden de pago'),
+                                 validators=[MinValueValidator(0)])
+    amount_paid = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, verbose_name=_('Monto Pagado efectivamente'),
                                  validators=[MinValueValidator(0)])
     currency = models.CharField(max_length=10, default='USD', verbose_name=_('Moneda'))
     # Status
@@ -144,19 +149,120 @@ class Payment(BaseModel):
 
         super().save(*args, **kwargs)
 
+        # NOTA: NO actualizar balance aquí porque los PaymentAllocation
+        # se crean DESPUÉS del save del Payment en el repositorio.
+        # El update_balance() debe llamarse explícitamente después de
+        # crear el Payment y sus PaymentAllocation en el use case.
+
+    def verify(self):
+        # Validar que el pago esté pendiente
+        if self.status not in ['V']:
+            raise ValueError(
+                f"El pago {self.payment_number} ya se verifico"
+                f"(estado actual: {self.get_status_display()})"
+            )
+
+        # Establecer fecha de verificación
+        verification_date = timezone.now().date()
+
+        self.status = 'V'
+        self.verification_date = verification_date
+        self.save(update_fields=['status', 'verification_date', 'updated_at'])
+
+    def get_payment_structure(self):
+        payment_data = {
+            "id": self.id,
+            "payment_number": self.payment_number,
+            "payment_reference_number": self.payment_reference_number,
+            "payment_date": self.payment_date.isoformat() if self.payment_date else None,
+            "verification_date": self.verification_date.isoformat() if self.verification_date else None,
+            "payment_method": self.payment_method,
+            "payment_method_display": self.get_payment_method_display(),
+            "amount": float(self.amount),
+            "currency": self.currency,
+            "status": self.status,
+            "status_display": self.get_status_display(),
+            "payer_name": self.payer_name,
+            "payment_terms_conditions": self.payment_terms_conditions,
+            "payment_proof": self.payment_proof.url if self.payment_proof else None,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+        # Información del usuario
+        if self.user:
+            payment_data["user"] = {
+                "id": self.user.id,
+                "nombre": self.user.nombre,
+                "apellido": self.user.apellido,
+                "full_name": f"{self.user.nombre} {self.user.apellido}",
+                "email": self.user.email,
+                "pasaporte": getattr(self.user, 'pasaporte', None),
+            }
+        else:
+            payment_data["user"] = None
+
+        # Información del asesor
+        if self.advisor:
+            payment_data["advisor"] = {
+                "id": self.advisor.id,
+                "nombre": self.advisor.nombre,
+                "apellido": self.advisor.apellido,
+                "full_name": f"{self.advisor.nombre} {self.advisor.apellido}",
+                "email": self.advisor.email,
+            }
+        else:
+            payment_data["advisor"] = None
+
+        # Información de la factura
+        if self.invoice:
+            payment_data["invoice"] = {
+                "id": self.invoice.id,
+                "invoice_number": self.invoice.invoice_number,
+                "total": float(self.invoice.total),
+                "balance_due": float(self.invoice.balance_due),
+                "status": self.invoice.status,
+                "status_display": self.invoice.get_status_display(),
+                "created_at": self.invoice.created_at.isoformat() if self.invoice.created_at else None,
+            }
+        else:
+            payment_data["invoice"] = None
+
+        # Asignaciones del pago (PaymentAllocation)
+        allocations = []
+        for allocation in self.allocations.select_related(
+                'invoice_detail',
+                'invoice_detail__payment_concept',
+                'payment_concept'
+        ).all():
+            allocations.append({
+                "id": allocation.id,
+                "amount_applied": float(allocation.amount_applied),
+                "status": allocation.status,
+                "status_display": allocation.get_status_display(),
+                "payment_concept": {
+                    "id": allocation.payment_concept.id,
+                    "code": allocation.payment_concept.code,
+                    "name": allocation.payment_concept.name,
+                    "category": allocation.payment_concept.category,
+                } if allocation.payment_concept else None,
+                "invoice_detail": {
+                    "id": allocation.invoice_detail.id,
+                    "description": allocation.invoice_detail.description,
+                    "quantity": float(allocation.invoice_detail.quantity),
+                    "unit_price": float(allocation.invoice_detail.unit_price),
+                    "subtotal": float(allocation.invoice_detail.subtotal),
+                } if allocation.invoice_detail else None,
+                "created_at": allocation.created_at.isoformat() if allocation.created_at else None,
+            })
+
+        payment_data["allocations"] = allocations
+        payment_data["total_allocations"] = len(allocations)
+
+        return payment_data
 
     def __str__(self):
-        return f'{self.payment_number} - ${self.amount} - {self.payer_name}'
-
-    def clean(self):
-        super().clean()
-
-        # Validar que pagos externos requieren comprobante
-        if self.payment_method in ['TF', 'EF', 'CH'] and not self.payment_proof:
-            if self.status in ['D', 'V']:  # Disponible o Verificado
-                raise ValidationError({
-                    'payment_proof': _('Los pagos externos requieren comprobante adjunto de referencia')
-                })
+        return f'{self.payment_number} - {self.invoice.invoice_number} - ${self.amount}'
 
     class Meta:
         db_table = 'payments'
@@ -197,3 +303,49 @@ class PaymentAllocation(BaseModel):
         db_table = 'payment_allocations'
         verbose_name = _('asignaciones de pago')
         verbose_name_plural = _('asignaciones de pago')
+
+class PaymentTransaction(BaseModel):
+    payment_order = models.ForeignKey('payment_orders.PaymentOrder', on_delete=models.PROTECT, related_name='payment_transaction_payment_order', verbose_name=_('Orden de Pago'))
+    payment = models.ForeignKey('payments.Payment', on_delete=models.PROTECT, null=True, blank=True, related_name='payment_transaction_payment', verbose_name=_('Pago'))
+    paypal_order_id = models.CharField(max_length=100, unique=True)
+
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    currency = models.CharField(max_length=10)
+    status = models.CharField(max_length=20, choices=STATUS_TRANSACTION, default="CREATED")
+
+    gross_amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    paypal_fee = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    net_amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    # Datos opcionales de auditoría
+    payee_email = models.EmailField(null=True, blank=True)
+    payee_merchant_id = models.CharField(max_length=100, null=True, blank=True)
+    resource_json = models.JSONField(null=True, blank=True)
+
+    def update_payment(self, payment: Payment) -> bool:
+        self.payment = payment
+        self.save(update_fields=['payment', 'updated_at'])
+        return True
+
+    class Meta:
+        db_table = 'payment_transactions'
+        verbose_name = _('transacción de pago')
+        verbose_name_plural = _('transacciones de pago')
+        ordering = ['-created_at']
+        unique_together = ('paypal_order_id', 'payment_order')
+
+
+class FeeConfig(BaseModel):
+    currency = models.CharField(max_length=3, unique=True)  # CAD, USD, EUR...
+    currency_name = models.CharField(max_length=100)  # Dólares Canadienses, etc.
+    base_percentage = models.DecimalField(max_digits=5, decimal_places=4)  # ej: 0.0349
+    international_percentage = models.DecimalField(max_digits=5, decimal_places=4, default=0.0)
+    fixed_fee = models.DecimalField(max_digits=6, decimal_places=2)  # 0.49 CAD, etc.
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.currency} - Base: {self.base_percentage}, Intl: {self.international_percentage}, Fixed: {self.fixed_fee}"
+
+    class Meta:
+        db_table = 'fee_config'
+        verbose_name = _('Configuracion de fee por país')
+        verbose_name_plural = _('Configuraciones de fees por paises')

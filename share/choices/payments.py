@@ -61,10 +61,12 @@ INVOICE_STATUS = (
 # Status from PagosEnLinea
 PAYMENT_STATUS = (
     ('P', _('Pendiente por verificar')),
+    ('F', _('Pendiente por confirmacion')),
     ('D', _('Disponible')),
     ('V', _('Verificado')),
     ('R', _('Rechazado')),
     ('X', _('Anulado')),
+    ('E', _('Exonerado')),
 )
 PAYMENT_ALLOCATION_STATUS = (
     ('PAID', _('PAGADO')),
@@ -72,14 +74,22 @@ PAYMENT_ALLOCATION_STATUS = (
 )
 PAYMENT_METHODS = (
     ('PP', _('PayPal')),
+    ('ST', _('Stripe')),
     ('TC', _('Credit Card')),
     ('TD', _('Debit Card')),
-    ('TF', _('Bank Transfer')),
+    ('BT', _('Bank Transfer')),
     ('EF', _('Cash')),
     ('CH', _('Check')),
+    ('EX', _('Exonerated')),
     ('OT', _('Other')),
 )
 CREDIT_STATUS = (
     ('E', _('Emitido')),
     ('P', _('Pago')),
+)
+STATUS_TRANSACTION = (
+    ("CREATED", "Created"),
+    ("COMPLETED", "Completed"),
+    ("FAILED", "Failed"),
+    ("REFUNDED", "Refunded"),
 )

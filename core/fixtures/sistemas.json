@@ -1,0 +1,38 @@
+[
+    {
+        "model": "roles.sistema",
+        "pk": 1,
+        "fields": {
+            "nombre":"CMS WEBSITE",
+            "tipo": "LC",
+            "tipos_usuario":["LC"]
+        }
+    },
+    {
+        "model": "roles.sistema",
+        "pk": 2,
+        "fields": {
+            "nombre":"AFILIADOS",
+            "tipo": "F",
+            "tipos_usuario":["F"]
+        }
+    },
+    {
+        "model": "roles.sistema",
+        "pk": 3,
+        "fields": {
+            "nombre":"CRM",
+            "tipo": "CR",
+            "tipos_usuario":["CR"]
+        }
+    },
+    {
+        "model": "roles.sistema",
+        "pk": 4,
+        "fields": {
+            "nombre":"WEBSITE",
+            "tipo": "WEB",
+            "tipos_usuario":["E","I","A"]
+        }
+    }
+]

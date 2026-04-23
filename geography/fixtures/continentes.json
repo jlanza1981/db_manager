@@ -1,0 +1,51 @@
+[
+    {
+        "model": "administrador.continente",
+        "pk": "1",
+        "fields": {
+            "name": "Norteamérica"
+        }
+    },
+    {
+        "model": "administrador.continente",
+        "pk": "2",
+        "fields": {
+            "name": "Sudamérica"
+        }
+    },
+    {
+        "model": "administrador.continente",
+        "pk": "3",
+        "fields": {
+            "name": "Europa"
+        }
+    },
+    {
+        "model": "administrador.continente",
+        "pk": "4",
+        "fields": {
+            "name": "África"
+        }
+    },
+    {
+        "model": "administrador.continente",
+        "pk": "5",
+        "fields": {
+            "name": "Asia"
+        }
+    },
+    {
+        "model": "administrador.continente",
+        "pk": "6",
+        "fields": {
+            "name": "Oceanía"
+        }
+    },
+	{
+        "model": "administrador.continente",
+        "pk": "7",
+        "fields": {
+            "name": "Antártida"
+        }
+    }
+]

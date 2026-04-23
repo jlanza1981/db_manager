@@ -1,0 +1,98 @@
+[
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 1,
+    "fields": {
+        "archivo": "mobiliarios/cama.png",
+        "descripcion": "Cama",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 2,
+    "fields": {
+        "archivo": "mobiliarios/bano.png",
+        "descripcion": "Ba\u00f1o",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 3,
+    "fields": {
+        "archivo": "mobiliarios/tv.png",
+        "descripcion": "TV",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 4,
+    "fields": {
+        "archivo": "mobiliarios/cocina.png",
+        "descripcion": "Cocina",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 5,
+    "fields": {
+        "archivo": "mobiliarios/lavadora.png",
+        "descripcion": "Lavander\u00eda",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+{
+    "model": "alojamiento.mobiliarios",
+    "pk": 5,
+    "fields": {
+        "archivo": "mobiliarios/sofa.png",
+        "descripcion": "Sofa",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z"
+    }
+},
+
+{
+    "model": "administrador.categoriasevento",
+    "pk": 1,
+    "fields": {
+        "descripcion": "Arte",
+        "created_at": "2017-07-18T16:09:33Z",
+        "updated_at": "2017-07-18T16:09:36Z"
+    }
+},
+{
+    "model": "administrador.categoriasevento",
+    "pk": 2,
+    "fields": {
+        "descripcion": "Comedia",
+        "created_at": "2017-07-18T16:09:49Z",
+        "updated_at": "2017-07-18T16:09:51Z"
+    }
+},
+    {
+    "model": "administrador.categoriasevento",
+    "pk": 3,
+    "fields": {
+        "descripcion": "Festival",
+        "created_at": "2017-07-18T16:09:49Z",
+        "updated_at": "2017-07-18T16:09:51Z"
+    }
+},
+{
+    "model": "sites.site", 
+    "pk": 1, 
+    "fields": {
+      "domain": "lcmundo.com", 
+      "name": "LC Mundo - Cursos, Estudios en el exterior"
+    }
+  }
+]

@@ -82,48 +82,32 @@ class Invoice(BaseModel):
 
     def update_status_balance_due(self):
         if self.balance_due <= 0:
-            self.status = 'P'
+            self.status = 'P'  # Pagada
         elif self.balance_due < self.total:
             self.status = 'PP'  # Parcialmente Pagada
-
-
-    def calculate_balance_due(self, credits):
-        credit_paid = 0
-        # Sumar pagos directos a la factura
-        total_paid = self.payments_invoice.filter(status='D').aggregate(
-            total=models.Sum('amount')
-        )['total'] or 0
-        # Sumar abonos aplicados y actualizar su estatus si corresponde
-        for credit in credits:
-            credit.credit_status = 'P'
-            credit.save()
-            credit_paid += credit.amount or 0
-
-        total_paid += credit_paid
-
-        return total_paid
 
     def update_balance(self):
         """
         Actualiza el saldo y el estado de la factura basado en los pagos recibidos.
         Genera la factura final PDF cuando se completa el pago.
         """
-        credit_paid = 0
-        if self.status == 'A':  # Anulada
+        # Facturas Anuladas o Exoneradas siempre tienen balance 0
+        if self.status in ('A', 'E'):  # Anulada o Exonerada
+            self.balance_due = Decimal('0.00')
+            self.notes = f"Pago Exonerado el : {self.updated_at.strftime('%d/%m/%Y')}. {self.notes} "
+            self.save(update_fields=['balance_due', 'notes', 'updated_at'])
             return
 
-        # Calcular total pagado de pagos directos
-        total_paid_direct = self.payments_invoice.filter(
-            status='D'
-        ).aggregate(total=models.Sum('amount'))['total'] or Decimal('0.00')
+        # Importar aquí para evitar import circular
+        from apps.pagos.models import PaymentAllocation
 
-        # Calcular total de créditos aplicados
-        credits = self.invoice_credit_detail_invoice.filter(credit_status='E')
-        if credits.exists():
-            credit_paid = self.calculate_balance_due(credits)
-
-        # Total pagado (directo + créditos)
-        total_paid = total_paid_direct + credit_paid
+        # Calcular total pagado basándose SOLO en PaymentAllocation.amount_applied
+        # Esto es correcto porque PaymentAllocation ya distribuye el monto del pago
+        # entre los conceptos de la factura
+        total_paid = PaymentAllocation.objects.filter(
+            invoice_detail__invoice=self,
+            payment__status__in=['D', 'V']  # Pagos disponibles y verificados
+        ).aggregate(total=models.Sum('amount_applied'))['total'] or Decimal('0.00')
 
         # Actualizar saldo pendiente
         self.balance_due = self.total - total_paid
@@ -131,8 +115,6 @@ class Invoice(BaseModel):
         # Actualizar estado basado en el saldo
         if self.balance_due <= 0:
             self.status = 'P'  # Pagada
-            # Generar factura completa PDF
-            #self.generate_final_invoice_pdf()
 
             # Actualizar orden de pago asociada
             if self.payment_order:
@@ -150,12 +132,210 @@ class Invoice(BaseModel):
         self.notes = payment_description
         self.save()
 
+    def update_notes(self, notes):
+        self.notes = notes
+        self.save()
+
     def update_status(self, status):
         self.status = status
         self.save()
 
+    def update_credit_balance(self, credit_balance, amount):
+        """
+        Actualiza el StudentCreditBalance al aplicar un crédito.
+
+        Args:
+            credit_balance: Instancia de StudentCreditBalance a actualizar
+            amount: Monto del crédito aplicado
+        """
+        # Validar que el monto no excede el disponible
+        if amount > credit_balance.available_amount:
+            raise ValueError(
+                f"El monto {amount} excede el saldo disponible "
+                f"({credit_balance.available_amount}) del StudentCreditBalance {credit_balance.id}."
+            )
+
+        # Validar que hay saldo disponible
+        if credit_balance.available_amount <= 0:
+            raise ValueError(
+                f"El StudentCreditBalance {credit_balance.id} no tiene saldo disponible."
+            )
+
+        with transaction.atomic():
+            # Actualizar el saldo disponible
+            credit_balance.available_amount -= amount
+
+            # Desactivar si se agotó
+            if credit_balance.available_amount <= 0:
+                credit_balance.active = False
+
+            credit_balance.save(update_fields=['available_amount', 'active'])
+
+            # Actualizar el balance de la factura
+            self.update_balance()
+
     def __str__(self):
         return f'{self.invoice_number} - {self.user.get_full_name()}'
+
+    def get_total_paid(self) -> Decimal:
+        return self.total - self.balance_due
+
+    def get_payment_counter(self):
+        return self.invoice_credit_detail_invoice.filter(credit_status='P').count()
+
+    def get_invoice_structure(self):
+        invoice_json = {
+            "id": self.id,
+            "invoice_number": self.invoice_number,
+            "student": {
+                "id": self.user.id,
+                "identity_document": self.user.identity_document(),
+                "name": str(self.user.get_full_name()),
+                "email": getattr(self.user, 'email', None),
+                "customer_code": getattr(self.user, 'cod_cliente_web', None),
+            },
+            "advisor": {
+                "id": self.advisor.id,
+                "name": str(self.advisor.get_full_name()),
+                "email": getattr(self.advisor, 'email', None),
+            },
+            "status": self.status,
+            "registration_date": self.created_at.strftime('%d/%m/%Y') if self.created_at else None,
+            "updated_at": self.updated_at.strftime('%d/%m/%Y') if self.updated_at else None,
+            "total_invoice": "{:,.2f}".format(Decimal(self.total).quantize(Decimal('0.01'))),
+            "total_paid": "{:,.2f}".format(Decimal(self.get_total_paid()).quantize(Decimal('0.01'))),
+            "balance_due": "{:,.2f}".format(Decimal(self.balance_due).quantize(Decimal('0.01'))),
+            "payment_count": self.get_payment_counter(),
+            "next_payment_number": self.payment_order.get_next_payment_number(),
+            "allows_partial_payment": self.payment_order.allows_partial_payment if self.payment_order else False,
+            'currency': self.currency,
+            'note': self.notes,
+            'document': 'invoice',
+            "program": {},
+            "credits": [],
+            "payment_concepts": [],
+            "payment": []
+        }
+
+        # Programa
+        program = getattr(self.payment_order, 'payment_order_program', None)
+        if program:
+            invoice_json["program"] = {
+                "program_type": program.program_type.nombre if program.program_type else None,
+                "program_name": program.program.nombre if program.program else program.another_program,
+                "institution": program.institution.nombre if program.institution else None,
+                "currency": program.country.country_code if program.country else None,
+                "country": program.country.pais if program.country else None,
+                "city": program.city.ciudad if program.city else None,
+                "intensity": program.intensity.nombre if program.intensity else None,
+                "start_date": program.start_date.strftime("%d/%m/%Y") if program.start_date else None,
+                "end_date": program.end_date.strftime("%d/%m/%Y") if program.end_date else None,
+                "duration": program.duration,
+                "duration_type": program.get_duration_type_display(),
+                "price_week": Decimal(program.price_week).quantize(Decimal('0.01')) if program.price_week else None,
+                "tuition_subtotal": Decimal(program.tuition_subtotal).quantize(Decimal('0.01')),
+                "material_cost": Decimal(program.material_cost).quantize(Decimal('0.01')),
+                "material_cost_type": program.material_cost_type.nombre if program.material_cost_type else None,
+                "total_material": Decimal(program.total_material).quantize(Decimal('0.01')),
+                "total_enrollment": Decimal(program.total_enrollment).quantize(Decimal('0.01'))
+            }
+
+        # Conceptos de pago (detalles)
+        details_invoice = self.details.select_related('payment_concept')
+
+        for detail in details_invoice:
+            invoice_json["payment_concepts"].append({
+                "payment_type_code": detail.payment_concept.code,
+                "payment_type_name": f"{detail.payment_concept.description}",
+                "amount": "{:,.2f}".format(detail.unit_price.quantize(Decimal('0.01'))),
+                "quantity": detail.quantity,
+                "unit": program.get_duration_type_display() if detail.payment_concept.code in ['M', 'P', 'E'] else "-",
+                "discount_type": detail.get_discount_type_display() if detail.discount_type else None,
+                "discount_amount": "{:,.2f}".format(Decimal(detail.discount).quantize(Decimal('0.01'))),
+                "sub_total": "{:,.2f}".format(detail.subtotal.quantize(Decimal('0.01'))),
+                "currency": self.currency
+
+            })
+
+        # Pagos directos asociados a la factura (Payment)
+        payments = self.payments_invoice.select_related('user', 'advisor').order_by('-payment_date')
+        if payments.exists():
+            for payment in payments:
+                invoice_json["payment"].append({
+                    "id": payment.id,
+                    "payment_number": payment.payment_number,
+                    "payment_reference_number": payment.payment_reference_number,
+                    "payment_date": payment.payment_date.strftime('%d/%m/%Y %H:%M') if payment.payment_date else None,
+                    "verification_date": payment.verification_date.strftime(
+                        '%d/%m/%Y') if payment.verification_date else None,
+                    "payment_method": payment.get_payment_method_display(),
+                    "amount": "{:,.2f}".format(Decimal(payment.amount).quantize(Decimal('0.01'))),
+                    "currency": payment.currency,
+                    "status": payment.get_status_display(),
+                    "payer_name": payment.payer_name,
+                    "payment_proof": payment.payment_proof.url if payment.payment_proof else None,
+                    # Asignaciones de este pago (PaymentAllocation)
+                    "allocations": []
+                })
+
+            # Asignaciones de pagos (PaymentAllocation) agrupadas por pago
+            from apps.pagos.models import PaymentAllocation
+            allocations = PaymentAllocation.objects.filter(
+                invoice_detail__invoice=self
+            ).select_related('payment', 'invoice_detail', 'payment_concept').order_by('payment__payment_date')
+
+            # Agrupar allocations por payment_number
+            for allocation in allocations:
+                # Buscar el pago correspondiente en el array de pagos
+                payment_found = None
+                for payment_item in invoice_json["payment"]:
+                    if payment_item["payment_number"] == allocation.payment.payment_number:
+                        payment_found = payment_item
+                        break
+
+                if payment_found:
+                    payment_found["allocations"].append({
+                        "id": allocation.id,
+                        "amount_applied": "{:,.2f}".format(
+                            Decimal(allocation.amount_applied).quantize(Decimal('0.01'))),
+                        "status": allocation.get_status_display(),
+                        "payment_concept": {
+                            "code": allocation.payment_concept.code,
+                            "name": allocation.payment_concept.name,
+                        } if allocation.payment_concept else None,
+                        "invoice_detail": {
+                            "description": allocation.invoice_detail.description,
+                            "subtotal": "{:,.2f}".format(
+                                Decimal(allocation.invoice_detail.subtotal).quantize(Decimal('0.01'))),
+                        } if allocation.invoice_detail else None,
+                    })
+
+        # Abonos/Créditos aplicados (InvoiceCreditDetail)
+        credits = self.invoice_credit_detail_invoice.select_related('credit_balance', 'payment_receipt').order_by(
+            '-created_at')
+        if credits.exists():
+            for credit in credits:
+                invoice_json["credits"].append({
+                    "id": credit.id,
+                    "amount": "{:,.2f}".format(Decimal(credit.amount).quantize(Decimal('0.01'))),
+                    "credit_status": credit.get_credit_status_display(),
+                    "created_at": credit.created_at.strftime('%d/%m/%Y %H:%M') if credit.created_at else None,
+                    "credit_balance": {
+                        "id": credit.credit_balance.id,
+                        "total_amount": "{:,.2f}".format(
+                            Decimal(credit.credit_balance.total_amount).quantize(Decimal('0.01'))),
+                        "available_amount": "{:,.2f}".format(
+                            Decimal(credit.credit_balance.available_amount).quantize(Decimal('0.01'))),
+                        "reason": credit.credit_balance.reason,
+                        "active": credit.credit_balance.active,
+                    } if credit.credit_balance else None,
+                    "payment_receipt": {
+                        "id": credit.payment_receipt.id,
+                        "receipt_number": credit.payment_receipt.receipt_number,
+                    } if credit.payment_receipt else None,
+                })
+
+        return invoice_json
 
     class Meta:
         db_table = 'invoices'
@@ -191,6 +371,9 @@ class InvoiceDetail(BaseModel):
     def calculate_subtotal(self):
         return (self.quantity * self.unit_price) - self.discount
 
+    def calculate_subtotal(self):
+        return (self.quantity * self.unit_price) - self.discount
+
     def save(self, *args, **kwargs):
         # Calculate subtotal
         self.clean()
@@ -198,24 +381,46 @@ class InvoiceDetail(BaseModel):
             self.subtotal = self.calculate_subtotal()
             super().save(*args, **kwargs)
 
-            # Recalculate invoice totals
-            invoice_subtotal = self.invoice.details.aggregate(total=Sum('subtotal'))['total'] or Decimal('0.00')
-            # Actualizar directamente en la base de datos sin disparar señales
+            # Recalculate invoice totals (subtotal, total, balance)
+            invoice = self.invoice
+            # Recalcular subtotal agregando todos los detalles
+            invoice_subtotal = invoice.details.aggregate(total=Sum('subtotal'))['total'] or Decimal('0.00')
+            invoice.subtotal = invoice_subtotal
+            # Recalcular total usando la lógica del modelo
+            invoice.total = invoice.calculate_total()
+            # Si es nueva factura o si el balance_due no se ha ajustado, mantener coherencia
+            if not invoice.pk:
+                invoice.balance_due = invoice.total
+            else:
+                # Importar aquí para evitar import circular
+                from apps.pagos.models import PaymentAllocation
 
-            Invoice.objects.filter(pk=self.invoice_id).update(
-                subtotal=invoice_subtotal,
-                total=models.F('taxes') + models.Value(invoice_subtotal)
-            )
+                # Recalcular balance_due en base a pagos existentes (si los hay)
+                # total_paid usando solo PaymentAllocation.amount_applied
+                total_paid = PaymentAllocation.objects.filter(
+                    invoice_detail__invoice=invoice,
+                    payment__status__in=['D', 'V']  # Pagos disponibles y verificados
+                ).aggregate(total=models.Sum('amount_applied'))['total'] or Decimal('0.00')
+
+                invoice.balance_due = (invoice.total - total_paid)
+                # Actualizar estado según balance
+                invoice.update_status_balance_due()
+            # Persistir cambios de la factura
+            invoice.save(update_fields=['subtotal', 'total', 'balance_due', 'status', 'updated_at'])
 
     def clean(self):
         super().clean()
 
         # Validación: concepto requiere programa
-        if self.payment_concept.requires_program and not getattr(self.invoice, 'program', None):
-            raise ValidationError({
-                'payment_concept': _(
-                    'El concepto "{}" requiere que la factura tenga un programa asociado.'.format(self.payment_concept.name))
-            })
+        if self.payment_concept and self.payment_concept.requires_program:
+            payment_order = getattr(self.invoice, 'payment_order', None)
+            if not payment_order or not getattr(payment_order, 'payment_order_program', None):
+                raise ValidationError({
+                    'payment_concept': _(
+                        'El concepto "{}" requiere que la orden de pago tenga un programa asociado.'.format(
+                            self.payment_concept.name))
+                })
+
     class Meta:
         db_table = 'invoice_details'
         verbose_name = _('Invoice Detail')
@@ -238,6 +443,10 @@ class InvoiceCreditDetail(BaseModel):
 
     def __str__(self):
         return f"Crédito {self.amount} aplicado a {self.invoice.invoice_number}"
+
+    def update_credit_status(self, status):
+        self.status = status
+        self.save()
 
     class Meta:
         db_table = 'invoice_credit_detail'
@@ -409,11 +618,128 @@ class PaymentReceipt(BaseModel):
     def save(self, *args, **kwargs):
         # Generar número de recibo automáticamente
         if not self.receipt_number:
-            self.receipt_number = generate_correlative('receipt', 'REC-')
+            self.receipt_number = generate_correlative('receipt', 'REC')
         super().save(*args, **kwargs)
+
+    def send_to_student_email(self):
+        """
+        Envía el recibo por email al estudiante de forma asíncrona
+        """
+        from apps.billing.tasks import send_receipt_email_task
+        send_receipt_email_task.delay(self.id)
+
+    def get_receipt_structure(self):
+        """
+        Retorna un dict con la estructura completa del recibo:
+        - Datos del estudiante
+        - Datos de la factura
+        - Datos del pago
+        - Información del recibo
+        """
+        from decimal import Decimal
+
+        receipt_json = {
+            "id": self.id,
+            "receipt_number": self.receipt_number,
+            "amount_paid": self.amount_paid,
+            "new_balance": self.new_balance,
+            "previous_balance": self.previous_balance,
+            "currency": self.currency,
+            'document': 'receip',
+            "student": {
+                "id": self.student.id,
+                "identity_document": self.student.identity_document(),
+                "name": str(self.student.get_full_name()),
+                "email": getattr(self.student, 'email', None),
+                "customer_code": getattr(self.student, 'cod_cliente_web', None),
+            },
+            "advisor": {
+                "id": self.invoice.advisor.id,
+                "name": str(self.invoice.advisor.get_full_name()),
+                "email": self.invoice.advisor.email,
+            },
+            "invoice": {
+                "id": self.invoice.id,
+                "invoice_number": self.invoice.invoice_number,
+                "total": "{:,.2f}".format(Decimal(self.invoice.total).quantize(Decimal('0.01'))),
+                "balance_due": "{:,.2f}".format(Decimal(self.invoice.balance_due).quantize(Decimal('0.01'))),
+                "status": self.invoice.get_status_display(),
+                "currency": self.invoice.currency,
+            },
+            "payment": {
+                "payment_number": self.payment.payment_number if hasattr(self.payment, 'payment_number') else 'N/A',
+                "amount": "{:,.2f}".format(Decimal(self.payment.amount).quantize(Decimal('0.01'))),
+                "payment_method": self.payment.get_payment_method_display(),
+                "payment_reference": self.payment.payment_reference_number,
+                "payment_date": self.payment.payment_date.strftime('%d/%m/%Y %H:%M'),
+                "currency": self.payment.currency,
+                "payer_name": self.payment.payer_name,
+            },
+
+            "notes": self.notes or "",
+            "registration_date": self.created_at.strftime('%d/%m/%Y %H:%M'),
+        }
+
+        # Agregar programa si existe
+        program = getattr(self.invoice.payment_order, 'payment_order_program', None)
+        if program:
+            receipt_json["program"] = {
+                "program_type": program.program_type.nombre if program.program_type else None,
+                "program_name": program.program.nombre if program.program else program.another_program,
+                "institution": program.institution.nombre if program.institution else None,
+                "country": program.country.pais if program.country else None,
+                "city": program.city.ciudad if program.city else None,
+                "start_date": program.start_date.strftime("%d/%m/%Y") if program.start_date else None,
+            }
+        else:
+            receipt_json["program"] = {}
+
+        return receipt_json
 
     def __str__(self):
         return f'{self.receipt_number} - {self.student.get_full_name()} - ${self.amount_paid}'
+
+
+    def get_receipt_structure(self):
+        """
+        Retorna la estructura del recibo con información básica.
+        
+        Note:
+            - Este método provee datos básicos del recibo y pago
+            - No incluye estructura completa de factura (eso está en api/apps/billing/models.py)
+        """
+        receipt_json = {
+            'receipt_number': self.receipt_number,
+            'amount_paid': "{:,.2f}".format(Decimal(self.amount_paid).quantize(Decimal('0.01'))),
+            'previous_balance': "{:,.2f}".format(Decimal(self.previous_balance).quantize(Decimal('0.01'))),
+            'new_balance': "{:,.2f}".format(Decimal(self.new_balance).quantize(Decimal('0.01'))),
+            'payment_method': self.payment_method,
+            'payment_date': self.payment_date.strftime("%d/%m/%Y %H:%M:%S") if self.payment_date else None,
+            'currency': self.currency,
+            'notes': self.notes,
+            'invoice': {
+                'invoice_number': self.invoice.invoice_number,
+                'total': "{:,.2f}".format(Decimal(self.invoice.total).quantize(Decimal('0.01'))),
+                'balance_due': "{:,.2f}".format(Decimal(self.invoice.balance_due).quantize(Decimal('0.01'))),
+                'status': self.invoice.status,
+                'currency': self.invoice.currency,
+            },
+            'student': {
+                'name': self.student.get_full_name(),
+                'email': self.student.email,
+            },
+            'payment': {
+                'id': self.payment.id,
+                'payment_reference_number': self.payment.payment_reference_number,
+                'status': self.payment.status,
+                'payment_method': self.payment.payment_method,
+                'amount': "{:,.2f}".format(Decimal(self.payment.amount).quantize(Decimal('0.01'))),
+                'currency': self.payment.currency,
+                'payer_name': self.payment.payer_name,
+            }
+        }
+
+        return receipt_json
 
     class Meta:
         db_table = 'payment_receipts'

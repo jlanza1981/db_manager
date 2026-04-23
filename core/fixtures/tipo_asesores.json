@@ -1,0 +1,17 @@
+[
+{
+    "model": "administrador.tipoasesores",
+    "pk": 1,
+    "fields": {
+        "tipo": "Presencial"
+    }
+},
+{
+    "model": "administrador.tipoasesores",
+    "pk": 2,
+    "fields": {
+        "tipo": "Online"
+    }
+}
+
+]

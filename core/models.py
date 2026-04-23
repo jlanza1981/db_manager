@@ -351,3 +351,20 @@ class CountriesImages(BaseModel):
             ('pais'),
             ('multimedia'),
         )
+
+class InboxEvent(BaseModel):
+    provider = models.CharField(max_length=50)
+    event_type = models.CharField(max_length=100)
+    event_id = models.CharField(max_length=200, unique=True)
+    payload = models.JSONField(null=False, blank=False)
+    processed = models.BooleanField(default=False)
+    payer_name = models.CharField(max_length=200, null=True, blank=True, verbose_name=_('Nombre del Pagador'))
+    payment_order_id= models.IntegerField(default=0, verbose_name=_('ID de la orden de pago'))
+
+    def __str__(self):
+        return self.event_type
+
+    class Meta:
+        db_table = 'inbox_event'
+        verbose_name = _('Entrada de evento de pago')
+        verbose_name_plural = _('Entradas de eventos de pago')

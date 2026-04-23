@@ -1,0 +1,26 @@
+[
+{
+    "model": "administrador.pagar_estudio",
+    "pk": 1,
+    "fields": {
+        "nombre": "Ahorros personales",
+        "value_anterior": "Ahorros-Personales"
+    }
+},
+{
+    "model": "administrador.pagar_estudio",
+    "pk": 2,
+    "fields": {
+        "nombre": "Apoyo familiar",
+        "value_anterior": "Apoyo familiar"
+    }
+},
+{
+    "model": "administrador.pagar_estudio",
+    "pk": 3,
+    "fields": {
+        "nombre": "Crédito bancario",
+        "value_anterior": "Credito"
+    }
+}
+]

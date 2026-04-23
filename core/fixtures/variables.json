@@ -1,0 +1,66 @@
+[
+    {
+        "model": "crm.variables",
+        "pk": 1,
+        "fields": {
+            "name": "Nombre del Estudiante",
+            "codename": "nombre_estudiante"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 2,
+        "fields": {
+            "name": "Ciudad Destino",
+            "codename": "ciudad_destino"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 3,
+        "fields": {
+            "name": "Nombre Asesor",
+            "codename": "nombre_asesor"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 4,
+        "fields": {
+            "name": "Nombre Promocion",
+            "codename": "nombre_promocion"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 5,
+        "fields": {
+            "name": "Tipo Curso y Categoria",
+            "codename": "tipo_curso_categoria"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 6,
+        "fields": {
+            "name": "Categoria",
+            "codename": "categoria"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 7,
+        "fields": {
+            "name": "Duracion de Curso",
+            "codename": "duracion_curso"
+        }
+    },
+    {
+        "model": "crm.variables",
+        "pk": 8,
+        "fields": {
+            "name": "Nombre de Programa",
+            "codename": "nombre_programa"
+        }
+    }
+]

@@ -121,7 +121,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'db_manager.wsgi.application'
 
 
-# Database: require Postgres via env; raise error if vars are missing
+# Database: require Postgres via .env; raise error if vars are missing
 try:
     _db_name = config('DATABASE_NAME')
     _db_user = config('DATABASE_USER')
@@ -140,7 +140,7 @@ try:
     }
 except UndefinedValueError as e:
     raise RuntimeError(
-        'Config de base de datos incompleta. Define DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, DATABASE_HOST y DATABASE_PORT en el .env'
+        'Config de base de datos incompleta. Define DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, DATABASE_HOST y DATABASE_PORT en el ..env'
     ) from e
 
 
@@ -229,7 +229,7 @@ RECAPTCHA_KEY = config('RECAPTCHA_KEY', default='')
 CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='')
 CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='')
 
-# Logging (simple file handler controlled by env path)
+# Logging (simple file handler controlled by .env path)
 _log_path = config('LOG_FILE_LOCATION', default=str(BASE_DIR / 'errores.log'))
 LOGGING = {
     'version': 1,

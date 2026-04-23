@@ -1,0 +1,30 @@
+[
+  {
+    "model": "administrador.usuarios",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$36000$YdYSVd3jkP5z$BJePE1hFDh9ODGRVb5ji6tO+FmzvcVMlY+fy+M1cSxA=",
+      "last_login": "2017-08-01T11:39:12.312Z",
+      "is_superuser": true,
+      "nombre": "Administrador",
+      "apellido": "Lc",
+      "email": "admin@lc.com",
+      "dni": "12345678",
+      "genero": "m",
+      "nacimiento": "1987-06-05",
+      "direccion": "",
+      "telefono": "0414-212-3322",
+      "foto": "",
+      "pais": "VEN",
+      "tipo_usuario": "LC",
+      "activo": true,
+      "is_active": true,
+      "is_staff": true,
+      "date_joined": "2017-06-05T02:16:46.639Z",
+      "created_at": "2017-06-05T02:16:46.704Z",
+      "updated_at": "2017-06-05T02:25:54.518Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  }
+]

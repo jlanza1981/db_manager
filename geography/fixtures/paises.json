@@ -1,0 +1,3239 @@
+[
+{
+    "model": "administrador.paises",
+    "pk": "ABW",
+    "fields": {
+        "pais": "Aruba",
+        "country_code": "AW",
+        "country_calling_code": "+297",
+        "por_defecto": false,
+        "nombre_moneda": "Flor\u00edn arube\u00f1o",
+        "currency_symbol": "AWG",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AFG",
+    "fields": {
+        "pais": "Afghanistan",
+        "country_code": "AF",
+        "country_calling_code": "+93",
+        "por_defecto": false,
+        "nombre_moneda": "Afgani afgano",
+        "currency_symbol": "AFN",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AGO",
+    "fields": {
+        "pais": "Angola",
+        "country_code": "AO",
+        "country_calling_code": "+244",
+        "por_defecto": false,
+        "nombre_moneda": "Kwanza angole\u00f1o",
+        "currency_symbol": "AOA",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AIA",
+    "fields": {
+        "pais": "Anguila",
+        "country_code": "AI",
+        "country_calling_code": "+1-264",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ALA",
+    "fields": {
+        "pais": "Islas aland",
+        "country_code": "AX",
+        "country_calling_code": "+358",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ALB",
+    "fields": {
+        "pais": "Albania",
+        "country_code": "AL",
+        "country_calling_code": "+355",
+        "por_defecto": false,
+        "nombre_moneda": "Lek alban\u00e9s",
+        "currency_symbol": "ALL",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AND",
+    "fields": {
+        "pais": "Andorra",
+        "country_code": "AD",
+        "country_calling_code": "+376",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ARE",
+    "fields": {
+        "pais": "Emiratos Arabes Unidos",
+        "country_code": "AE",
+        "country_calling_code": "+971",
+        "por_defecto": false,
+        "nombre_moneda": "Dirham de los Emiratos \u00c1rabes Unidos",
+        "currency_symbol": "AED",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ARG",
+    "fields": {
+        "pais": "Argentina",
+        "country_code": "AR",
+        "country_calling_code": "+54",
+        "por_defecto": false,
+        "nombre_moneda": "Peso",
+        "currency_symbol": "ARS",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ARM",
+    "fields": {
+        "pais": "Armenia",
+        "country_code": "AM",
+        "country_calling_code": "+374",
+        "por_defecto": false,
+        "nombre_moneda": "Dram armenio",
+        "currency_symbol": "AMD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ASM",
+    "fields": {
+        "pais": "Samoa Americana",
+        "country_code": "AS",
+        "country_calling_code": "+1-684",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ATA",
+    "fields": {
+        "pais": "Antarctica",
+        "country_code": "AQ",
+        "country_calling_code": "+672",
+        "por_defecto": false,
+        "nombre_moneda": "Sin divisa universal",
+        "currency_symbol": "",
+        "continente": 7
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ATF",
+    "fields": {
+        "pais": "Territorios Australes Franceses",
+        "country_code": "TF",
+        "country_calling_code": "+262",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 7
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ATG",
+    "fields": {
+        "pais": "Antigua y Barbuda",
+        "country_code": "AG",
+        "country_calling_code": "+1-268",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AUS",
+    "fields": {
+        "pais": "Australia",
+        "country_code": "AU",
+        "country_calling_code": "+61",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AUT",
+    "fields": {
+        "pais": "Austria",
+        "country_code": "AT",
+        "country_calling_code": "+43",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "AZE",
+    "fields": {
+        "pais": "Azerbaijan",
+        "country_code": "AZ",
+        "country_calling_code": "+994",
+        "por_defecto": false,
+        "nombre_moneda": "Manat azerbaiyano",
+        "currency_symbol": "AZN",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BDI",
+    "fields": {
+        "pais": "Burundi",
+        "country_code": "BI",
+        "country_calling_code": "+257",
+        "por_defecto": false,
+        "nombre_moneda": "Franco de Burundi",
+        "currency_symbol": "BIF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BEL",
+    "fields": {
+        "pais": "B\u00e9lgica",
+        "country_code": "BE",
+        "country_calling_code": "+32",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BEN",
+    "fields": {
+        "pais": "Benin",
+        "country_code": "BJ",
+        "country_calling_code": "+229",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BFA",
+    "fields": {
+        "pais": "Burkina Faso",
+        "country_code": "BF",
+        "country_calling_code": "+226",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BGD",
+    "fields": {
+        "pais": "Bangladesh",
+        "country_code": "BD",
+        "country_calling_code": "+880",
+        "por_defecto": false,
+        "nombre_moneda": "Taka",
+        "currency_symbol": "BDT",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BGR",
+    "fields": {
+        "pais": "Bulgaria",
+        "country_code": "BG",
+        "country_calling_code": "+359",
+        "por_defecto": false,
+        "nombre_moneda": "Lev b\u00falgaro",
+        "currency_symbol": "BGN",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BHR",
+    "fields": {
+        "pais": "Bar\u00e9in",
+        "country_code": "BH",
+        "country_calling_code": "+973",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar bahrein\u00ed",
+        "currency_symbol": "BHD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BHS",
+    "fields": {
+        "pais": "Bahamas",
+        "country_code": "BS",
+        "country_calling_code": "+1-242",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar bahame\u00f1o",
+        "currency_symbol": "BSD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BIH",
+    "fields": {
+        "pais": "Bosnia y Herzegovina",
+        "country_code": "BA",
+        "country_calling_code": "+387",
+        "por_defecto": false,
+        "nombre_moneda": "Marco bosnioherzegovino",
+        "currency_symbol": "BAM",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BLM",
+    "fields": {
+        "pais": "Gustavia",
+        "country_code": "BL",
+        "country_calling_code": "+590",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BLR",
+    "fields": {
+        "pais": "Bielorrusia",
+        "country_code": "BY",
+        "country_calling_code": "+375",
+        "por_defecto": false,
+        "nombre_moneda": "Rublo bielorruso",
+        "currency_symbol": "BYN",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BLZ",
+    "fields": {
+        "pais": "Belice",
+        "country_code": "BZ",
+        "country_calling_code": "+501",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar belice\u00f1o",
+        "currency_symbol": "BZD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BMU",
+    "fields": {
+        "pais": "Islas Bermudas",
+        "country_code": "BM",
+        "country_calling_code": "+1-441",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar bermude\u00f1o",
+        "currency_symbol": "BMD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BOL",
+    "fields": {
+        "pais": "Bolivia",
+        "country_code": "BO",
+        "country_calling_code": "+591",
+        "por_defecto": false,
+        "nombre_moneda": "Boliviano",
+        "currency_symbol": "BOB",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BRA",
+    "fields": {
+        "pais": "Brasil",
+        "country_code": "BR",
+        "country_calling_code": "+55",
+        "por_defecto": false,
+        "nombre_moneda": "Real brasile\u00f1o",
+        "currency_symbol": "BRL",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BRB",
+    "fields": {
+        "pais": "Barbados",
+        "country_code": "BB",
+        "country_calling_code": "+1-246",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de Barbados",
+        "currency_symbol": "BBD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BRN",
+    "fields": {
+        "pais": "Brunei",
+        "country_code": "BN",
+        "country_calling_code": "+673",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de Brun\u00e9i",
+        "currency_symbol": "BND",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BTN",
+    "fields": {
+        "pais": "But\u00e1n",
+        "country_code": "BT",
+        "country_calling_code": "+975",
+        "por_defecto": false,
+        "nombre_moneda": "Ngultrum butan\u00e9s",
+        "currency_symbol": "BTN",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BVT",
+    "fields": {
+        "pais": "Isla Bouvet",
+        "country_code": "BV",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "Corona noruega",
+        "currency_symbol": "NOK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "BWA",
+    "fields": {
+        "pais": "Botsuana",
+        "country_code": "BW",
+        "country_calling_code": "+267",
+        "por_defecto": false,
+        "nombre_moneda": "Pula",
+        "currency_symbol": "BWP",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CAF",
+    "fields": {
+        "pais": "Rep\u00fablica Centroafricana",
+        "country_code": "CF",
+        "country_calling_code": "+236",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CAN",
+    "fields": {
+        "pais": "Canad\u00e1",
+        "country_code": "CA",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar canadiense",
+        "currency_symbol": "CAD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CCK",
+    "fields": {
+        "pais": "Las Islas Cocos",
+        "country_code": "CC",
+        "country_calling_code": "+61",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CHE",
+    "fields": {
+        "pais": "Suiza",
+        "country_code": "CH",
+        "country_calling_code": "+41",
+        "por_defecto": false,
+        "nombre_moneda": "Franco suizo",
+        "currency_symbol": "CHF",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CHL",
+    "fields": {
+        "pais": "Chile",
+        "country_code": "CL",
+        "country_calling_code": "+56",
+        "por_defecto": false,
+        "nombre_moneda": "Peso chileno",
+        "currency_symbol": "CLP",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CHN",
+    "fields": {
+        "pais": "China",
+        "country_code": "CN",
+        "country_calling_code": "+86",
+        "por_defecto": false,
+        "nombre_moneda": "Yuan chino",
+        "currency_symbol": "CNY",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CIV",
+    "fields": {
+        "pais": "Costa de Marfil",
+        "country_code": "CI",
+        "country_calling_code": "+225",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CMR",
+    "fields": {
+        "pais": "Camer\u00fan",
+        "country_code": "CM",
+        "country_calling_code": "+237",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "COD",
+    "fields": {
+        "pais": "Rep\u00fablica Democr\u00e1tica del Congo",
+        "country_code": "CD",
+        "country_calling_code": "+243",
+        "por_defecto": false,
+        "nombre_moneda": "Franco congole\u00f1o",
+        "currency_symbol": "CDF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "COG",
+    "fields": {
+        "pais": "Congo",
+        "country_code": "CG",
+        "country_calling_code": "+242",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "COK",
+    "fields": {
+        "pais": "Islas Cook",
+        "country_code": "CK",
+        "country_calling_code": "+682",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de la Islas Cook",
+        "currency_symbol": "NZD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "COL",
+    "fields": {
+        "pais": "Colombia",
+        "country_code": "CO",
+        "country_calling_code": "+57",
+        "por_defecto": false,
+        "nombre_moneda": "Peso colombiano",
+        "currency_symbol": "COP",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "COM",
+    "fields": {
+        "pais": "Comoras",
+        "country_code": "KM",
+        "country_calling_code": "+269",
+        "por_defecto": false,
+        "nombre_moneda": "Franco comorano",
+        "currency_symbol": "KMF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CPV",
+    "fields": {
+        "pais": "Cabo Verde",
+        "country_code": "CV",
+        "country_calling_code": "+238",
+        "por_defecto": false,
+        "nombre_moneda": "Escudo caboverdiano",
+        "currency_symbol": "CVE",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CRI",
+    "fields": {
+        "pais": "Costa Rica",
+        "country_code": "CR",
+        "country_calling_code": "+506",
+        "por_defecto": false,
+        "nombre_moneda": "Col\u00f3n costarricense",
+        "currency_symbol": "CRC",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CUB",
+    "fields": {
+        "pais": "Cuba",
+        "country_code": "CU",
+        "country_calling_code": "+53",
+        "por_defecto": false,
+        "nombre_moneda": "Peso cubano",
+        "currency_symbol": "CUP",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CUW",
+    "fields": {
+        "pais": "Curazao",
+        "country_code": "CW",
+        "country_calling_code": "+599",
+        "por_defecto": false,
+        "nombre_moneda": "Flor\u00edn antillano neerland\u00e9s",
+        "currency_symbol": "ANG",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CXR",
+    "fields": {
+        "pais": "Isla de Navidad ",
+        "country_code": "CX",
+        "country_calling_code": "+53",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CYM",
+    "fields": {
+        "pais": "Islas Caim\u00e1n",
+        "country_code": "KY",
+        "country_calling_code": "+1-345",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de las Islas Cayman",
+        "currency_symbol": "KYD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CYP",
+    "fields": {
+        "pais": "Chipre",
+        "country_code": "CY",
+        "country_calling_code": "+357",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "CZE",
+    "fields": {
+        "pais": "Rep\u00fablica Checa",
+        "country_code": "CZ",
+        "country_calling_code": "+420",
+        "por_defecto": false,
+        "nombre_moneda": "Corona checa",
+        "currency_symbol": "CZK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DEU",
+    "fields": {
+        "pais": "Alemania",
+        "country_code": "DE",
+        "country_calling_code": "+49",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DJI",
+    "fields": {
+        "pais": "Yibuti",
+        "country_code": "DJ",
+        "country_calling_code": "+253",
+        "por_defecto": false,
+        "nombre_moneda": "Franco yibutiano",
+        "currency_symbol": "DJF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DMA",
+    "fields": {
+        "pais": "Dominica",
+        "country_code": "DM",
+        "country_calling_code": "+1-767",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DNK",
+    "fields": {
+        "pais": "Dinamarca",
+        "country_code": "DK",
+        "country_calling_code": "+45",
+        "por_defecto": false,
+        "nombre_moneda": "Corona danesa",
+        "currency_symbol": "DKK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DOM",
+    "fields": {
+        "pais": "Rep\u00fablica Dominicana",
+        "country_code": "DO",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "Peso dominicano",
+        "currency_symbol": "DOP",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "DZA",
+    "fields": {
+        "pais": "Argelia",
+        "country_code": "DZ",
+        "country_calling_code": "+213",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar argelino",
+        "currency_symbol": "DZD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ECU",
+    "fields": {
+        "pais": "Ecuador",
+        "country_code": "EC",
+        "country_calling_code": "+593",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "EGY",
+    "fields": {
+        "pais": "Egipto",
+        "country_code": "EG",
+        "country_calling_code": "+20",
+        "por_defecto": false,
+        "nombre_moneda": "Libra egipcia",
+        "currency_symbol": "EGP",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ERI",
+    "fields": {
+        "pais": "Eritrea",
+        "country_code": "ER",
+        "country_calling_code": "+291",
+        "por_defecto": false,
+        "nombre_moneda": "Nakfa",
+        "currency_symbol": "ERN",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ESH",
+    "fields": {
+        "pais": "Sahara Occidental",
+        "country_code": "EH",
+        "country_calling_code": "+212",
+        "por_defecto": false,
+        "nombre_moneda": "Dirham marroqu\u00ed",
+        "currency_symbol": "MAD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ESP",
+    "fields": {
+        "pais": "Espa\u00f1a",
+        "country_code": "ES",
+        "country_calling_code": "+34",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "EST",
+    "fields": {
+        "pais": "Estonia",
+        "country_code": "EE",
+        "country_calling_code": "+372",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ETH",
+    "fields": {
+        "pais": "Etiop\u00eda",
+        "country_code": "ET",
+        "country_calling_code": "+251",
+        "por_defecto": false,
+        "nombre_moneda": "Birr et\u00edope",
+        "currency_symbol": "ETB",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "EUR",
+    "fields": {
+        "pais": "European Union",
+        "country_code": "EU",
+        "country_calling_code": "",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": null
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FIN",
+    "fields": {
+        "pais": "Finlandia",
+        "country_code": "FI",
+        "country_calling_code": "+358",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FJI",
+    "fields": {
+        "pais": "Islas Fiji",
+        "country_code": "FJ",
+        "country_calling_code": "+679",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar fiyiano",
+        "currency_symbol": "FJD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FLK",
+    "fields": {
+        "pais": "Islas Malvinas",
+        "country_code": "FK",
+        "country_calling_code": "+500",
+        "por_defecto": false,
+        "nombre_moneda": "Libra malvinense",
+        "currency_symbol": "FKP",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FRA",
+    "fields": {
+        "pais": "Francia",
+        "country_code": "FR",
+        "country_calling_code": "+33",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FRO",
+    "fields": {
+        "pais": "Islas Feroe",
+        "country_code": "FO",
+        "country_calling_code": "+298",
+        "por_defecto": false,
+        "nombre_moneda": "Corona danesa",
+        "currency_symbol": "DKK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "FSM",
+    "fields": {
+        "pais": "Estados Federados de Micronesia",
+        "country_code": "FM",
+        "country_calling_code": "+691",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GAB",
+    "fields": {
+        "pais": "Gab\u00f3n",
+        "country_code": "GA",
+        "country_calling_code": "+241",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GBR",
+    "fields": {
+        "pais": "Reino Unido",
+        "country_code": "GB",
+        "country_calling_code": "+44",
+        "por_defecto": false,
+        "nombre_moneda": "Libra brit\u00e1nica",
+        "currency_symbol": "GBP",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GEO",
+    "fields": {
+        "pais": "Georgia",
+        "country_code": "GE",
+        "country_calling_code": "+995",
+        "por_defecto": false,
+        "nombre_moneda": "Lari georgiano",
+        "currency_symbol": "GEL",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GGY",
+    "fields": {
+        "pais": "Bail\u00eda de Guernsey",
+        "country_code": "GG",
+        "country_calling_code": "+44",
+        "por_defecto": false,
+        "nombre_moneda": "Libra esterlina",
+        "currency_symbol": "GBP",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GHA",
+    "fields": {
+        "pais": "Ghana",
+        "country_code": "GH",
+        "country_calling_code": "+233",
+        "por_defecto": false,
+        "nombre_moneda": "Cedi",
+        "currency_symbol": "GHS",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GIB",
+    "fields": {
+        "pais": "Gibraltar",
+        "country_code": "GI",
+        "country_calling_code": "+350",
+        "por_defecto": false,
+        "nombre_moneda": "Libra gibraltare\u00f1a",
+        "currency_symbol": "GIP",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GIN",
+    "fields": {
+        "pais": "Guinea",
+        "country_code": "GN",
+        "country_calling_code": "+224",
+        "por_defecto": false,
+        "nombre_moneda": "Franco guineano",
+        "currency_symbol": "GNF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GLP",
+    "fields": {
+        "pais": "Guadalupe",
+        "country_code": "GP",
+        "country_calling_code": "+590",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GMB",
+    "fields": {
+        "pais": "Gambia",
+        "country_code": "GM",
+        "country_calling_code": "+220",
+        "por_defecto": false,
+        "nombre_moneda": "Dalasi",
+        "currency_symbol": "GMD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GNB",
+    "fields": {
+        "pais": "Guinea-Bis\u00e1u",
+        "country_code": "GW",
+        "country_calling_code": "+245",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GNQ",
+    "fields": {
+        "pais": "Guinea Ecuatorial",
+        "country_code": "GQ",
+        "country_calling_code": "+240",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GRC",
+    "fields": {
+        "pais": "Grecia",
+        "country_code": "GR",
+        "country_calling_code": "+30",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GRD",
+    "fields": {
+        "pais": "Granada",
+        "country_code": "GD",
+        "country_calling_code": "+1-473",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GRL",
+    "fields": {
+        "pais": "Groenlandia",
+        "country_code": "GL",
+        "country_calling_code": "+299",
+        "por_defecto": false,
+        "nombre_moneda": "Corona danesa",
+        "currency_symbol": "DKK",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GTM",
+    "fields": {
+        "pais": "Guatemala",
+        "country_code": "GT",
+        "country_calling_code": "+502",
+        "por_defecto": false,
+        "nombre_moneda": "Quetzal guatemalteco",
+        "currency_symbol": "GTQ",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GUF",
+    "fields": {
+        "pais": "Guayana Francesa",
+        "country_code": "GF",
+        "country_calling_code": "+594",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GUM",
+    "fields": {
+        "pais": "Guam",
+        "country_code": "GU",
+        "country_calling_code": "+1-671",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "GUY",
+    "fields": {
+        "pais": "Guyana",
+        "country_code": "GY",
+        "country_calling_code": "+592",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar guyan\u00e9s",
+        "currency_symbol": "GYD",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HKG",
+    "fields": {
+        "pais": "Hong Kong",
+        "country_code": "HK",
+        "country_calling_code": "+852",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de Hong Kong",
+        "currency_symbol": "HKD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HMD",
+    "fields": {
+        "pais": "Islas Heard y McDonald",
+        "country_code": "HM",
+        "country_calling_code": "",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HND",
+    "fields": {
+        "pais": "Honduras",
+        "country_code": "HN",
+        "country_calling_code": "+504",
+        "por_defecto": false,
+        "nombre_moneda": "Lempira hondure\u00f1o",
+        "currency_symbol": "HNL",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HRV",
+    "fields": {
+        "pais": "Croacia",
+        "country_code": "HR",
+        "country_calling_code": "+385",
+        "por_defecto": false,
+        "nombre_moneda": "Kuna croata",
+        "currency_symbol": "HRK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HTI",
+    "fields": {
+        "pais": "Haiti",
+        "country_code": "HT",
+        "country_calling_code": "+509",
+        "por_defecto": false,
+        "nombre_moneda": "Gourde haitiano",
+        "currency_symbol": "HTG",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "HUN",
+    "fields": {
+        "pais": "Hungr\u00eda",
+        "country_code": "HU",
+        "country_calling_code": "+36",
+        "por_defecto": false,
+        "nombre_moneda": "Forinto h\u00fangaro",
+        "currency_symbol": "HUF",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IDN",
+    "fields": {
+        "pais": "Indonesia",
+        "country_code": "ID",
+        "country_calling_code": "+62",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia indonesia",
+        "currency_symbol": "IDR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IMN",
+    "fields": {
+        "pais": "Isla de Man",
+        "country_code": "IM",
+        "country_calling_code": "+44",
+        "por_defecto": false,
+        "nombre_moneda": "Libra esterlina",
+        "currency_symbol": "GBP",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IND",
+    "fields": {
+        "pais": "India",
+        "country_code": "IN",
+        "country_calling_code": "+91",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia india",
+        "currency_symbol": "INR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IOT",
+    "fields": {
+        "pais": "Territorio Brit\u00e1nico del Oc\u00e9ano \u00cdndico",
+        "country_code": "IO",
+        "country_calling_code": "+246",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IRL",
+    "fields": {
+        "pais": "Irlanda",
+        "country_code": "IE",
+        "country_calling_code": "+353",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IRN",
+    "fields": {
+        "pais": "Iran",
+        "country_code": "IR",
+        "country_calling_code": "+98",
+        "por_defecto": false,
+        "nombre_moneda": "Rial iran\u00ed",
+        "currency_symbol": "IRR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "IRQ",
+    "fields": {
+        "pais": "Irak",
+        "country_code": "IQ",
+        "country_calling_code": "+964",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar iraqu\u00ed",
+        "currency_symbol": "IQD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ISL",
+    "fields": {
+        "pais": "Islandia",
+        "country_code": "IS",
+        "country_calling_code": "+354",
+        "por_defecto": false,
+        "nombre_moneda": "Corona islandes",
+        "currency_symbol": "ISK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ISR",
+    "fields": {
+        "pais": "Israel",
+        "country_code": "IL",
+        "country_calling_code": "+972",
+        "por_defecto": false,
+        "nombre_moneda": "Nuevo sh\u00e9quel",
+        "currency_symbol": "ILS",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ITA",
+    "fields": {
+        "pais": "Italia",
+        "country_code": "IT",
+        "country_calling_code": "+39",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "JAM",
+    "fields": {
+        "pais": "Jamaica",
+        "country_code": "JM",
+        "country_calling_code": "+1-876",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar jamaiquino",
+        "currency_symbol": "JMD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "JEY",
+    "fields": {
+        "pais": "Jersey",
+        "country_code": "JE",
+        "country_calling_code": "+44",
+        "por_defecto": false,
+        "nombre_moneda": "Libra esterlina",
+        "currency_symbol": "GBP",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "JOR",
+    "fields": {
+        "pais": "Jordania",
+        "country_code": "JO",
+        "country_calling_code": "+962",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar jordano",
+        "currency_symbol": "JOD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "JPN",
+    "fields": {
+        "pais": "Japan",
+        "country_code": "JP",
+        "country_calling_code": "+81",
+        "por_defecto": false,
+        "nombre_moneda": "Yen",
+        "currency_symbol": "JPY",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KAZ",
+    "fields": {
+        "pais": "Kazajist\u00e1n",
+        "country_code": "KZ",
+        "country_calling_code": "+7",
+        "por_defecto": false,
+        "nombre_moneda": "Tenge kazajo",
+        "currency_symbol": "KZT",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KEN",
+    "fields": {
+        "pais": "Kenia",
+        "country_code": "KE",
+        "country_calling_code": "+254",
+        "por_defecto": false,
+        "nombre_moneda": "Chel\u00edn keniano",
+        "currency_symbol": "KES",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KGZ",
+    "fields": {
+        "pais": "Kirguist\u00e1n",
+        "country_code": "KG",
+        "country_calling_code": "+996",
+        "por_defecto": false,
+        "nombre_moneda": "Som kirgu\u00eds",
+        "currency_symbol": "KGS",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KHM",
+    "fields": {
+        "pais": "Camboya",
+        "country_code": "KH",
+        "country_calling_code": "+855",
+        "por_defecto": false,
+        "nombre_moneda": "Riel camboyano",
+        "currency_symbol": "KHR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KIR",
+    "fields": {
+        "pais": "Kiribati",
+        "country_code": "KI",
+        "country_calling_code": "+686",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KNA",
+    "fields": {
+        "pais": "San Crist\u00f3bal y Nieves",
+        "country_code": "KN",
+        "country_calling_code": "+1-869",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KOR",
+    "fields": {
+        "pais": "Corea del Sur",
+        "country_code": "KR",
+        "country_calling_code": "+82",
+        "por_defecto": false,
+        "nombre_moneda": "Won surcoreano",
+        "currency_symbol": "KRW",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "KWT",
+    "fields": {
+        "pais": "Kuwait",
+        "country_code": "KW",
+        "country_calling_code": "+965",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar kuwait\u00ed",
+        "currency_symbol": "KWD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LAO",
+    "fields": {
+        "pais": "Laos",
+        "country_code": "LA",
+        "country_calling_code": "+856",
+        "por_defecto": false,
+        "nombre_moneda": "Kip laosiano",
+        "currency_symbol": "LAK",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LBN",
+    "fields": {
+        "pais": "L\u00edbano",
+        "country_code": "LB",
+        "country_calling_code": "+961",
+        "por_defecto": false,
+        "nombre_moneda": "Libra libanesa",
+        "currency_symbol": "LBP",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LBR",
+    "fields": {
+        "pais": "Liberia",
+        "country_code": "LR",
+        "country_calling_code": "+231",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar liberiano",
+        "currency_symbol": "LRD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LBY",
+    "fields": {
+        "pais": "Libia",
+        "country_code": "LY",
+        "country_calling_code": "+218",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar libio",
+        "currency_symbol": "LYD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LCA",
+    "fields": {
+        "pais": "Santa Luc\u00eda",
+        "country_code": "LC",
+        "country_calling_code": "+1-758",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LIE",
+    "fields": {
+        "pais": "Liechtenstein",
+        "country_code": "LI",
+        "country_calling_code": "+423",
+        "por_defecto": false,
+        "nombre_moneda": "Franco suizo",
+        "currency_symbol": "CHF",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LKA",
+    "fields": {
+        "pais": "Sri Lanka",
+        "country_code": "LK",
+        "country_calling_code": "+94",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia de Sri Lanka",
+        "currency_symbol": "LKR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LSO",
+    "fields": {
+        "pais": "Lesoto",
+        "country_code": "LS",
+        "country_calling_code": "+266",
+        "por_defecto": false,
+        "nombre_moneda": "Loti",
+        "currency_symbol": "LSL",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LTU",
+    "fields": {
+        "pais": "Lituania",
+        "country_code": "LT",
+        "country_calling_code": "+370",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LUX",
+    "fields": {
+        "pais": "Luxemburgo",
+        "country_code": "LU",
+        "country_calling_code": "+352",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "LVA",
+    "fields": {
+        "pais": "Latvia",
+        "country_code": "LV",
+        "country_calling_code": "+371",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MAC",
+    "fields": {
+        "pais": "Macao",
+        "country_code": "MO",
+        "country_calling_code": "+853",
+        "por_defecto": false,
+        "nombre_moneda": "Pataca",
+        "currency_symbol": "MOP",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MAF",
+    "fields": {
+        "pais": "San Mart\u00edn",
+        "country_code": "MF",
+        "country_calling_code": "+590",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MAR",
+    "fields": {
+        "pais": "Marruecos",
+        "country_code": "MA",
+        "country_calling_code": "+212",
+        "por_defecto": false,
+        "nombre_moneda": "Dirham marroqu\u00ed",
+        "currency_symbol": "MAD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MCO",
+    "fields": {
+        "pais": "M\u00f3naco",
+        "country_code": "MC",
+        "country_calling_code": "+377",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MDA",
+    "fields": {
+        "pais": "Moldavia",
+        "country_code": "MD",
+        "country_calling_code": "+373",
+        "por_defecto": false,
+        "nombre_moneda": "Leu moldavo",
+        "currency_symbol": "MDL",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MDG",
+    "fields": {
+        "pais": "Madagascar",
+        "country_code": "MG",
+        "country_calling_code": "+261",
+        "por_defecto": false,
+        "nombre_moneda": "Ariary malgache",
+        "currency_symbol": "MGA",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MDV",
+    "fields": {
+        "pais": "Maldivas",
+        "country_code": "MV",
+        "country_calling_code": "+960",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia de Maldivas",
+        "currency_symbol": "MVR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MEX",
+    "fields": {
+        "pais": "M\u00e9xico",
+        "country_code": "MX",
+        "country_calling_code": "+52",
+        "por_defecto": false,
+        "nombre_moneda": "Peso mexicano",
+        "currency_symbol": "MXN",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MHL",
+    "fields": {
+        "pais": "Islas Marshall",
+        "country_code": "MH",
+        "country_calling_code": "+692",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MKD",
+    "fields": {
+        "pais": "Macedonia",
+        "country_code": "MK",
+        "country_calling_code": "+389",
+        "por_defecto": false,
+        "nombre_moneda": "Denar macedonio",
+        "currency_symbol": "MKD",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MLI",
+    "fields": {
+        "pais": "Mal\u00ed",
+        "country_code": "ML",
+        "country_calling_code": "+223",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MLT",
+    "fields": {
+        "pais": "Malta",
+        "country_code": "MT",
+        "country_calling_code": "+356",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MMR",
+    "fields": {
+        "pais": "Birmania",
+        "country_code": "MM",
+        "country_calling_code": "+95",
+        "por_defecto": false,
+        "nombre_moneda": "Kyat birmano",
+        "currency_symbol": "MMK",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MNE",
+    "fields": {
+        "pais": "Montenegro",
+        "country_code": "ME",
+        "country_calling_code": "+382",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MNG",
+    "fields": {
+        "pais": "Mongolia",
+        "country_code": "MN",
+        "country_calling_code": "+976",
+        "por_defecto": false,
+        "nombre_moneda": "Tugrik mongol",
+        "currency_symbol": "MNT",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MNP",
+    "fields": {
+        "pais": "Islas Marianas",
+        "country_code": "MP",
+        "country_calling_code": "+1-670",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MOZ",
+    "fields": {
+        "pais": "Mozambique",
+        "country_code": "MZ",
+        "country_calling_code": "+258",
+        "por_defecto": false,
+        "nombre_moneda": "Metical mozambique\u00f1o",
+        "currency_symbol": "MZN",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MRT",
+    "fields": {
+        "pais": "Mauritania",
+        "country_code": "MR",
+        "country_calling_code": "+222",
+        "por_defecto": false,
+        "nombre_moneda": "Uguiya",
+        "currency_symbol": "MRO",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MSR",
+    "fields": {
+        "pais": "Montserrat",
+        "country_code": "MS",
+        "country_calling_code": "+1-664",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MTQ",
+    "fields": {
+        "pais": "Martinica",
+        "country_code": "MQ",
+        "country_calling_code": "+596",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MUS",
+    "fields": {
+        "pais": "Mauricio",
+        "country_code": "MU",
+        "country_calling_code": "+230",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia de Mauricio",
+        "currency_symbol": "MUR",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MWI",
+    "fields": {
+        "pais": "Malaui",
+        "country_code": "MW",
+        "country_calling_code": "+265",
+        "por_defecto": false,
+        "nombre_moneda": "Kwacha malau\u00ed",
+        "currency_symbol": "MWK",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MYS",
+    "fields": {
+        "pais": "Malasia",
+        "country_code": "MY",
+        "country_calling_code": "+60",
+        "por_defecto": false,
+        "nombre_moneda": "Ringgit malayo",
+        "currency_symbol": "MYR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "MYT",
+    "fields": {
+        "pais": "Mayotte",
+        "country_code": "YT",
+        "country_calling_code": "+269",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NAM",
+    "fields": {
+        "pais": "Namibia",
+        "country_code": "NA",
+        "country_calling_code": "+264",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar namibio",
+        "currency_symbol": "NAD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NCL",
+    "fields": {
+        "pais": "Nueva Caledonia",
+        "country_code": "NC",
+        "country_calling_code": "+687",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFP",
+        "currency_symbol": "XPF",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NER",
+    "fields": {
+        "pais": "Niger",
+        "country_code": "NE",
+        "country_calling_code": "+227",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NFK",
+    "fields": {
+        "pais": "Isla Norfolk",
+        "country_code": "NF",
+        "country_calling_code": "+672",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NGA",
+    "fields": {
+        "pais": "Nigeria",
+        "country_code": "NG",
+        "country_calling_code": "+234",
+        "por_defecto": false,
+        "nombre_moneda": "Naira",
+        "currency_symbol": "NGN",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NIC",
+    "fields": {
+        "pais": "Nicaragua",
+        "country_code": "NI",
+        "country_calling_code": "+505",
+        "por_defecto": false,
+        "nombre_moneda": "C\u00f3rdoba nicarag\u00fcense",
+        "currency_symbol": "NIO",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NIU",
+    "fields": {
+        "pais": "Niue",
+        "country_code": "NU",
+        "country_calling_code": "+683",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar neozeland\u00e9s",
+        "currency_symbol": "NZD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NLD",
+    "fields": {
+        "pais": "Holanda",
+        "country_code": "NL",
+        "country_calling_code": "+31",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NOR",
+    "fields": {
+        "pais": "Noruega",
+        "country_code": "NO",
+        "country_calling_code": "+47",
+        "por_defecto": false,
+        "nombre_moneda": "Corona noruega",
+        "currency_symbol": "NOK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NPL",
+    "fields": {
+        "pais": "Nepal",
+        "country_code": "NP",
+        "country_calling_code": "+977",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia nepal\u00ed",
+        "currency_symbol": "NPR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NRU",
+    "fields": {
+        "pais": "Nauru",
+        "country_code": "NR",
+        "country_calling_code": "+674",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "NZL",
+    "fields": {
+        "pais": "Nueva Zelanda",
+        "country_code": "NZ",
+        "country_calling_code": "+64",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar neozeland\u00e9s",
+        "currency_symbol": "NZD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "OMN",
+    "fields": {
+        "pais": "Oman",
+        "country_code": "OM",
+        "country_calling_code": "+968",
+        "por_defecto": false,
+        "nombre_moneda": "Rial oman\u00ed",
+        "currency_symbol": "OMR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PAK",
+    "fields": {
+        "pais": "Pakistan",
+        "country_code": "PK",
+        "country_calling_code": "+92",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia pakistan\u00ed",
+        "currency_symbol": "PKR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PAN",
+    "fields": {
+        "pais": "Panama",
+        "country_code": "PA",
+        "country_calling_code": "+507",
+        "por_defecto": false,
+        "nombre_moneda": "Balboa paname\u00f1o",
+        "currency_symbol": "PAB",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PCN",
+    "fields": {
+        "pais": "Islas Pitcairn",
+        "country_code": "PN",
+        "country_calling_code": "+64",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar neozeland\u00e9s",
+        "currency_symbol": "NZD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PER",
+    "fields": {
+        "pais": "Peru",
+        "country_code": "PE",
+        "country_calling_code": "+51",
+        "por_defecto": false,
+        "nombre_moneda": "Nuevo sol",
+        "currency_symbol": "PEN",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PHL",
+    "fields": {
+        "pais": "Filipinas",
+        "country_code": "PH",
+        "country_calling_code": "+63",
+        "por_defecto": false,
+        "nombre_moneda": "Peso filipino",
+        "currency_symbol": "PHP",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PLW",
+    "fields": {
+        "pais": "Palaos",
+        "country_code": "PW",
+        "country_calling_code": "+680",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PNG",
+    "fields": {
+        "pais": "Pap\u00faa Nueva Guinea",
+        "country_code": "PG",
+        "country_calling_code": "+675",
+        "por_defecto": false,
+        "nombre_moneda": "Kina",
+        "currency_symbol": "PGK",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "POL",
+    "fields": {
+        "pais": "Polonia",
+        "country_code": "PL",
+        "country_calling_code": "+48",
+        "por_defecto": false,
+        "nombre_moneda": "Zloty",
+        "currency_symbol": "PLN",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PRI",
+    "fields": {
+        "pais": "Puerto Rico",
+        "country_code": "PR",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PRK",
+    "fields": {
+        "pais": "Corea del Norte",
+        "country_code": "KP",
+        "country_calling_code": "+850",
+        "por_defecto": false,
+        "nombre_moneda": "Won norcoreano",
+        "currency_symbol": "KPW",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PRT",
+    "fields": {
+        "pais": "Portugal",
+        "country_code": "PT",
+        "country_calling_code": "+351",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PRY",
+    "fields": {
+        "pais": "Paraguay",
+        "country_code": "PY",
+        "country_calling_code": "+595",
+        "por_defecto": false,
+        "nombre_moneda": "Guaran\u00ed",
+        "currency_symbol": "PYG",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PSE",
+    "fields": {
+        "pais": "Palestina",
+        "country_code": "PS",
+        "country_calling_code": "+970",
+        "por_defecto": false,
+        "nombre_moneda": "Nuevo sh\u00e9quel",
+        "currency_symbol": "ILS",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "PYF",
+    "fields": {
+        "pais": "Polinesia Francesa",
+        "country_code": "PF",
+        "country_calling_code": "+689",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFP",
+        "currency_symbol": "XPF",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "QAT",
+    "fields": {
+        "pais": "Catar",
+        "country_code": "QA",
+        "country_calling_code": "+974",
+        "por_defecto": false,
+        "nombre_moneda": "Riyal qatar\u00ed",
+        "currency_symbol": "QAR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "REU",
+    "fields": {
+        "pais": "Reuni\u00f3n",
+        "country_code": "RE",
+        "country_calling_code": "+262",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ROM",
+    "fields": {
+        "pais": "Rumania",
+        "country_code": "RO",
+        "country_calling_code": "+40",
+        "por_defecto": false,
+        "nombre_moneda": "Leu rumano",
+        "currency_symbol": "RON",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "RUS",
+    "fields": {
+        "pais": "Rusia",
+        "country_code": "RU",
+        "country_calling_code": "+7",
+        "por_defecto": false,
+        "nombre_moneda": "Rublo ruso",
+        "currency_symbol": "RUB",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "RWA",
+    "fields": {
+        "pais": "Ruanda",
+        "country_code": "RW",
+        "country_calling_code": "+250",
+        "por_defecto": false,
+        "nombre_moneda": "Franco ruand\u00e9s",
+        "currency_symbol": "RWF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SAU",
+    "fields": {
+        "pais": "Arabia Saudita",
+        "country_code": "SA",
+        "country_calling_code": "+966",
+        "por_defecto": false,
+        "nombre_moneda": "Riyal saud\u00ed",
+        "currency_symbol": "SAR",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SDN",
+    "fields": {
+        "pais": "Sud\u00e1n",
+        "country_code": "SD",
+        "country_calling_code": "+249",
+        "por_defecto": false,
+        "nombre_moneda": "Libra sudanesa",
+        "currency_symbol": "SDG",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SEN",
+    "fields": {
+        "pais": "Senegal",
+        "country_code": "SN",
+        "country_calling_code": "+221",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SGP",
+    "fields": {
+        "pais": "Singapur",
+        "country_code": "SG",
+        "country_calling_code": "+65",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de Singapur",
+        "currency_symbol": "SGD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SGS",
+    "fields": {
+        "pais": "Islas Georgias del Sur y Sandwich del Sur",
+        "country_code": "GS",
+        "country_calling_code": "+500",
+        "por_defecto": false,
+        "nombre_moneda": "Sin divisa universal",
+        "currency_symbol": "",
+        "continente": 7
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SHN",
+    "fields": {
+        "pais": "Santa Helena",
+        "country_code": "SH",
+        "country_calling_code": "+290",
+        "por_defecto": false,
+        "nombre_moneda": "Libra de Santa Helena",
+        "currency_symbol": "SHP",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SJM",
+    "fields": {
+        "pais": "Svalbard y Jan Mayen",
+        "country_code": "SJ",
+        "country_calling_code": "+47",
+        "por_defecto": false,
+        "nombre_moneda": "Corona noruega",
+        "currency_symbol": "NOK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SLB",
+    "fields": {
+        "pais": "Islas Salom\u00f3n",
+        "country_code": "SB",
+        "country_calling_code": "+677",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar de las Islas Salom\u00f3n",
+        "currency_symbol": "SBD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SLE",
+    "fields": {
+        "pais": "Sierra Leona",
+        "country_code": "SL",
+        "country_calling_code": "+232",
+        "por_defecto": false,
+        "nombre_moneda": "Leone",
+        "currency_symbol": "SLL",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SLV",
+    "fields": {
+        "pais": "El Salvador",
+        "country_code": "SV",
+        "country_calling_code": "+503",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SMR",
+    "fields": {
+        "pais": "San Marino",
+        "country_code": "SM",
+        "country_calling_code": "+378",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SOM",
+    "fields": {
+        "pais": "Somalia",
+        "country_code": "SO",
+        "country_calling_code": "+252",
+        "por_defecto": false,
+        "nombre_moneda": "Chel\u00edn somal\u00ed",
+        "currency_symbol": "SOS",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SPM",
+    "fields": {
+        "pais": "San Pedro y Miquel\u00f3n",
+        "country_code": "PM",
+        "country_calling_code": "+508",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SRB",
+    "fields": {
+        "pais": "Serbia",
+        "country_code": "RS",
+        "country_calling_code": "+381",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar serbio",
+        "currency_symbol": "RSD",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SSD",
+    "fields": {
+        "pais": "Sud\u00e1n del Sur",
+        "country_code": "SS",
+        "country_calling_code": "+211",
+        "por_defecto": false,
+        "nombre_moneda": "Libra sursudanesa",
+        "currency_symbol": "SSP",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "STP",
+    "fields": {
+        "pais": "Santo Tom\u00e9 y Pr\u00edncipe",
+        "country_code": "ST",
+        "country_calling_code": "+239",
+        "por_defecto": false,
+        "nombre_moneda": "Dobra",
+        "currency_symbol": "STD",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SUR",
+    "fields": {
+        "pais": "Surinam",
+        "country_code": "SR",
+        "country_calling_code": "+597",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar surinam\u00e9s",
+        "currency_symbol": "SRD",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SVK",
+    "fields": {
+        "pais": "Eslovaquia",
+        "country_code": "SK",
+        "country_calling_code": "+421",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SVN",
+    "fields": {
+        "pais": "Eslovenia",
+        "country_code": "SI",
+        "country_calling_code": "+386",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SWE",
+    "fields": {
+        "pais": "Suecia",
+        "country_code": "SE",
+        "country_calling_code": "+46",
+        "por_defecto": false,
+        "nombre_moneda": "Corona sueca",
+        "currency_symbol": "SEK",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SWZ",
+    "fields": {
+        "pais": "Suazilandia",
+        "country_code": "SZ",
+        "country_calling_code": "+268",
+        "por_defecto": false,
+        "nombre_moneda": "Lilangeni",
+        "currency_symbol": "SZL",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SXM",
+    "fields": {
+        "pais": "San Mart\u00edn",
+        "country_code": "SX",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SYC",
+    "fields": {
+        "pais": "Seychelles",
+        "country_code": "SC",
+        "country_calling_code": "+248",
+        "por_defecto": false,
+        "nombre_moneda": "Rupia de Seychelles",
+        "currency_symbol": "SCR",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "SYR",
+    "fields": {
+        "pais": "Siria",
+        "country_code": "SY",
+        "country_calling_code": "+963",
+        "por_defecto": false,
+        "nombre_moneda": "Libra siria",
+        "currency_symbol": "SYP",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TCA",
+    "fields": {
+        "pais": "Islas Turcas y Caicos",
+        "country_code": "TC",
+        "country_calling_code": "+1-649",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TCD",
+    "fields": {
+        "pais": "Chad",
+        "country_code": "TD",
+        "country_calling_code": "+235",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Central",
+        "currency_symbol": "XAF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TGO",
+    "fields": {
+        "pais": "Togo",
+        "country_code": "TG",
+        "country_calling_code": "+228",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFA de \u00c1frica Occidental",
+        "currency_symbol": "XOF",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "THA",
+    "fields": {
+        "pais": "Tailandia",
+        "country_code": "TH",
+        "country_calling_code": "+66",
+        "por_defecto": false,
+        "nombre_moneda": "Baht tailand\u00e9s",
+        "currency_symbol": "THB",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TJK",
+    "fields": {
+        "pais": "Tayikist\u00e1n",
+        "country_code": "TJ",
+        "country_calling_code": "+992",
+        "por_defecto": false,
+        "nombre_moneda": "Somoni tayiko",
+        "currency_symbol": "TJS",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TKL",
+    "fields": {
+        "pais": "Tokelau",
+        "country_code": "TK",
+        "country_calling_code": "+690",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar neozeland\u00e9s",
+        "currency_symbol": "NZD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TKM",
+    "fields": {
+        "pais": "Turkmenist\u00e1n",
+        "country_code": "TM",
+        "country_calling_code": "+993",
+        "por_defecto": false,
+        "nombre_moneda": "Manat turcomano",
+        "currency_symbol": "TMT",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TMP",
+    "fields": {
+        "pais": "Timor Oriental",
+        "country_code": "TL",
+        "country_calling_code": "+670",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TON",
+    "fields": {
+        "pais": "Tonga",
+        "country_code": "TO",
+        "country_calling_code": "+676",
+        "por_defecto": false,
+        "nombre_moneda": "Pa'anga",
+        "currency_symbol": "TOP",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TTO",
+    "fields": {
+        "pais": "Trinidad y Tobago",
+        "country_code": "TT",
+        "country_calling_code": "+1-868",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar trinitense",
+        "currency_symbol": "TTD",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TUN",
+    "fields": {
+        "pais": "T\u00fanez",
+        "country_code": "TN",
+        "country_calling_code": "+216",
+        "por_defecto": false,
+        "nombre_moneda": "Dinar tunecino",
+        "currency_symbol": "TND",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TUR",
+    "fields": {
+        "pais": "Turqu\u00eda",
+        "country_code": "TR",
+        "country_calling_code": "+90",
+        "por_defecto": false,
+        "nombre_moneda": "Lira turca",
+        "currency_symbol": "TRY",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TUV",
+    "fields": {
+        "pais": "Tuvalu",
+        "country_code": "TV",
+        "country_calling_code": "+688",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar australiano",
+        "currency_symbol": "AUD",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TWN",
+    "fields": {
+        "pais": "Taiwan",
+        "country_code": "TW",
+        "country_calling_code": "+886",
+        "por_defecto": false,
+        "nombre_moneda": "Nuevo d\u00f3lar taiwan\u00e9s",
+        "currency_symbol": "TWD",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "TZA",
+    "fields": {
+        "pais": "Tanzania",
+        "country_code": "TZ",
+        "country_calling_code": "+255",
+        "por_defecto": false,
+        "nombre_moneda": "Chel\u00edn tanzano",
+        "currency_symbol": "TZS",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "UGA",
+    "fields": {
+        "pais": "Uganda",
+        "country_code": "UG",
+        "country_calling_code": "+256",
+        "por_defecto": false,
+        "nombre_moneda": "Chel\u00edn ugand\u00e9s",
+        "currency_symbol": "UGX",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "UKR",
+    "fields": {
+        "pais": "Ucrania ",
+        "country_code": "UA",
+        "country_calling_code": "+380",
+        "por_defecto": false,
+        "nombre_moneda": "Grivna ",
+        "currency_symbol": "UAH",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "UMI",
+    "fields": {
+        "pais": "Islas Ultramarinas Menores de Estados Unidos",
+        "country_code": "UM",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "URY",
+    "fields": {
+        "pais": "Uruguay",
+        "country_code": "UY",
+        "country_calling_code": "+598",
+        "por_defecto": false,
+        "nombre_moneda": "Peso uruguayo",
+        "currency_symbol": "UYU",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "USA",
+    "fields": {
+        "pais": "Estados Unidos",
+        "country_code": "US",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "UZB",
+    "fields": {
+        "pais": "Uzbekistan",
+        "country_code": "UZ",
+        "country_calling_code": "+998",
+        "por_defecto": false,
+        "nombre_moneda": "Som uzbeko",
+        "currency_symbol": "UZS",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VAT",
+    "fields": {
+        "pais": "Ciudad del Vaticano",
+        "country_code": "VA",
+        "country_calling_code": "+418",
+        "por_defecto": false,
+        "nombre_moneda": "Euro",
+        "currency_symbol": "EUR",
+        "continente": 3
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VCT",
+    "fields": {
+        "pais": "San Vicente y las Granadinas",
+        "country_code": "VC",
+        "country_calling_code": "+1-784",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar del Caribe Oriental",
+        "currency_symbol": "XCD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VEN",
+    "fields": {
+        "pais": "Venezuela",
+        "country_code": "VE",
+        "country_calling_code": "+58",
+        "por_defecto": false,
+        "nombre_moneda": "Bol\u00edvar fuerte",
+        "currency_symbol": "VEF",
+        "continente": 2
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VGB",
+    "fields": {
+        "pais": "Islas V\u00edrgenes Brit\u00e1nicas",
+        "country_code": "VG",
+        "country_calling_code": "+1",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VIR",
+    "fields": {
+        "pais": "Islas V\u00edrgenes de los Estados Unidos",
+        "country_code": "VI",
+        "country_calling_code": "+1-284",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VNM",
+    "fields": {
+        "pais": "Vietnam",
+        "country_code": "VN",
+        "country_calling_code": "+84",
+        "por_defecto": false,
+        "nombre_moneda": "Dong vietnamita",
+        "currency_symbol": "VND",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "VUT",
+    "fields": {
+        "pais": "Vanuatu",
+        "country_code": "VU",
+        "country_calling_code": "+678",
+        "por_defecto": false,
+        "nombre_moneda": "Vatu",
+        "currency_symbol": "VUV",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "WLF",
+    "fields": {
+        "pais": "Wallis y Futuna",
+        "country_code": "WF",
+        "country_calling_code": "+681",
+        "por_defecto": false,
+        "nombre_moneda": "Franco CFP",
+        "currency_symbol": "XPF",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "WSM",
+    "fields": {
+        "pais": "Samoa",
+        "country_code": "WS",
+        "country_calling_code": "+685",
+        "por_defecto": false,
+        "nombre_moneda": "Tala",
+        "currency_symbol": "WST",
+        "continente": 6
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "YEM",
+    "fields": {
+        "pais": "Yemen",
+        "country_code": "YE",
+        "country_calling_code": "+967",
+        "por_defecto": false,
+        "nombre_moneda": "Rial yemen\u00ed",
+        "currency_symbol": "YER",
+        "continente": 5
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ZAF",
+    "fields": {
+        "pais": "Sud\u00e1frica",
+        "country_code": "ZA",
+        "country_calling_code": "+27",
+        "por_defecto": false,
+        "nombre_moneda": "Rand",
+        "currency_symbol": "ZAR",
+        "continente": 1
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ZMB",
+    "fields": {
+        "pais": "Zambia",
+        "country_code": "ZM",
+        "country_calling_code": "+260",
+        "por_defecto": false,
+        "nombre_moneda": "Kwacha zambiano",
+        "currency_symbol": "ZMW",
+        "continente": 4
+    }
+},
+{
+    "model": "administrador.paises",
+    "pk": "ZWE",
+    "fields": {
+        "pais": "Zimbabue",
+        "country_code": "ZW",
+        "country_calling_code": "+263",
+        "por_defecto": false,
+        "nombre_moneda": "D\u00f3lar estadounidense",
+        "currency_symbol": "USD",
+        "continente": 4
+    }
+}
+]

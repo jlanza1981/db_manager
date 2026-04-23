@@ -1,0 +1,34 @@
+[
+{
+    "model": "administrador.letrascorrelativos",
+    "pk": 1,
+    "fields": {
+        "letra": "A",
+        "tabla": "Planillas en Linea"
+    }
+},
+{
+    "model": "administrador.letrascorrelativos",
+    "pk": 2,
+    "fields": {
+        "letra": "P",
+        "tabla": "Planillas del Perfil"
+    }
+},
+{
+    "model": "administrador.letrascorrelativos",
+    "pk": 3,
+    "fields": {
+        "letra": "",
+        "tabla": "Cotizaciones"
+    }
+},
+{
+    "model": "administrador.letrascorrelativos",
+    "pk": 4,
+    "fields": {
+        "letra": "E",
+        "tabla": "Cotizaciones Externas"
+    }
+}
+]

@@ -1,0 +1,158 @@
+[
+{
+    "model": "services.FacilityBenefits",
+    "pk": 1,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_1.png",
+        "descripcion": "Wi-Fi",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 2,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_2.png",
+        "descripcion": "Pizarra Interactiva",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 4,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_3.png",
+        "descripcion": "Biblioteca",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 6,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_4.png",
+        "descripcion": "Cafeter\u00eda",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 8,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_5.png",
+        "descripcion": "Accesibilidad con silla de ruedas",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 9,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_6.png",
+        "descripcion": "Cocina",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 10,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_7.png",
+        "descripcion": "Aire acondicionado",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 11,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_8.png",
+        "descripcion": "Centro de aprendizaje",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 3,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_9.png",
+        "descripcion": "Sala de Estudiantes",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 7,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_10.png",
+        "descripcion": "Cambridge, IELTS, TOEFL, TOEIC",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 12,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_11.png",
+        "descripcion": "Jardin",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 5,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_12.png",
+        "descripcion": "Sala de Inform\u00e1tica",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+},
+{
+    "model": "services.FacilityBenefits",
+    "pk": 13,
+    "fields": {
+        "activo": true,
+        "archivo": "servicios/servicio_13.png",
+        "descripcion": "Terraza",
+        "created_at": "2017-07-25T15:49:05Z",
+        "updated_at": "2017-07-25T15:49:08Z",
+        "tipo_servicio": []
+    }
+}
+]

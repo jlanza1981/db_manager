@@ -1,0 +1,37 @@
+[
+{
+    "model": "institucion.tipospreciosfijossedes",
+    "pk": 1,
+    "fields": {
+        "tipo": "I",
+        "nombre": "Inscripción",
+        "activo":true,
+        "created_at": "2019-06-05T15:49:05Z",
+        "updated_at": "2019-06-05T15:49:08Z"
+    }
+},
+{
+    "model": "institucion.tipospreciosfijossedes",
+    "pk": 2,
+    "fields": {
+        "tipo": "C",
+        "nombre": "Costo Administrativo",
+        "activo":true,
+        "created_at": "2019-06-05T15:49:05Z",
+        "updated_at": "2019-06-05T15:49:08Z"
+
+    }
+},
+{
+    "model": "institucion.tipospreciosfijossedes",
+    "pk": 3,
+    "fields": {
+        "tipo": "S",
+        "nombre": "Costos College",
+        "activo":true,
+        "created_at": "2019-06-05T15:49:05Z",
+        "updated_at": "2019-06-05T15:49:08Z"
+
+    }
+}
+]

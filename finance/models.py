@@ -4,6 +4,7 @@ from core.models import BaseModel, SoftDeletionModel
 from share.choices.finance import PRICE_TYPES
 from django.utils import timezone
 
+
 class Budget(BaseModel):
     nombre = models.CharField(max_length=100)
     value_anterior = models.CharField(max_length=100)

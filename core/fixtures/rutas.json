@@ -1,0 +1,555 @@
+[
+  {
+    "model": "menu.Routes",
+    "pk": 1,
+    "fields": {
+      "url": "/dashboard/cursos"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 2,
+    "fields": {
+      "url": "/dashboard/prospecto"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 3,
+    "fields": {
+      "url": "/dashboard/oportunidad"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 4,
+    "fields": {
+      "url": "/dashboard/tramites"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 5,
+    "fields": {
+      "url": "/dashboard/reasignar"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 6,
+    "fields": {
+      "url": "/dashboard/roles"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 7,
+    "fields": {
+      "url": "/dashboard/usuarios"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 8,
+    "fields": {
+      "url": "/dashboard/comisiones"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 9,
+    "fields": {
+      "url": "/dashboard/cambio-clave"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 10,
+    "fields": {
+      "url": "/dashboard/estadistica"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 11,
+    "fields": {
+      "url": "/dashboard/listado-plantilla"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 12,
+    "fields": {
+      "url": "/dashboard/asignaciones"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 13,
+    "fields": {
+      "url": "/dashboard/asignaciones-oficina"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 14,
+    "fields": {
+      "url": "/dashboard/oportunidades-cerradas"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 15,
+    "fields": {
+      "url": "/dashboard/migracion"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 16,
+    "fields": {
+      "url": "/dashboard/leads-sin-asignar"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 17,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/oficina/clientes"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 18,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/clientes"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 19,
+    "fields": {
+      "url": "/dashboard/nuevo-lead"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 20,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/oficina/oportunidades"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 21,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/oficina/leads"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 22,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/oportunidades"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 23,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/leads"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 24,
+    "fields": {
+      "url": "/dashboard/estudiante/informacion"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 25,
+    "fields": {
+      "url": "/dashboard/usuario/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 26,
+    "fields": {
+      "url": "/dashboard/estudiante/solicitud-informacion"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 27,
+    "fields": {
+      "url": "/dashboard/estudiante/asignar"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 28,
+    "fields": {
+      "url": "/dashboard/estudiante/solicitud-cita"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 29,
+    "fields": {
+      "url": "/dashboard/estudiante/cotizaciones"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 30,
+    "fields": {
+      "url": "/dashboard/estudiante/carpeta-usuario"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 31,
+    "fields": {
+      "url": "/dashboard/estudiante/seguimientos"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 32,
+    "fields": {
+      "url": "/dashboard/estudiante/enviar-email"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 33,
+    "fields": {
+      "url": "/dashboard/cotizador"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 34,
+    "fields": {
+      "url": "/dashboard/rol/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 35,
+    "fields": {
+      "url": "/dashboard/plantilla/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 36,
+    "fields": {
+      "url": "/dashboard/comisiones-edit/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 37,
+    "fields": {
+      "url": "/dashboard/carpeta"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 38,
+    "fields": {
+      "url": "/dashboard/comparador"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 39,
+    "fields": {
+      "url": "/dashboard/pagos"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 40,
+    "fields": {
+      "url": "/dashboard/usuarios-estudiantes"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 41,
+    "fields": {
+      "url": "/dashboard/usuario-estudiante/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 42,
+    "fields": {
+      "url": "/dashboard/estudiante/historial"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 44,
+    "fields": {
+      "url": "/dashboard/error"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 45,
+    "fields": {
+      "url": "/dashboard/estudiante/planillas"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 46,
+    "fields": {
+      "url": "/dashboard/estudiante/cita"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 47,
+    "fields": {
+      "url": "/dashboard/extensiones"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 48,
+    "fields": {
+      "url": "/dashboard/estudiante/crear-planilla"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 49,
+    "fields": {
+      "url": "/dashboard/enviar-link"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 50,
+    "fields": {
+      "url": "/dashboard/email"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 51,
+    "fields": {
+      "url": "/dashboard/oportunidades-concretadas"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 51,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/oportunidades-concretadas"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 52,
+    "fields": {
+      "url": "/dashboard/usuarios-registrados"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 53,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/data-pendiente"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 54,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/oficina/data-pendiente"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 55,
+    "fields": {
+      "url": "/dashboard/estudiante/cerrar-venta"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 56,
+    "fields": {
+      "url": "/dashboard/asignaciones-listado/asesor/todos"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 57,
+    "fields": {
+      "url": "/dashboard/eventos-promocionales"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 58,
+    "fields": {
+      "url": "/dashboard/usuarios-influencer"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 59,
+    "fields": {
+      "url": "/dashboard/list-survey"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 60,
+    "fields": {
+      "url": "/dashboard/report-survey"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 61,
+    "fields": {
+      "url": "/dashboard/advisor-assignments/assignments"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 62,
+    "fields": {
+      "url": "/dashboard/advisor-assignments/leads"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 63,
+    "fields": {
+      "url": "/dashboard/advisor-assignments/assignments-office"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 64,
+    "fields": {
+      "url": "/dashboard/list-student-by-status/:id"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 65,
+    "fields": {
+      "url": "/dashboard/inactive-opportunities"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 66,
+    "fields": {
+      "url": "/dashboard/reassign-opportunities"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 67,
+    "fields": {
+      "url": "/dashboard/student-management/profile"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 68,
+    "fields": {
+      "url": "/dashboard/student-management/appointments"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 69,
+    "fields": {
+      "url": "/dashboard/student-management/budgets"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 70,
+    "fields": {
+      "url": "/dashboard/student-management/payments"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 71,
+    "fields": {
+      "url": "/dashboard/student-management/favorites"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 72,
+    "fields": {
+      "url": "/dashboard/student-management/records"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 73,
+    "fields": {
+      "url": "/dashboard/student-management/email"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 74,
+    "fields": {
+      "url": "/dashboard/student-management/send-payment"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 75,
+    "fields": {
+      "url": "/dashboard/usuario"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 76,
+    "fields": {
+      "url": "/dashboard/rol"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 77,
+    "fields": {
+      "url": "/dashboard/plantilla"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 78,
+    "fields": {
+      "url": "/dashboard/student-management/assign"
+    }
+  },
+  {
+    "model": "menu.Routes",
+    "pk": 79,
+    "fields": {
+      "url": "/dashboard/student-management/send-payment/:id"
+    }
+  }
+]

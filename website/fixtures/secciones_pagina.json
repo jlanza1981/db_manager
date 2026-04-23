@@ -1,0 +1,804 @@
+[
+
+    {
+        "model": "administrador.secciones",
+        "pk": 1,
+        "fields": {
+            "nombre": "Inicio",
+            "created_at": "2017-06-26T04:19:26.929Z",
+            "updated_at": "2017-06-26T04:19:26.929Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 2,
+        "fields": {
+            "nombre": "Instituciones",
+            "created_at": "2017-06-26T04:19:26.929Z",
+            "updated_at": "2017-06-26T04:19:26.929Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 3,
+        "fields": {
+            "nombre": "Alojamientos",
+            "created_at": "2017-06-26T04:19:46.014Z",
+            "updated_at": "2017-06-26T04:19:46.014Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 4,
+        "fields": {
+            "nombre": "Servicios",
+            "created_at": "2017-06-26T04:20:01.601Z",
+            "updated_at": "2017-06-26T04:20:01.601Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 5,
+        "fields": {
+            "nombre": "Cursos / Programas",
+            "created_at": "2017-06-26T04:20:15.820Z",
+            "updated_at": "2017-06-26T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 6,
+        "fields": {
+            "nombre": "Informaci\u00f3n General",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 7,
+        "fields": {
+            "nombre": "Sugerencias y reclamos",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 8,
+        "fields": {
+            "nombre": "Solicitud de Empleo",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 9,
+        "fields": {
+            "nombre": "Agradecimientos",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 10,
+        "fields": {
+            "nombre": "Compromiso Social",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 11,
+        "fields": {
+            "nombre": "Quienes Somos",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 12,
+        "fields": {
+            "nombre": "Oficinas",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 13,
+        "fields": {
+            "nombre": "Estudia y Trabaja",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 14,
+        "fields": {
+            "nombre": "Solicitar Informaci\u00f3n",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 15,
+        "fields": {
+            "nombre": "Eventos",
+            "created_at": "2017-08-09T18:26:39.154Z",
+            "updated_at": "2017-08-09T18:26:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 16,
+        "fields": {
+            "nombre": "Buscador",
+            "created_at": "2017-09-21T18:41:39.154Z",
+            "updated_at": "2017-09-21T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 22,
+        "fields": {
+            "nombre": "Noticias",
+            "created_at": "2017-09-21T18:41:39.154Z",
+            "updated_at": "2017-09-21T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 23,
+        "fields": {
+            "nombre": "Favoritos",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 24,
+        "fields": {
+            "nombre": "Favorito Instituciones",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 25,
+        "fields": {
+            "nombre": "Favorito Inmuebles",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 26,
+        "fields": {
+            "nombre": "Favorito Eventos",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 27,
+        "fields": {
+            "nombre": "Favorito Eventos Expomundo",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 28,
+        "fields": {
+            "nombre": "Detalle Categorias - Idiomas",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 29,
+        "fields": {
+            "nombre": "Detalle Categorias - Bachillerato",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 30,
+        "fields": {
+            "nombre": "Detalle Categorias - College",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 31,
+        "fields": {
+            "nombre": "Detalle Categorias - Campamento",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 32,
+        "fields": {
+            "nombre": "Servicios - General",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 33,
+        "fields": {
+            "nombre": "Servicios - Seguro Medico",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 34,
+        "fields": {
+            "nombre": "Servicios - Inmigracion",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 35,
+        "fields": {
+            "nombre": "Servicios - Alojamientos",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 36,
+        "fields": {
+            "nombre": "Servicios - Integracion",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 37,
+        "fields": {
+            "nombre": "Servicios - Visa",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 38,
+        "fields": {
+            "nombre": "Servicios - Asesoria",
+            "created_at": "2018-01-17T18:41:39.154Z",
+            "updated_at": "2018-01-17T18:41:39.154Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 39,
+        "fields": {
+            "nombre": "Intensidad / Programas",
+            "created_at": "2017-06-26T04:20:15.820Z",
+            "updated_at": "2017-06-26T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 40,
+        "fields": {
+            "nombre": "Detalle Coronavirus",
+            "created_at": "2017-06-26T04:20:15.820Z",
+            "updated_at": "2017-06-26T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 41,
+        "fields": {
+            "nombre": "Detalle-Institucion",
+            "created_at": "2020-04-24T04:20:15.820Z",
+            "updated_at": "2020-04-24T04:20:15.820Z"
+        }
+    },
+     {
+        "model": "administrador.secciones",
+        "pk": 42,
+        "fields": {
+            "nombre": "Detalle-Cursos",
+            "created_at": "2020-04-24T04:20:15.820Z",
+            "updated_at": "2020-04-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 43,
+        "fields": {
+            "nombre": "Agendar-Citas",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 44,
+        "fields": {
+            "nombre": "Inicio Sesion",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 45,
+        "fields": {
+            "nombre": "Usuario - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 46,
+        "fields": {
+            "nombre": "Perfil - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 47,
+        "fields": {
+            "nombre": "Costos administrativos - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 48,
+        "fields": {
+            "nombre": "Instuciones Idiomas - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 49,
+        "fields": {
+            "nombre": "Instuciones College - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 50,
+        "fields": {
+            "nombre": "Alojamientos - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 51,
+        "fields": {
+            "nombre": "Eventos - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 52,
+        "fields": {
+            "nombre": "Estudia y Trabaja - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 53,
+        "fields": {
+            "nombre": "Estudia y Trabaja Pais - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 54,
+        "fields": {
+            "nombre": "Servicios - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 55,
+        "fields": {
+            "nombre": "Proveedor Seguro - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 56,
+        "fields": {
+            "nombre": "Quienes Somos - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 57,
+        "fields": {
+            "nombre": "Responsabilidad Social - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 58,
+        "fields": {
+            "nombre": "Agradecimientos - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 59,
+        "fields": {
+            "nombre": "Oficinas - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 60,
+        "fields": {
+            "nombre": "Preguntas Frecuentes - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 61,
+        "fields": {
+            "nombre": "Solicitud Informacion - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 62,
+        "fields": {
+            "nombre": "Sugerencias - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 63,
+        "fields": {
+            "nombre": "Oportunidad Empleo - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 64,
+        "fields": {
+            "nombre": "Oportunidad Empleo Postulados - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 65,
+        "fields": {
+            "nombre": "Gestionar Oportunidad Empleo - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 66,
+        "fields": {
+            "nombre": "Banners - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 67,
+        "fields": {
+            "nombre": "Testimonios - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 68,
+        "fields": {
+            "nombre": "Ubicacion - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 69,
+        "fields": {
+            "nombre": "Categorias - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 70,
+        "fields": {
+            "nombre": "Noticias - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 71,
+        "fields": {
+            "nombre": "Expo_Mundo - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 72,
+        "fields": {
+            "nombre": "Paises Expo_Mundo - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 73,
+        "fields": {
+            "nombre": "Intensidades - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 74,
+        "fields": {
+            "nombre": "Calendario - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk":75,
+        "fields": {
+            "nombre": "Horario - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 76,
+        "fields": {
+            "nombre": "Asesores - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 77,
+        "fields": {
+            "nombre": "Detalle Categoria - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 78,
+        "fields": {
+            "nombre": "Citas - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 79,
+        "fields": {
+            "nombre": "Alojamientos Postulados - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 80,
+        "fields": {
+            "nombre": "Documentos Viajes - Administrador",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 81,
+        "fields": {
+            "nombre": "Educacion a distancia",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 82,
+        "fields": {
+            "nombre": "Registro de usuario",
+            "created_at": "2020-07-24T04:20:15.820Z",
+            "updated_at": "2020-07-24T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 83,
+        "fields": {
+            "nombre": "Eventos proximos",
+            "created_at": "2022-08-16T04:20:15.820Z",
+            "updated_at": "2022-08-16T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 84,
+        "fields": {
+            "nombre": "Eventos promocionales",
+            "created_at": "2022-10-01T04:20:15.820Z",
+            "updated_at": "2022-10-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 85,
+        "fields": {
+            "nombre": "blackfriday",
+            "created_at": "2022-10-01T04:20:15.820Z",
+            "updated_at": "2022-10-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 86,
+        "fields": {
+            "nombre": "pathways",
+            "created_at": "2023-04-01T04:20:15.820Z",
+            "updated_at": "2023-04-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 87,
+        "fields": {
+            "nombre": "colleges",
+            "created_at": "2023-04-01T04:20:15.820Z",
+            "updated_at": "2023-04-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 88,
+        "fields": {
+            "nombre": "mba",
+            "created_at": "2023-04-01T04:20:15.820Z",
+            "updated_at": "2023-04-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 89,
+        "fields": {
+            "nombre": "landing irlanda",
+            "created_at": "2024-06-09T04:20:15.820Z",
+            "updated_at": "2024-06-09T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 90,
+        "fields": {
+            "nombre": "ingles",
+            "created_at": "2024-06-09T04:20:15.820Z",
+            "updated_at": "2024-06-09T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 91,
+        "fields": {
+            "nombre": "maestria",
+            "created_at": "2023-04-01T04:20:15.820Z",
+            "updated_at": "2023-04-01T04:20:15.820Z"
+        }
+    },
+    {
+        "model": "administrador.secciones",
+        "pk": 92,
+        "fields": {
+            "nombre": "landing niagara fall",
+            "created_at": "2025-02-01T04:20:15.820Z",
+            "updated_at": "2025-02-01T04:20:15.820Z"
+        }
+    },
+  {
+        "model": "administrador.secciones",
+        "pk": 93,
+        "fields": {
+            "nombre": "landing university canada west",
+            "created_at": "2025-02-01T04:20:15.820Z",
+            "updated_at": "2025-02-01T04:20:15.820Z"
+        }
+    },
+  {
+        "model": "administrador.secciones",
+        "pk": 94,
+        "fields": {
+            "nombre": "landing - referrals",
+            "created_at": "2025-02-01T04:20:15.820Z",
+            "updated_at": "2025-02-01T04:20:15.820Z"
+        }
+    }
+]

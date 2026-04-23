@@ -1,0 +1,30 @@
+[
+{
+    "model": "institucion.tiposprogramas",
+    "pk": 1,
+    "fields": {
+        "nombre": "Semestral"
+    }
+},
+{
+    "model": "institucion.tiposprogramas",
+    "pk": 2,
+    "fields": {
+        "nombre": "Regular"
+    }
+},
+{
+    "model": "institucion.tiposprogramas",
+    "pk": 3,
+    "fields": {
+        "nombre": "CO-OP"
+    }
+},
+{
+    "model": "institucion.tiposprogramas",
+    "pk": 4,
+    "fields": {
+        "nombre": "Semanal"
+    }
+}
+]

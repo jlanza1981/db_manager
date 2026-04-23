@@ -1,0 +1,591 @@
+[
+
+    {
+        "model": "crm.planillainputs",
+        "pk": 1,
+        "fields": {
+            "nombre": "nombre",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 2,
+        "fields": {
+            "nombre": "apellido",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 3,
+        "fields": {
+            "nombre": "nacimiento",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 4,
+        "fields": {
+            "nombre": "pais_origen",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 5,
+        "fields": {
+            "nombre": "telefono_movil",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 6,
+        "fields": {
+            "nombre": "ciudad",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 7,
+        "fields": {
+            "nombre": "passport",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 8,
+        "fields": {
+            "nombre": "genero",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 9,
+        "fields": {
+            "nombre": "email",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 10,
+        "fields": {
+            "nombre": "pais",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 11,
+        "fields": {
+            "nombre": "direccion",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 12,
+        "fields": {
+            "nombre": "province",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 13,
+        "fields": {
+            "nombre": "postal_code",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 14,
+        "fields": {
+            "nombre": "emergency_contact",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 15,
+        "fields": {
+            "nombre": "emergency_contact_phone",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 16,
+        "fields": {
+            "nombre": "mother",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 17,
+        "fields": {
+            "nombre": "contact_person",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 18,
+        "fields": {
+            "nombre": "agency",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 19,
+        "fields": {
+            "nombre": "agent_email",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 20,
+        "fields": {
+            "nombre": "program_intensity",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 21,
+        "fields": {
+            "nombre": "program_start_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 22,
+        "fields": {
+            "nombre": "program_study_weeks",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 23,
+        "fields": {
+            "nombre": "campus",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 24,
+        "fields": {
+            "nombre": "course_focus",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 25,
+        "fields": {
+            "nombre": "other_course",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 26,
+        "fields": {
+            "nombre": "arrival_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 27,
+        "fields": {
+            "nombre": "flight_information",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 28,
+        "fields": {
+            "nombre": "airport_pick_up",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 29,
+        "fields": {
+            "nombre": "departure_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 30,
+        "fields": {
+            "nombre": "departure_flight_information",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 31,
+        "fields": {
+            "nombre": "airport_drop_off",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 32,
+        "fields": {
+            "nombre": "accommodation",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 33,
+        "fields": {
+            "nombre": "length_weeks",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 34,
+        "fields": {
+            "nombre": "specify_residence",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 35,
+        "fields": {
+            "nombre": "special_requests",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 36,
+        "fields": {
+            "nombre": "parent1_full_name",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 37,
+        "fields": {
+            "nombre": "parent1_nacimiento",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 38,
+        "fields": {
+            "nombre": "parent1_direccion",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 39,
+        "fields": {
+            "nombre": "parent1_telefono",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 40,
+        "fields": {
+            "nombre": "parent2_full_name",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 41,
+        "fields": {
+            "nombre": "parent2_nacimiento",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 42,
+        "fields": {
+            "nombre": "parent2_direccion",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 43,
+        "fields": {
+            "nombre": "parent2_telefono",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 44,
+        "fields": {
+            "nombre": "medical_insurance",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 45,
+        "fields": {
+            "nombre": "book_insurance_through_ilc",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 46,
+        "fields": {
+            "nombre": "allergies",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 47,
+        "fields": {
+            "nombre": "medical_issues",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 48,
+        "fields": {
+            "nombre": "physical_disabilities",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 49,
+        "fields": {
+            "nombre": "food_restrictions",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 50,
+        "fields": {
+            "nombre": "allergic_pets",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 51,
+        "fields": {
+            "nombre": "smoke",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 52,
+        "fields": {
+            "nombre": "food_restrictions",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 53,
+        "fields": {
+            "nombre": "policy_number",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 54,
+        "fields": {
+            "nombre": "insurance_ilac_start_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 55,
+        "fields": {
+            "nombre": "insurance_ilac_end_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 56,
+        "fields": {
+            "nombre": "allergies_list",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 57,
+        "fields": {
+            "nombre": "medical_issues_list",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 58,
+        "fields": {
+            "nombre": "physical_disabilities_list",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 59,
+        "fields": {
+            "nombre": "food_restrictions_list",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 60,
+        "fields": {
+            "nombre": "planilla_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 61,
+        "fields": {
+            "nombre": "nacionalidad",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 62,
+        "fields": {
+            "nombre": "passport",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 63,
+        "fields": {
+            "nombre": "telefono_movil",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 64,
+        "fields": {
+            "nombre": "edad",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 65,
+        "fields": {
+            "nombre": "custodian_declaration",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 66,
+        "fields": {
+            "nombre": "insurance_company",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 67,
+        "fields": {
+            "nombre": "other_issues_list",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 68,
+        "fields": {
+            "nombre": "applicant_signature",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 69,
+        "fields": {
+            "nombre": "legal_guardian_signature",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 70,
+        "fields": {
+            "nombre": "payroll_date",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 71,
+        "fields": {
+            "nombre": "archivo_pdf",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainputs",
+        "pk": 72,
+        "fields": {
+            "nombre": "id_planilla",
+            "tipo_dato": "chart"
+        }
+    },
+    {
+        "model": "crm.planillainstitucion",
+        "pk": 1,
+        "fields": {
+            "nombre": "Planilla Inscripcion ILAC",
+            "archivo": "ilac.html",
+            "institucion": 24,
+            "inputs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+                26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+                51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61,62,63,64,65,66,67,68,69,70,71,72]
+        }
+    }
+]

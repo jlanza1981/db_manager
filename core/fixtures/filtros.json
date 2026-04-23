@@ -1,0 +1,85 @@
+[
+{
+    "model": "crm.filtros",
+    "pk": "1",
+    "fields": {
+        "nombre": "Fechas",
+        "tipo":"fecha",
+        "multiple":false,
+        "autocompletar":false
+    }
+},
+{
+    "model": "crm.filtros",
+    "pk": "2",
+    "fields": {
+        "nombre": "Nacionalidad",
+        "tipo":"pais_origen",
+        "multiple":false,
+        "autocompletar":false
+    }
+},
+{
+    "model": "crm.filtros",
+    "pk": "3",
+    "fields": {
+        "nombre": "País Destino",
+        "tipo":"pais_destino",
+        "multiple":false,
+        "autocompletar":false
+    }
+},
+{
+    "model": "crm.filtros",
+    "pk": "4",
+    "fields": {
+        "nombre": "Ciudad Destino",
+        "tipo":"ciudad",
+        "multiple":false,
+        "autocompletar":false
+
+    }
+},
+{
+    "model": "crm.filtros",
+    "pk": "5",
+    "fields": {
+        "nombre": "Oficinas",
+        "tipo":"oficinas",
+        "multiple":true,
+        "autocompletar":false
+    }
+},
+
+{
+    "model": "crm.filtros",
+    "pk": "6",
+    "fields": {
+        "nombre": "Programas",
+        "tipo":"programas",
+        "multiple":false,
+        "autocompletar":false
+    }
+},
+{
+    "model": "crm.filtros",
+    "pk": "7",
+    "fields": {
+        "nombre": "Institución",
+        "tipo":"institucion",
+        "multiple":false,
+        "autocompletar":false
+    }
+},
+{
+   "model": "crm.filtros",
+    "pk": "8",
+    "fields": {
+        "nombre": "Asesores",
+        "tipo":"asesores",
+        "multiple":false,
+        "autocompletar":true
+    }
+}
+
+]

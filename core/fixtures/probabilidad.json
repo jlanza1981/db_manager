@@ -1,0 +1,37 @@
+[
+    {
+        "model": "crm.probabilidad",
+        "pk": 1,
+        "fields": {
+            "nombre": "Alta"
+        }
+    },
+    {
+        "model": "crm.probabilidad",
+        "pk": 2,
+        "fields": {
+            "nombre": "Media"
+        }
+    },
+    {
+        "model": "crm.probabilidad",
+        "pk": 3,
+        "fields": {
+            "nombre": "Baja"
+        }
+    },
+    {
+        "model": "crm.probabilidad",
+        "pk": 4,
+        "fields": {
+            "nombre": "En Espera"
+        }
+    },
+    {
+        "model": "crm.probabilidad",
+        "pk": 5,
+        "fields": {
+            "nombre": "Descartar"
+        }
+    }
+]
